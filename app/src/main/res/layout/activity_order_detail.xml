@@ -312,6 +312,7 @@
                         style="@style/EditTextStyle"
                         android:inputType="number"
                         android:imeOptions="actionDone"
+                        android:paddingHorizontal="16dp"
                         android:hint="@string/enter_required_quantity_kg" />
 
                     <CheckBox

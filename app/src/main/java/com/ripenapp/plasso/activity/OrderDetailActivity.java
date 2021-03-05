@@ -153,7 +153,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
                 binding.shortageView.setText(getString(R.string.shortage));
                 binding.shortagePercent.setText(data.getProduct().getShortage()+"%");
             }
-            else {
+            else if (data.getProduct().getWash_type()==1){
                 binding.washType.setText(getString(R.string.washed));
                 binding.shortageView.setText(getString(R.string.moisture));
                 binding.shortagePercent.setText(data.getProduct().getMoisture()+"%");
@@ -227,13 +227,14 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
         binding.validity.setText(data.getValidity());
         binding.colorName.setText(data.getScrap_type_color().getColor_name());
         binding.quantity.setText(data.getQuantity()+getString(R.string.kg));
+
         if (data.getWash_type()==0) {
             binding.washType.setText(getString(R.string.unwashed));
             binding.shortageView.setText(getString(R.string.shortage));
             binding.shortagePercent.setText(data.getShortage()+"%");
         }
-        else {
-            binding.washType.setText(R.string.washed);
+        else if (data.getWash_type()==1){
+            binding.washType.setText(getString(R.string.washed));
             binding.shortageView.setText(getString(R.string.moisture));
             binding.shortagePercent.setText(data.getMoisture()+"%");
         }

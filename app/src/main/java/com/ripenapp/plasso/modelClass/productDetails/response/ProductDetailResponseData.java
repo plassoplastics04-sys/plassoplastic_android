@@ -21,7 +21,7 @@ public class ProductDetailResponseData {
     private String quantity;
     @SerializedName("remaining_quantity")
     private String remaining_quantity;
-    @SerializedName("wash_status")
+    @SerializedName("wash_type")
     private int wash_type;
     @SerializedName("moisture")
     private String moisture;
