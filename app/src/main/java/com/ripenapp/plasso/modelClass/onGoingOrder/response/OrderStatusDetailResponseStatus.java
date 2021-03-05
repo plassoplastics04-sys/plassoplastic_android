@@ -5,6 +5,8 @@ import com.google.gson.annotations.SerializedName;
 public class OrderStatusDetailResponseStatus {
     @SerializedName("placed")
     private String placed;
+    @SerializedName("rejected_at")
+    private String rejected_at;
     @SerializedName("progress")
     private String progress;
     @SerializedName("dispatched")
@@ -18,6 +20,14 @@ public class OrderStatusDetailResponseStatus {
 
     public void setPlaced(String placed) {
         this.placed = placed;
+    }
+
+    public String getRejected_at() {
+        return rejected_at;
+    }
+
+    public void setRejected_at(String rejected_at) {
+        this.rejected_at = rejected_at;
     }
 
     public String getProgress() {

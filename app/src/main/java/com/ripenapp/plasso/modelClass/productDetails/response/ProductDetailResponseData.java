@@ -19,8 +19,10 @@ public class ProductDetailResponseData {
     private String application;
     @SerializedName("quantity")
     private String quantity;
-    @SerializedName("remaining_quantity")
-    private String remaining_quantity;
+    @SerializedName("available_quantity")
+    private String available_quantity;
+    @SerializedName("sold_quantity")
+    private String sold_quantity;
     @SerializedName("wash_type")
     private int wash_type;
     @SerializedName("moisture")
@@ -104,12 +106,20 @@ public class ProductDetailResponseData {
         this.quantity = quantity;
     }
 
-    public String getRemaining_quantity() {
-        return remaining_quantity;
+    public String getAvailable_quantity() {
+        return available_quantity;
     }
 
-    public void setRemaining_quantity(String remaining_quantity) {
-        this.remaining_quantity = remaining_quantity;
+    public void setAvailable_quantity(String available_quantity) {
+        this.available_quantity = available_quantity;
+    }
+
+    public String getSold_quantity() {
+        return sold_quantity;
+    }
+
+    public void setSold_quantity(String sold_quantity) {
+        this.sold_quantity = sold_quantity;
     }
 
     public int getWash_type() {

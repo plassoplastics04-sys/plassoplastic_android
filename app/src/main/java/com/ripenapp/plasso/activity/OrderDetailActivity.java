@@ -226,7 +226,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
         binding.scrapType.setText(data.getScrap_type().getScrap_type_name());
         binding.validity.setText(data.getValidity());
         binding.colorName.setText(data.getScrap_type_color().getColor_name());
-        binding.quantity.setText(data.getQuantity()+getString(R.string.kg));
+        binding.quantity.setText(data.getAvailable_quantity()+getString(R.string.kg));
 
         if (data.getWash_type()==0) {
             binding.washType.setText(getString(R.string.unwashed));

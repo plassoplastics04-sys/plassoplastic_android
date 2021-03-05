@@ -25,7 +25,6 @@ import com.bumptech.glide.Glide;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.adapter.ImageAdapter;
-import com.ripenapp.plasso.databinding.ActivityOngoingOrderDetailsBinding;
 import com.ripenapp.plasso.databinding.ActivitySellerStatusDetailsBinding;
 import com.ripenapp.plasso.modelClass.onGoingOrder.request.OrderStatusDetailRequest;
 import com.ripenapp.plasso.modelClass.onGoingOrder.response.OrderStatusDetailResponseData;
@@ -156,7 +155,7 @@ public class SellerStatusDetailsActivity extends BaseActivity implements View.On
         binding.orderId.setText(getString(R.string.order_id_uppercase)+" "+String.valueOf(data.getId()));
         binding.stausOrderId.setText(getString(R.string.order_id_lowercase)+" "+String.valueOf(data.getId()));
 
-        if (!data.getProductStatus().getRequested_at().equals(""))
+        if (!data.getProductStatus().getRequested_at().equals("") && data.getProductStatus().getRequested_at()!=null)
         {
             binding.sentTick.setImageResource(R.mipmap.green_tick);
             binding.sentLine.setImageResource(R.mipmap.status_line_green);
@@ -167,7 +166,7 @@ public class SellerStatusDetailsActivity extends BaseActivity implements View.On
             binding.processTick.setAnimation(AnimationUtils.loadAnimation(context,R.anim.circle_animation));
         }
 
-        if (!data.getProductStatus().getProcess_at().equals(""))
+        if (data.getProductStatus().getProcess_at()!=null && !data.getProductStatus().getProcess_at().equals(""))
         {
             binding.processTick.setImageResource(R.mipmap.green_tick);
             binding.processLine.setImageResource(R.mipmap.status_line_green);
@@ -179,7 +178,7 @@ public class SellerStatusDetailsActivity extends BaseActivity implements View.On
             binding.dispatchTick.setAnimation(AnimationUtils.loadAnimation(context,R.anim.circle_animation));
         }
 
-        if (!data.getProductStatus().getPicked_on().equals(""))
+        if (data.getProductStatus().getPicked_on()!=null && !data.getProductStatus().getPicked_on().equals(""))
         {
             binding.dispatchTick.setImageResource(R.mipmap.green_tick);
             binding.dispatchLine.setImageResource(R.mipmap.status_line_green);
@@ -189,7 +188,7 @@ public class SellerStatusDetailsActivity extends BaseActivity implements View.On
             binding.completedTick.setImageResource(R.drawable.circle_status);
             binding.completedTick.setAnimation(AnimationUtils.loadAnimation(context,R.anim.circle_animation));
         }
-        if (!data.getProductStatus().getCompleted_on().equals(""))
+        if (data.getProductStatus().getCompleted_on()!=null && !data.getProductStatus().getCompleted_on().equals(""))
         {
             binding.completedTick.setImageResource(R.mipmap.green_tick);
             binding.completedDetail.setText("Your order is completed");
@@ -229,7 +228,8 @@ public class SellerStatusDetailsActivity extends BaseActivity implements View.On
                 binding.ratingLayout.setVisibility(View.GONE);
                 binding.ratedLayout.setVisibility(View.GONE);
                 binding.process.setText(getString(R.string.order_rejected));
-                binding.processDate.setText(data.getRequested_at());
+                binding.processTick.setAnimation(null);
+                binding.processDate.setText(data.getProductStatus().getRejected_at());
                 binding.processTick.setImageResource(R.mipmap.green_tick);
                 binding.processDetail.setText(getString(R.string.order_rejected_by_admin));
             }

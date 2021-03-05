@@ -542,6 +542,7 @@
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
             android:layout_alignParentBottom="true"
+            android:layout_marginBottom="30dp"
             android:background="@android:color/transparent"
             android:src="@mipmap/support" />
     </RelativeLayout>

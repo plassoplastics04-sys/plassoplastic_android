@@ -115,7 +115,7 @@ public class OngoingOrderDetailsActivity extends BaseActivity implements View.On
             binding.scrapType.setText(data.getProduct().getScrap_type().getScrap_type_name());
             binding.validity.setText(data.getRequested_at());
             binding.colorName.setText(data.getProduct().getScrap_type_color().getColor_name());
-            binding.quantity.setText(data.getProduct().getQuantity()+getString(R.string.kg));
+            binding.quantity.setText(data.getQuantity()+getString(R.string.kg));
             if (data.getProduct().getWash_type()==0) {
                 binding.washType.setText(getString(R.string.unwashed));
                 binding.shortageView.setText(getString(R.string.shortage));

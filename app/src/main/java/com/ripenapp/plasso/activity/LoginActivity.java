@@ -25,7 +25,6 @@ public class LoginActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         binding = DataBindingUtil.setContentView(this,R.layout.activity_login);
 
-
         binding.sendCode.setOnClickListener(view -> validateLogin());
         binding.backButton.setOnClickListener(view -> finish());
         binding.mobNumber.addTextChangedListener(new TextWatcher() {

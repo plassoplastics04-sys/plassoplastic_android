@@ -88,7 +88,7 @@ public class OrderHistoryActivity extends BaseActivity implements View.OnClickLi
             binding.scrapType.setText(data.getProduct().getScrap_type().getScrap_type_name());
             binding.validity.setText(data.getRequested_at());
             binding.colorName.setText(data.getProduct().getScrap_type_color().getColor_name());
-            binding.quantity.setText(data.getProduct().getQuantity()+getString(R.string.kg));
+            binding.quantity.setText(data.getQuantity()+getString(R.string.kg));
             if (data.getProduct().getWash_type()==0) {
                 binding.washType.setText(getString(R.string.unwashed));
                 binding.shortageView.setText(getString(R.string.shortage));
@@ -123,7 +123,7 @@ public class OrderHistoryActivity extends BaseActivity implements View.OnClickLi
         binding.orderId.setText(getString(R.string.order_id_uppercase)+" "+String.valueOf(data.getId()));
         binding.stausOrderId.setText(getString(R.string.order_id_lowercase)+" "+String.valueOf(data.getId()));
 
-        if (!data.getOrderStatus().getPlaced().equals(""))
+        if (data.getOrderStatus().getPlaced()!=null && !data.getOrderStatus().getPlaced().equals(""))
         {
             binding.sentTick.setImageResource(R.mipmap.green_tick);
             binding.sentLine.setImageResource(R.mipmap.status_line_green);
@@ -131,7 +131,7 @@ public class OrderHistoryActivity extends BaseActivity implements View.OnClickLi
             binding.sentDate.setText(data.getOrderStatus().getPlaced());
         }
 
-        if (!data.getOrderStatus().getProgress().equals(""))
+        if (data.getOrderStatus().getProgress()!=null && !data.getOrderStatus().getProgress().equals(""))
         {
             binding.processTick.setImageResource(R.mipmap.green_tick);
             binding.processLine.setImageResource(R.mipmap.status_line_green);
@@ -139,14 +139,14 @@ public class OrderHistoryActivity extends BaseActivity implements View.OnClickLi
             binding.processDate.setText(data.getOrderStatus().getProgress());
         }
 
-        if (!data.getOrderStatus().getDispatched().equals(""))
+        if (data.getOrderStatus().getDispatched()!=null && !data.getOrderStatus().getDispatched().equals(""))
         {
             binding.dispatchTick.setImageResource(R.mipmap.green_tick);
             binding.dispatchLine.setImageResource(R.mipmap.status_line_green);
             binding.dispatchDetail.setText("Your order is dispatched from seller");
             binding.dispatchDate.setText(data.getOrderStatus().getDispatched());
         }
-        if (!data.getOrderStatus().getCompleted().equals(""))
+        if (data.getOrderStatus().getCompleted()!=null && !data.getOrderStatus().getCompleted().equals(""))
         {
             binding.completedTick.setImageResource(R.mipmap.green_tick);
             binding.completedDetail.setText("Your order is completed");

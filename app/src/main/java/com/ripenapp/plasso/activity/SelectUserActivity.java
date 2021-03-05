@@ -1,6 +1,7 @@
 package com.ripenapp.plasso.activity;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.databinding.DataBindingUtil;
 
 import android.content.Intent;
@@ -48,33 +49,29 @@ public class SelectUserActivity extends BaseActivity implements View.OnClickList
             case R.id.buyerLayout:
                 clicked = true;
                 Preferences.setStringPreference(this, PrefEntity.LOGIN_AS,"2");
-                binding.buyerLayout.setBackgroundResource(R.drawable.round_selected);
-                binding.buyerLayout.setElevation(20);
                 binding.buyer.setImageResource(R.mipmap.buyer_selected);
                 binding.buyerTick.setVisibility(View.VISIBLE);
+                binding.buyerText.setTextColor(ContextCompat.getColor(this,R.color.colorPrimary));
                 binding.buyerTick.setImageResource(R.mipmap.green_tick);
                 binding.continueButton.setBackgroundResource(R.drawable.button_color);
 
-                binding.sellerLayout.setBackgroundResource(R.drawable.round_login);
-                binding.seller.setImageResource(R.mipmap.seler_unselect);
-                binding.sellerLayout.setElevation(0);
+                binding.seller.setImageResource(R.mipmap.seller_unselected);
                 binding.sellerTick.setVisibility(View.INVISIBLE);
+                binding.sellerText.setTextColor(ContextCompat.getColor(this,R.color.buttonGrayColor));
                 break;
 
             case R.id.sellerLayout:
                 clicked = true;
                 Preferences.setStringPreference(this,PrefEntity.LOGIN_AS,"1");
-                binding.sellerLayout.setBackgroundResource(R.drawable.round_selected);
-                binding.seller.setImageResource(R.mipmap.seler_select);
-                binding.sellerLayout.setElevation(20);
+                binding.seller.setImageResource(R.mipmap.seller_selected);
                 binding.sellerTick.setVisibility(View.VISIBLE);
                 binding.sellerTick.setImageResource(R.mipmap.green_tick);
+                binding.sellerText.setTextColor(ContextCompat.getColor(this,R.color.colorPrimary));
                 binding.continueButton.setBackgroundResource(R.drawable.button_color);
 
-                binding.buyerLayout.setBackgroundResource(R.drawable.round_login);
-                binding.buyerLayout.setElevation(0);
                 binding.buyer.setImageResource(R.mipmap.buyer_unselected);
                 binding.buyerTick.setVisibility(View.INVISIBLE);
+                binding.buyerText.setTextColor(ContextCompat.getColor(this,R.color.buttonGrayColor));
                 break;
         }
     }

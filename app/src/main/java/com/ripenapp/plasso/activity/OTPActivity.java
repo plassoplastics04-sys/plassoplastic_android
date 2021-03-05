@@ -93,15 +93,13 @@ public class OTPActivity extends BaseActivity implements VerificationListener, V
     public void onSendOtpResponse(SendOTPResponseCode sendOTPResponseCode, String s) {
         runOnUiThread(() -> {
             if (sendOTPResponseCode == SendOTPResponseCode.DIRECT_VERIFICATION_SUCCESSFUL_FOR_NUMBER || sendOTPResponseCode == SendOTPResponseCode.OTP_VERIFIED) {
-                if (binding.pinview.getText().toString().equals("") || binding.pinview.getText() == null)
-                    CommonUtils.alert(context, getString(R.string.enter_otp));
-                else {
-                    getLoginAPI(number);
-                }
+                new APIUtility().dismissDialog(true);
+                getLoginAPI(number);
 
             } else if (sendOTPResponseCode == SendOTPResponseCode.SMS_SUCCESSFUL_SEND_TO_NUMBER || sendOTPResponseCode == SendOTPResponseCode.DIRECT_VERIFICATION_FAILED_SMS_SUCCESSFUL_SEND_TO_NUMBER) {
                 // Otp send to number successfully
             } else {
+                new APIUtility().dismissDialog(true);
                 binding.pinview.setText("");
                 CommonUtils.alert(context,getString(R.string.invalid_otp));
             }
@@ -177,7 +175,12 @@ public class OTPActivity extends BaseActivity implements VerificationListener, V
     public void onClick(View view) {
         switch (view.getId()){
             case R.id.verifyButton:
-                SendOTP.getInstance().getTrigger().verify(binding.pinview.getText().toString());
+                if (binding.pinview.getText().toString().equals("") || binding.pinview.getText() == null)
+                    CommonUtils.alert(context, getString(R.string.enter_otp));
+                else {
+                    SendOTP.getInstance().getTrigger().verify(binding.pinview.getText().toString());
+                    new APIUtility().showDialog(context,true);
+                }
                 break;
             case R.id.resend:
                 SendOTP.getInstance().getTrigger().initiate();

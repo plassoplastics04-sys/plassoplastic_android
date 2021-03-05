@@ -5,6 +5,8 @@ import com.google.gson.annotations.SerializedName;
 public class SellerDetailsResponseStatus {
     @SerializedName("requested_at")
     private String requested_at;
+    @SerializedName("rejected_at")
+    private String rejected_at;
     @SerializedName("process_at")
     private String process_at;
     @SerializedName("picked_on")
@@ -18,6 +20,14 @@ public class SellerDetailsResponseStatus {
 
     public void setRequested_at(String requested_at) {
         this.requested_at = requested_at;
+    }
+
+    public String getRejected_at() {
+        return rejected_at;
+    }
+
+    public void setRejected_at(String rejected_at) {
+        this.rejected_at = rejected_at;
     }
 
     public String getProcess_at() {
