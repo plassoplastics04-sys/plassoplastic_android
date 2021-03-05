@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="12.5dp"
+    android:layout_marginTop="10dp"
+    android:id="@+id/filterCard">
+
+    <TextView
+        android:id="@+id/filterItem"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/round_8_green"
+        android:fontFamily="@font/axiforma_regular"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp"
+        android:text="Electronic Waste"
+        android:textColor="@color/colorPrimary"
+        android:textSize="13sp" />
+
+    <ImageView
+        android:id="@+id/check"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignEnd="@id/filterItem"
+        android:src="@mipmap/noun_tick_2836357" />
+</RelativeLayout>

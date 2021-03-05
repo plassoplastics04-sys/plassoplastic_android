@@ -1,0 +1,66 @@
+package com.ripenapp.plasso.modelClass.orderRating.request;
+
+import com.google.gson.annotations.SerializedName;
+
+public class OrderRatingRequest {
+    @SerializedName("order_id")
+    private int order_id;
+    @SerializedName("transaction")
+    private String transaction;
+    @SerializedName("quality_of_order")
+    private String quality_of_order;
+    @SerializedName("delivery")
+    private String delivery;
+    @SerializedName("others")
+    private String others;
+    @SerializedName("review")
+    private String Review;
+
+    public int getOrder_id() {
+        return order_id;
+    }
+
+    public void setOrder_id(int order_id) {
+        this.order_id = order_id;
+    }
+
+    public String getTransaction() {
+        return transaction;
+    }
+
+    public void setTransaction(String transaction) {
+        this.transaction = transaction;
+    }
+
+    public String getQuality_of_order() {
+        return quality_of_order;
+    }
+
+    public void setQuality_of_order(String quality_of_order) {
+        this.quality_of_order = quality_of_order;
+    }
+
+    public String getDelivery() {
+        return delivery;
+    }
+
+    public void setDelivery(String delivery) {
+        this.delivery = delivery;
+    }
+
+    public String getOthers() {
+        return others;
+    }
+
+    public void setOthers(String others) {
+        this.others = others;
+    }
+
+    public String getReview() {
+        return Review;
+    }
+
+    public void setReview(String review) {
+        Review = review;
+    }
+}

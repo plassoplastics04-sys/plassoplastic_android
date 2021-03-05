@@ -1,0 +1,240 @@
+<layout xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.facebook.shimmer.ShimmerFrameLayout
+                android:id="@+id/shimmer_view_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+                <include layout="@layout/shimmer" />
+
+            </com.facebook.shimmer.ShimmerFrameLayout>
+
+            <RelativeLayout
+                android:id="@+id/homeVerified"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="visible">
+
+                <RelativeLayout
+                    android:id="@+id/topLayout"
+                    android:layout_width="match_parent"
+                    android:layout_marginStart="15sp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:id="@+id/logo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="5dp"
+                        android:layout_centerVertical="true"
+                        android:src="@mipmap/logo_new"/>
+
+                    <ImageButton
+                        android:id="@+id/notificationButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:background="@android:color/transparent"
+                        android:padding="10dp"
+                        android:src="@mipmap/notifications" />
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/userName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/topLayout"
+                    android:layout_marginStart="15sp"
+                    android:layout_marginTop="30sp"
+                    android:fontFamily="@font/axiforma_semibold"
+                    android:text="Hi Abhishek,"
+                    android:textColor="@color/buttonGrayColor"
+                    android:textSize="17sp" />
+
+                <TextView
+                    android:id="@+id/rightPlace"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/userName"
+                    android:layout_marginHorizontal="16dp"
+                    android:layout_marginTop="20dp"
+                    android:fontFamily="@font/axiforma_semibold"
+                    android:text="@string/right_palce_to_sale_your_scrab"
+                    android:textColor="@color/black"
+                    android:textSize="24dp" />
+
+                <androidx.core.widget.NestedScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_below="@id/rightPlace"
+                    android:fillViewport="true"
+                    android:layout_marginVertical="20dp"
+                    android:overScrollMode="never">
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginTop="10dp">
+
+                        <androidx.viewpager.widget.ViewPager
+                            android:layout_width="match_parent"
+                            android:layout_height="155dp"
+                            android:layout_marginHorizontal="20dp"
+                            android:background="@drawable/round_selected"
+                            android:id="@+id/bannerViewpager"/>
+
+                        <com.rd.PageIndicatorView
+                            android:id="@+id/indicatorBanner"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:piv_animationType="worm"
+                            android:layout_centerHorizontal="true"
+                            app:piv_dynamicCount="false"
+                            app:piv_select="1"
+                            app:piv_viewPager="@id/bannerViewpager"
+                            app:piv_interactiveAnimation="true"
+                            app:piv_selectedColor="@color/colorPrimary"
+                            app:piv_unselectedColor="@color/textColor"
+                            app:piv_radius="4dp"
+                            android:visibility="gone"
+                            android:layout_alignBottom="@id/bannerViewpager"
+                            android:layout_marginBottom="10dp"
+                            app:piv_autoVisibility="true" />
+
+                        <androidx.viewpager.widget.ViewPager
+                            android:id="@+id/addViewPager"
+                            android:layout_width="match_parent"
+                            android:layout_height="155dp"
+                            android:layout_below="@id/bannerViewpager"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="20dp" />
+
+                        <com.rd.PageIndicatorView
+                            android:id="@+id/indicatorAdd"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            app:piv_animationType="worm"
+                            android:layout_centerHorizontal="true"
+                            app:piv_dynamicCount="false"
+                            app:piv_select="1"
+                            app:piv_viewPager="@id/addViewPager"
+                            app:piv_interactiveAnimation="true"
+                            app:piv_selectedColor="@color/colorPrimary"
+                            app:piv_unselectedColor="@color/textColor"
+                            app:piv_radius="4dp"
+                            android:visibility="gone"
+                            android:layout_alignBottom="@id/addViewPager"
+                            android:layout_marginBottom="10dp"
+                            app:piv_autoVisibility="true" />
+
+                        <RelativeLayout
+                            android:id="@+id/ratingLayout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@id/addViewPager"
+                            android:layout_marginTop="20dp">
+
+                            <TextView
+                                android:id="@+id/satisfied"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/axiforma_semibold"
+                                android:text="@string/satisfied_customer_priority"
+                                android:textColor="@color/black"
+                                android:layout_marginHorizontal="20dp"
+                                android:elevation="20dp"
+                                android:textSize="17sp"/>
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:id="@+id/ratingRecycler"
+                                android:layout_marginTop="10dp"
+                                tools:listitem="@layout/rating_card"
+                                android:layout_below="@id/satisfied"
+                                android:elevation="50dp"
+                                android:nestedScrollingEnabled="false"/>
+                        </RelativeLayout>
+                    </RelativeLayout>
+                </androidx.core.widget.NestedScrollView>
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/homeUnverified"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/logoUnverified"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="40dp"
+                    android:src="@mipmap/logo_new" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_centerInParent="true">
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:src="@mipmap/icon"/>
+
+                    <TextView
+                        android:id="@+id/unverifyHeading"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/your_profile_is_under_review"
+                        android:layout_marginTop="88dp"
+                        android:layout_marginHorizontal="30dp"
+                        android:layout_gravity="center_horizontal"
+                        android:textSize="19sp"
+                        android:gravity="center"
+                        android:textColor="@color/black"
+                        android:fontFamily="@font/axiforma_bold"/>
+
+                    <TextView
+                        android:id="@+id/message"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/we_will_get_back_to_you_soon"
+                        android:layout_gravity="center_horizontal"
+                        android:textSize="15sp"
+                        android:gravity="center"
+                        android:lineSpacingExtra="5dp"
+                        android:layout_marginHorizontal="30dp"
+                        android:fontFamily="@font/axiforma_regular"
+                        android:textColor="@color/black"/>
+                </LinearLayout>
+
+                <Button
+                    style="@style/ButtonStyle"
+                    android:layout_alignParentBottom="true"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginBottom="40dp"
+                    android:id="@+id/logOutButton"
+                    android:text="@string/log_out"/>
+            </RelativeLayout>
+        </LinearLayout>
+
+
+
+    </RelativeLayout>
+</layout>

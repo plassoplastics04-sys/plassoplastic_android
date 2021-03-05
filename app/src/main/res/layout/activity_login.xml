@@ -1,0 +1,213 @@
+<layout>
+    <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fitsSystemWindows="true"
+        tools:context=".activity.LoginActivity">
+
+        <ScrollView
+            android:id="@+id/scrollView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fillViewport="true"
+            android:isScrollContainer="false">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fitsSystemWindows="true">
+
+                <ImageView
+                    android:id="@+id/backButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="10dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@android:color/transparent"
+                    android:padding="10dp"
+                    android:src="@mipmap/back" />
+
+                <ImageView
+                    android:id="@+id/logo"
+                    android:layout_width="190dp"
+                    android:layout_height="90dp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="10dp"
+                    android:layout_below="@id/backButton"
+                    android:src="@mipmap/logo_black" />
+
+                <TextView
+                    android:id="@+id/getStarted"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/logo"
+                    android:layout_marginHorizontal="20sp"
+                    android:layout_marginTop="70dp"
+                    android:text="@string/get_started"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/tiempostext_bold"
+                    android:textSize="25dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/getStarted"
+                    android:layout_marginBottom="100dp"
+                    android:layout_marginTop="20sp"
+                    android:layout_marginHorizontal="20sp"
+                    android:background="@drawable/round_login"
+                    android:orientation="vertical">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingVertical="8dp"
+                        android:layout_weight="1">
+
+                        <com.hbb20.CountryCodePicker
+                            android:id="@+id/country_code"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:paddingHorizontal="15sp"
+                            android:theme="@style/countryCodeText"
+                            app:ccp_arrowColor="@color/black"
+                            app:ccp_arrowSize="30dp"
+                            app:ccp_contentColor="@color/black"
+                            app:ccp_defaultPhoneCode="91"
+                            app:ccp_showArrow="false"
+                            app:ccp_showFlag="true"
+                            android:layout_gravity="start"
+                            app:ccp_showFullName="true"
+                            app:ccp_showNameCode="true"
+                            app:ccp_textGravity="LEFT"
+                            app:ccp_clickable="false"/>
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:src="@drawable/down"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginEnd="20sp"/>
+                    </RelativeLayout>
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0.1dp"
+                        android:layout_gravity="center_vertical"
+                        android:background="@color/buttonGrayColor"
+                        android:alpha="0.6"/>
+                    <EditText
+                        android:id="@+id/mobNumber"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@android:color/transparent"
+                        android:fontFamily="@font/axiforma_medium"
+                        android:hint="@string/enter_mobile_number"
+                        android:imeOptions="actionDone"
+                        android:inputType="number"
+                        android:maxLength="10"
+                        android:maxLines="1"
+                        android:layout_weight="1"
+                        android:paddingHorizontal="20sp"
+                        android:paddingVertical="15sp"
+                        android:textColor="@color/black"
+                        android:textSize="17sp">
+                        <requestFocus/>
+                    </EditText>
+                    <!--<LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
+
+                        <com.hbb20.CountryCodePicker
+                            android:id="@+id/country_code"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center_vertical"
+                            android:paddingHorizontal="15sp"
+                            android:paddingVertical="5dp"
+                            android:theme="@style/countryCodeText"
+                            app:ccp_arrowColor="@color/black"
+                            app:ccp_arrowSize="30dp"
+                            app:ccp_contentColor="@color/black"
+                            app:ccp_defaultPhoneCode="91"
+                            app:ccp_showArrow="false"
+                            android:layout_marginEnd="50dp"
+                            app:ccp_showFlag="true"
+                            android:layout_gravity="start"
+                            app:ccp_showFullName="true"
+                            app:ccp_showNameCode="true"
+                            app:ccp_textGravity="LEFT" />
+
+                        <ImageView
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:src="@drawable/down"
+                            android:layout_gravity="end|center_vertical"/>
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0.1dp"
+                        android:layout_gravity="center_vertical"
+                        android:background="@color/buttonGrayColor"
+                        android:alpha="0.6"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <EditText
+                            android:id="@+id/mobNumber"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@android:color/transparent"
+                            android:fontFamily="@font/axiforma_medium"
+                            android:hint="@string/enter_mobile_number"
+                            android:imeOptions="actionDone"
+                            android:inputType="number"
+                            android:maxLength="10"
+                            android:maxLines="1"
+                            android:paddingHorizontal="18dp"
+                            android:paddingVertical="5dp"
+                            android:textColor="@color/black"
+                            android:textSize="17sp">
+                            <requestFocus/>
+                        </EditText>
+                    </LinearLayout>-->
+                </LinearLayout>
+
+            </RelativeLayout>
+        </ScrollView>
+
+        <RelativeLayout
+            android:id="@+id/sendCode"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_alignParentBottom="true"
+            android:layout_margin="20dp"
+            android:background="@drawable/button_unselect"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/buttonText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_centerInParent="true"
+                android:fontFamily="@font/axiforma_medium"
+                android:gravity="center"
+                android:text="@string/send_code"
+                android:textColor="@color/white"
+                android:textSize="17sp" />
+        </RelativeLayout>
+    </RelativeLayout>
+
+</layout>

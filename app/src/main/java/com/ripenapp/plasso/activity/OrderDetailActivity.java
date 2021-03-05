@@ -1,0 +1,340 @@
+package com.ripenapp.plasso.activity;
+
+import androidx.core.content.ContextCompat;
+import androidx.databinding.DataBindingUtil;
+import androidx.recyclerview.widget.GridLayoutManager;
+
+import android.Manifest;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.Gravity;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.AnimationUtils;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.ripenapp.plasso.R;
+import com.ripenapp.plasso.adapter.ImageAdapter;
+import com.ripenapp.plasso.databinding.ActivityOrderDetailBinding;
+import com.ripenapp.plasso.modelClass.onGoingOrder.request.OrderStatusDetailRequest;
+import com.ripenapp.plasso.modelClass.onGoingOrder.response.OrderStatusDetailResponseData;
+import com.ripenapp.plasso.modelClass.onGoingOrder.response.OrderStatusDetailResponseWrapper;
+import com.ripenapp.plasso.modelClass.orderRequest.request.OrderRequest;
+import com.ripenapp.plasso.modelClass.orderRequest.response.OrderRequestResponseWrapper;
+import com.ripenapp.plasso.modelClass.productDetails.request.ProductDetailRequest;
+import com.ripenapp.plasso.modelClass.productDetails.response.ProductDetailResponseData;
+import com.ripenapp.plasso.modelClass.productDetails.response.ProductDetailResponseWrapper;
+import com.ripenapp.plasso.preferences.PrefEntity;
+import com.ripenapp.plasso.preferences.Preferences;
+import com.ripenapp.plasso.retrofit.APIUtility;
+import com.ripenapp.plasso.utils.CommonUtils;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class OrderDetailActivity extends BaseActivity implements View.OnClickListener {
+    ActivityOrderDetailBinding binding;
+    private List<String> imageList = new ArrayList<>();
+    private String productId= "",type ="",credit ="0";
+    private Context context;
+    private ImageAdapter imageAdapter;
+    private String creditStatus ="";
+    private BottomSheetDialog bottomSheetDialog;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+        super.onCreate(savedInstanceState);
+        binding = DataBindingUtil.setContentView(this,R.layout.activity_order_detail);
+        context = OrderDetailActivity.this;
+        setListener();
+    }
+
+    private void setListener() {
+        bottomSheetDialog = new BottomSheetDialog(context,R.style.SheetDialog);
+        if (getIntent().getStringExtra("id")!=null && !getIntent().getStringExtra("id").equals(""))
+            productId = getIntent().getStringExtra("id");
+        type = getIntent().getStringExtra("type");
+        creditStatus = Preferences.getStringPreference(context,PrefEntity.CREDIT_OPTTION);
+        if (type.equals("home")) {
+            if (creditStatus.equals("0"))
+                binding.creditCheck.setVisibility(View.GONE);
+            else
+                binding.creditCheck.setVisibility(View.VISIBLE);
+            binding.homeDetails.setVisibility(View.VISIBLE);
+            binding.requestDetails.setVisibility(View.GONE);
+            binding.supportButton.setVisibility(View.GONE);
+            getProductDetails(productId);
+        }else {
+            binding.homeDetails.setVisibility(View.GONE);
+            binding.requestDetails.setVisibility(View.VISIBLE);
+            binding.supportButton.setVisibility(View.VISIBLE);
+            getRequestedOrderDetails(productId);
+        }
+        binding.backButton.setOnClickListener(this);
+        binding.requestButton.setOnClickListener(this);
+        binding.creditCheck.setOnClickListener(this);
+        binding.supportButton.setOnClickListener(this);
+    }
+
+    private void getRequestedOrderDetails(String productId) {
+        OrderStatusDetailRequest request = new OrderStatusDetailRequest();
+        request.setOrder_id(productId);
+        request.setOrder_status_type(2);
+
+        new APIUtility().orderStatusDetails(context, true, Preferences.getStringPreference(context, PrefEntity.TOKEN), request, new APIUtility.APIResponseListener<OrderStatusDetailResponseWrapper>() {
+            @Override
+            public void onReceiveResponse(OrderStatusDetailResponseWrapper response) {
+                if (response!=null && response.getStatus()==200) {
+                    if (response.getData()!=null && response.getData().getQuantity()!=null)
+                        setRequestedData(response.getData());
+                    else {
+                        showDialog(getString(R.string.your_product_already_accepted));
+                    }
+                }
+            }
+
+            @Override
+            public void onStatusFailed(OrderStatusDetailResponseWrapper response) {
+                CommonUtils.alert(context,response.getMessage());
+            }
+
+            @Override
+            public void onFailure() {
+                CommonUtils.alert(context,getString(R.string.somethingwentwrong));
+            }
+        });
+    }
+
+    private void showDialog(String string) {
+        Dialog dialog = new Dialog(context);
+        ((ViewGroup)dialog.getWindow().getDecorView()).getChildAt(0).startAnimation(AnimationUtils.loadAnimation(context,android.R.anim.fade_in));
+        dialog.setCancelable(true);
+        dialog.setCanceledOnTouchOutside(true);
+        dialog.setContentView(R.layout.alert_dialog);
+        dialog.getWindow().setBackgroundDrawableResource(R.drawable.round20);
+
+        TextView title = dialog.findViewById(R.id.title);
+        title.setText(R.string.app_name);
+
+        TextView message = dialog.findViewById(R.id.message);
+        message.setText(string);
+
+        View view = dialog.findViewById(R.id.viewCenter);
+        view.setVisibility(View.GONE);
+
+        TextView dialogButton = dialog.findViewById(R.id.okCenter);
+        dialogButton.setVisibility(View.VISIBLE);
+        dialogButton.setGravity(Gravity.CENTER_HORIZONTAL);
+        dialogButton.setOnClickListener(v -> {
+            dialog.dismiss();
+            onBackPressed();
+        });
+        dialog.show();
+    }
+
+    private void setRequestedData(OrderStatusDetailResponseData data) {
+        binding.getRequestQuantity.setText(data.getQuantity());
+        if (data.getProduct()!=null) {
+            binding.scrapType.setText(data.getProduct().getScrap_type().getScrap_type_name());
+            binding.validity.setText(data.getProduct().getValidity());
+            binding.colorName.setText(data.getProduct().getScrap_type_color().getColor_name());
+            binding.quantity.setText(data.getProduct().getQuantity() + getString(R.string.kg));
+            if (data.getProduct().getWash_type()==0) {
+                binding.washType.setText(getString(R.string.unwashed));
+                binding.shortageView.setText(getString(R.string.shortage));
+                binding.shortagePercent.setText(data.getProduct().getShortage()+"%");
+            }
+            else {
+                binding.washType.setText(getString(R.string.washed));
+                binding.shortageView.setText(getString(R.string.moisture));
+                binding.shortagePercent.setText(data.getProduct().getMoisture()+"%");
+            }
+            binding.application.setText(data.getProduct().getApplication());
+
+            for (int i =0;i<data.getProduct().getProduct_images().size();i++)
+                imageList.add(data.getProduct().getProduct_images().get(i).getImage());
+
+            if (data.getProduct().getProduct_images().size()>0)
+            {
+                binding.imageLayout.setVisibility(View.VISIBLE);
+                imageAdapter = new ImageAdapter(context,imageList);
+                binding.imageRecycler.setLayoutManager(new GridLayoutManager(context, 2));
+                binding.imageRecycler.setAdapter(imageAdapter);
+            }else {
+                binding.imageLayout.setVisibility(View.GONE);
+            }
+
+            binding.getRequestQuantity.setText(data.getQuantity() + getString(R.string.kg));
+        }else {
+            binding.scrapType.setText(data.getScrap_type().getScrap_type_name());
+            binding.validity.setText(data.getRequested_at());
+            binding.colorName.setText(data.getScrap_type_color().getColor_name());
+            binding.quantity.setText(data.getQuantity() + getString(R.string.kg));
+            if (data.getWash_type().equals("0")) {
+                binding.washType.setText(getString(R.string.unwashed));
+                binding.shortageView.setText(getString(R.string.shortage));
+                binding.shortagePercent.setText(data.getShortage()+"%");
+            }
+            else {
+                binding.washType.setText(getString(R.string.washed));
+                binding.shortageView.setText(getString(R.string.moisture));
+                binding.shortagePercent.setText(data.getMoisture()+"%");
+            }
+            binding.application.setVisibility(View.GONE);
+            binding.applicationView.setVisibility(View.GONE);
+            binding.imageLayout.setVisibility(View.GONE);
+        }
+    }
+
+    private void getProductDetails(String productId) {
+        ProductDetailRequest request = new ProductDetailRequest();
+        request.setProduct_id(productId);
+
+        new APIUtility().productDetails(context, true, Preferences.getStringPreference(context, PrefEntity.TOKEN), request, new APIUtility.APIResponseListener<ProductDetailResponseWrapper>() {
+            @Override
+            public void onReceiveResponse(ProductDetailResponseWrapper response) {
+                if (response!=null && response.getStatus()==200)
+                    if (response.getData()!=null)
+                        setData(response.getData());
+                    else
+                        CommonUtils.alert(context,"Your product is already accepted");
+
+            }
+
+            @Override
+            public void onStatusFailed(ProductDetailResponseWrapper response) {
+                CommonUtils.alert(context,response.getMessage());
+            }
+
+            @Override
+            public void onFailure() {
+                CommonUtils.alert(context,getString(R.string.somethingwentwrong));
+            }
+        });
+    }
+
+    private void setData(ProductDetailResponseData data) {
+        binding.scrapType.setText(data.getScrap_type().getScrap_type_name());
+        binding.validity.setText(data.getValidity());
+        binding.colorName.setText(data.getScrap_type_color().getColor_name());
+        binding.quantity.setText(data.getQuantity()+getString(R.string.kg));
+        if (data.getWash_type()==0) {
+            binding.washType.setText(getString(R.string.unwashed));
+            binding.shortageView.setText(getString(R.string.shortage));
+            binding.shortagePercent.setText(data.getShortage()+"%");
+        }
+        else {
+            binding.washType.setText(R.string.washed);
+            binding.shortageView.setText(getString(R.string.moisture));
+            binding.shortagePercent.setText(data.getMoisture()+"%");
+        }
+        binding.application.setText(data.getApplication());
+
+        for (int i =0;i<data.getProduct_images().size();i++)
+            imageList.add(data.getProduct_images().get(i).getImage());
+
+        if (data.getProduct_images().size()>0)
+        {
+            binding.imageLayout.setVisibility(View.VISIBLE);
+            imageAdapter = new ImageAdapter(context,imageList);
+            binding.imageRecycler.setLayoutManager(new GridLayoutManager(context, 2));
+            binding.imageRecycler.setAdapter(imageAdapter);
+        }else {
+            binding.imageLayout.setVisibility(View.GONE);
+        }
+
+    }
+
+    @Override
+    public void onClick(View view) {
+        switch (view.getId())
+        {
+            case R.id.backButton:
+                onBackPressed();
+                finish();
+                break;
+            case R.id.requestButton:
+                if(binding.requredQuantity.getText().toString().trim().isEmpty())
+                    CommonUtils.alert(context,getString(R.string.enter_require_quantity));
+                else if (Integer.parseInt(binding.requredQuantity.getText().toString().trim())<=0)
+                    CommonUtils.alert(context,"Required quantity must be greater than 0");
+                else
+                    getOrderRequestAPI();
+                break;
+            case R.id.creditCheck:
+                if (binding.creditCheck.isChecked())
+                {
+                    binding.creditCheck.setChecked(true);
+                    credit = "1";
+                }else {
+                    binding.creditCheck.setChecked(false);
+                    credit ="0";
+                }
+                break;
+            case R.id.supportButton:
+                filterBottom();
+                break;
+        }
+    }
+
+    private void filterBottom() {
+        View view = LayoutInflater.from(context).inflate(R.layout.support_bottom,null);
+        bottomSheetDialog.setContentView(view);
+        bottomSheetDialog.setCanceledOnTouchOutside(true);
+        bottomSheetDialog.show();
+        LinearLayout call = view.findViewById(R.id.callLayout);
+        LinearLayout chat = view.findViewById(R.id.chatLayout);
+        call.setOnClickListener(view1 -> setCalling());
+    }
+
+    private void setCalling() {
+        if ((ContextCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED)) {
+            String[] permission = new String[]{Manifest.permission.CALL_PHONE};
+            CommonUtils.requestMultiplePermissions(this, permission);
+        }else {
+            Intent intent = new Intent(Intent.ACTION_DIAL);
+            String temp = "tel:" + getString(R.string.contactlNumber);
+            intent.setData(Uri.parse(temp));
+            startActivity(intent);
+        }
+    }
+
+    private void getOrderRequestAPI() {
+        OrderRequest request = new OrderRequest();
+        request.setProduct_id(productId);
+        if (!binding.requredQuantity.getText().toString().isEmpty()) {
+            request.setRequired_quantity(Integer.parseInt(binding.requredQuantity.getText().toString()));
+        }
+        request.setCredit(credit);
+
+        new APIUtility().orderRequest(context, true, Preferences.getStringPreference(context, PrefEntity.TOKEN), request, new APIUtility.APIResponseListener<OrderRequestResponseWrapper>() {
+            @Override
+            public void onReceiveResponse(OrderRequestResponseWrapper response) {
+                if (response!=null && response.getStatus()==200)
+                {
+                    onBackPressed();
+                    Toast.makeText(context, response.getMessage(), Toast.LENGTH_SHORT).show();
+                }
+            }
+
+            @Override
+            public void onStatusFailed(OrderRequestResponseWrapper response) {
+                CommonUtils.alert(context,response.getMessage());
+            }
+
+            @Override
+            public void onFailure() {
+                CommonUtils.alert(context,getString(R.string.somethingwentwrong));
+            }
+        });
+    }
+}

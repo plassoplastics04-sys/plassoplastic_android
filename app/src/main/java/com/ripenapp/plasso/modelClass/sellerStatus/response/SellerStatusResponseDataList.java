@@ -1,0 +1,99 @@
+package com.ripenapp.plasso.modelClass.sellerStatus.response;
+
+import com.google.gson.annotations.SerializedName;
+import com.ripenapp.plasso.modelClass.scrapColor.response.ScrapColorResponseData;
+import com.ripenapp.plasso.modelClass.scrapType.ScrapTypeData;
+import com.ripenapp.plasso.modelClass.sellerOrderDetails.response.SellerDetailsResponseScrapType;
+
+public class SellerStatusResponseDataList {
+    @SerializedName("id")
+    private int id;
+    @SerializedName("seller_id")
+    private int seller_id;
+    @SerializedName("scrap_type_id")
+    private int scrap_type_id;
+    @SerializedName("scrap_type_color_id")
+    private int scrap_type_color_id;
+    @SerializedName("quantity")
+    private String quantity;
+    @SerializedName("created_at")
+    private String created_at;
+    @SerializedName("requested_at")
+    private String requested_at;
+    @SerializedName("scrap_type")
+    private SellerDetailsResponseScrapType scrap_type;
+    @SerializedName("scrap_type_color")
+    private SellerStatusColorResponse scrap_type_color;
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getSeller_id() {
+        return seller_id;
+    }
+
+    public void setSeller_id(int seller_id) {
+        this.seller_id = seller_id;
+    }
+
+    public int getScrap_type_id() {
+        return scrap_type_id;
+    }
+
+    public void setScrap_type_id(int scrap_type_id) {
+        this.scrap_type_id = scrap_type_id;
+    }
+
+    public int getScrap_type_color_id() {
+        return scrap_type_color_id;
+    }
+
+    public void setScrap_type_color_id(int scrap_type_color_id) {
+        this.scrap_type_color_id = scrap_type_color_id;
+    }
+
+    public String getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(String quantity) {
+        this.quantity = quantity;
+    }
+
+    public String getCreated_at() {
+        return created_at;
+    }
+
+    public void setCreated_at(String created_at) {
+        this.created_at = created_at;
+    }
+
+    public String getRequested_at() {
+        return requested_at;
+    }
+
+    public void setRequested_at(String requested_at) {
+        this.requested_at = requested_at;
+    }
+
+    public SellerDetailsResponseScrapType getScrap_type() {
+        return scrap_type;
+    }
+
+    public void setScrap_type(SellerDetailsResponseScrapType scrap_type) {
+        this.scrap_type = scrap_type;
+    }
+
+    public SellerStatusColorResponse getScrap_type_color() {
+        return scrap_type_color;
+    }
+
+    public void setScrap_type_color(SellerStatusColorResponse scrap_type_color) {
+        this.scrap_type_color = scrap_type_color;
+    }
+}

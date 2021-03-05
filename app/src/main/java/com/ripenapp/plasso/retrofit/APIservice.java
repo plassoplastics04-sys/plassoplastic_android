@@ -1,0 +1,114 @@
+package com.ripenapp.plasso.retrofit;
+
+import com.ripenapp.plasso.modelClass.accountStatus.StatusResponseWrapper;
+import com.ripenapp.plasso.modelClass.buyerHome.request.BuyerHomeRequest;
+import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseWrapper;
+import com.ripenapp.plasso.modelClass.login.request.LoginRequest;
+import com.ripenapp.plasso.modelClass.login.response.LoginResponseWrapper;
+import com.ripenapp.plasso.modelClass.onGoingOrder.request.OrderStatusDetailRequest;
+import com.ripenapp.plasso.modelClass.onGoingOrder.response.OrderStatusDetailResponseWrapper;
+import com.ripenapp.plasso.modelClass.orderHistory.request.HistoryRequest;
+import com.ripenapp.plasso.modelClass.orderHistory.response.HistoryResponseWrapper;
+import com.ripenapp.plasso.modelClass.orderRating.request.OrderRatingRequest;
+import com.ripenapp.plasso.modelClass.orderRating.response.OrderRatingResponseWrapper;
+import com.ripenapp.plasso.modelClass.orderRequest.request.OrderRequest;
+import com.ripenapp.plasso.modelClass.orderRequest.response.OrderRequestResponseWrapper;
+import com.ripenapp.plasso.modelClass.orderStatusRequest.request.OrderStatusRequest;
+import com.ripenapp.plasso.modelClass.orderStatusRequest.response.OrderStatusRequestResponseWrapper;
+import com.ripenapp.plasso.modelClass.productDetails.request.ProductDetailRequest;
+import com.ripenapp.plasso.modelClass.productDetails.response.ProductDetailResponseWrapper;
+import com.ripenapp.plasso.modelClass.purchaseRequest.request.PurchaseRequest;
+import com.ripenapp.plasso.modelClass.purchaseRequest.response.PurchaseRequestResponseWrapper;
+import com.ripenapp.plasso.modelClass.saleProduct.SaleProductResponseWrapper;
+import com.ripenapp.plasso.modelClass.scrapColor.request.ScrapColorRequest;
+import com.ripenapp.plasso.modelClass.scrapColor.response.ScrapColorResponseWrapper;
+import com.ripenapp.plasso.modelClass.scrapType.ScrapTypeWrapper;
+import com.ripenapp.plasso.modelClass.sellerHome.SellerHomeResponseWrapper;
+import com.ripenapp.plasso.modelClass.sellerOrderDetails.request.SellerDetailRequest;
+import com.ripenapp.plasso.modelClass.sellerOrderDetails.response.SellerDetailResponseWrapper;
+import com.ripenapp.plasso.modelClass.sellerRatingReview.SellerRatingRequest;
+import com.ripenapp.plasso.modelClass.sellerStatus.request.SellerStatusRequest;
+import com.ripenapp.plasso.modelClass.sellerStatus.response.SellerStatusResponseWrapper;
+import com.ripenapp.plasso.modelClass.signUp.request.SignUpRequest;
+import com.ripenapp.plasso.modelClass.signUp.response.SignUpResponseWrapper;
+import com.ripenapp.plasso.modelClass.tryAgain.TryAgainResponseWrapper;
+import com.ripenapp.plasso.modelClass.viewAll.request.ViewAllRequest;
+import com.ripenapp.plasso.modelClass.viewAll.response.ViewAllResponseWrapper;
+
+import okhttp3.MultipartBody;
+import okhttp3.RequestBody;
+import retrofit2.Call;
+import retrofit2.http.Body;
+import retrofit2.http.GET;
+import retrofit2.http.Header;
+import retrofit2.http.POST;
+import retrofit2.http.PUT;
+import retrofit2.http.Query;
+
+public interface APIservice {
+    @POST("api/login")
+    Call<LoginResponseWrapper> login(@Body LoginRequest request);
+
+    @POST("api/signup")
+    Call<SignUpResponseWrapper> signUp(@Body MultipartBody requestBody);
+
+    @GET("api/user/check-status")
+    Call<StatusResponseWrapper> accountStatus(@Header("Authorization") String token);
+
+    @POST("api/user/home")
+    Call<BuyerHomeResponseWrapper> buyerHome(@Header("Authorization") String token, @Body BuyerHomeRequest request);
+
+    @POST("api/user/product-details")
+    Call<ProductDetailResponseWrapper> productDetails(@Header("Authorization") String token, @Body ProductDetailRequest request);
+
+    @GET("api/scrap-type")
+    Call<ScrapTypeWrapper> scrapType();
+
+    @POST("api/scrap-type-color")
+    Call<ScrapColorResponseWrapper> scrapColor(@Body ScrapColorRequest request);
+
+    @POST("api/user/view-all-product")
+    Call<ViewAllResponseWrapper> viewAllScrap(@Header("Authorization") String token, @Body ViewAllRequest request,@Query("page") int page);
+
+    @POST("api/user/order-request")
+    Call<OrderRequestResponseWrapper> orderRequest(@Header("Authorization") String token, @Body OrderRequest request);
+
+    @POST("api/user/order-status")
+    Call<OrderStatusRequestResponseWrapper> orderStatusRequest(@Header("Authorization") String token, @Body OrderStatusRequest request, @Query("page") int page);
+
+    @POST("api/user/order-details")
+    Call<OrderStatusDetailResponseWrapper> orderStatusDetail(@Header("Authorization") String token, @Body OrderStatusDetailRequest request);
+
+    @POST("api/user/custom-order-request")
+    Call<PurchaseRequestResponseWrapper> purchaseRequest(@Header("Authorization") String token, @Body PurchaseRequest request);
+
+    @POST("api/user/rating-review")
+    Call<OrderRatingResponseWrapper> orderRating(@Header("Authorization") String token, @Body OrderRatingRequest request);
+
+    @POST("api/user/order-history")
+    Call<HistoryResponseWrapper> orderHistory(@Header("Authorization") String token, @Body HistoryRequest request, @Query("page") int page);
+
+    @GET("api/seller/check-status")
+    Call<StatusResponseWrapper> sellerAccountStatus(@Header("Authorization") String token);
+
+    @GET("api/seller/home")
+    Call<SellerHomeResponseWrapper> sellerHome(@Header("Authorization") String token);
+
+    @POST("api/seller/add-product")
+    Call<SaleProductResponseWrapper> saleProduct(@Header("Authorization") String token,@Body MultipartBody requestBody);
+
+    @POST("api/seller/product/status")
+    Call<SellerStatusResponseWrapper> sellerOrderStatus(@Header("Authorization") String token, @Body SellerStatusRequest request, @Query("page") int page);
+
+    @POST("api/seller/product/status-details")
+    Call<SellerDetailResponseWrapper> sellerOrderDetails(@Header("Authorization") String token, @Body SellerDetailRequest request);
+
+    @POST("api/seller/rating-review")
+    Call<OrderRatingResponseWrapper> sellerRating(@Header("Authorization") String token, @Body SellerRatingRequest request);
+
+    @GET("api/seller/try-again")
+    Call<TryAgainResponseWrapper> sellerTryAgain(@Header("Authorization") String token);
+
+    @GET("api/user/try-again")
+    Call<TryAgainResponseWrapper> buyerTryAgain(@Header("Authorization") String token);
+}

@@ -1,0 +1,193 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".activity.SignUpActivity">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/backButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="6dp"
+                android:layout_marginTop="20sp"
+                android:background="@android:color/transparent"
+                android:padding="10dp"
+                android:src="@mipmap/back" />
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_below="@id/backButton"
+                android:visibility="gone"
+                android:id="@+id/imageLayout">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/profileImage"
+                    android:layout_width="130dp"
+                    android:layout_height="130dp"
+                    android:layout_centerHorizontal="true"
+                    android:padding="4dp"
+                    android:background="@drawable/circle"
+                    android:src="@mipmap/bitmap" />
+
+                <ImageButton
+                    android:id="@+id/camera"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:background="@android:color/transparent"
+                    android:src="@mipmap/camera" />
+            </RelativeLayout>
+            <TextView
+                android:id="@+id/businessDetails"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/imageLayout"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="20sp"
+                android:fontFamily="@font/tiempostext_bold"
+                android:text="@string/business_details"
+                android:textColor="@color/black"
+                android:textSize="24dp" />
+
+            <EditText
+                android:id="@+id/userName"
+                style="@style/EditTextStyle"
+                android:layout_below="@id/businessDetails"
+                android:layout_marginTop="30dp"
+                android:paddingHorizontal="16dp"
+                android:imeOptions="actionNext"
+                android:inputType="textPersonName|textCapWords"
+                android:maxLines="1"
+                android:hint="@string/enter_your_name"/>
+
+            <EditText
+                android:id="@+id/companyName"
+                style="@style/EditTextStyle"
+                android:layout_below="@id/userName"
+                android:layout_marginTop="20sp"
+                android:paddingHorizontal="16dp"
+                android:hint="@string/enter_company_name"
+                android:imeOptions="actionNext"
+                android:inputType="text"
+                android:maxLines="1"/>
+
+            <RelativeLayout
+                android:id="@+id/typeLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/round_login"
+                android:layout_below="@id/companyName"
+                android:layout_marginVertical="16dp"
+                android:layout_marginHorizontal="20dp">
+
+                <Spinner
+                    android:id="@+id/businessType"
+                    style="@style/Spinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_alignParentStart="true"
+                    android:overlapAnchor="false"
+                    android:background="@android:color/transparent" />
+
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/down"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginEnd="16dp"/>
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/panLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/typeLayout">
+
+                <EditText
+                    android:id="@+id/panNumber"
+                    style="@style/EditTextStyle"
+                    android:paddingHorizontal="16dp"
+                    android:hint="@string/enter_company_pan_no"
+                    android:imeOptions="actionNext"
+                    android:inputType="textCapCharacters"
+                    android:maxLength="10"
+                    android:maxLines="1"/>
+
+                <ImageView
+                    android:id="@+id/panCheck"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="30dp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/gstLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20sp"
+                android:layout_below="@id/panLayout">
+
+                <EditText
+                    android:id="@+id/gstNumber"
+                    style="@style/EditTextStyle"
+                    android:hint="@string/enter_gst_no"
+                    android:imeOptions="actionNext"
+                    android:inputType="textCapCharacters"
+                    android:paddingStart="13sp"
+                    android:maxLength="15"
+                    android:maxLines="1"/>
+
+                <ImageView
+                    android:id="@+id/gstCheck"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="30dp" />
+            </RelativeLayout>
+
+            <EditText
+                android:id="@+id/emailAddress"
+                style="@style/EditTextStyle"
+                android:layout_below="@id/gstLayout"
+                android:layout_marginTop="20sp"
+                android:paddingHorizontal="16dp"
+                android:hint="@string/enter_email_address"
+                android:imeOptions="actionDone"
+                android:inputType="text"
+                android:maxLines="1"/>
+
+            <TextView
+                android:id="@+id/locationView"
+                style="@style/EditTextStyle"
+                android:layout_below="@id/emailAddress"
+                android:layout_marginTop="20sp"
+                android:hint="@string/location"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:maxLines="1"
+                android:drawablePadding="20sp"
+                app:drawableEndCompat="@mipmap/location_pin" />
+
+            <Button
+                android:id="@+id/continueButton"
+                style="@style/ButtonStyle"
+                android:layout_below="@id/locationView"
+                android:layout_marginVertical="50dp"
+                android:layout_marginHorizontal="20sp"
+                android:text="@string/continue_text" />
+        </RelativeLayout>
+    </ScrollView>
+</layout>

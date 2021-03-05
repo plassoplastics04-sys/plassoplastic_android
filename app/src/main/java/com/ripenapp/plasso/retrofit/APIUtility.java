@@ -1,0 +1,783 @@
+package com.ripenapp.plasso.retrofit;
+
+import android.content.Context;
+import android.util.Log;
+
+import com.google.gson.Gson;
+import com.ripenapp.plasso.R;
+import com.ripenapp.plasso.modelClass.accountStatus.StatusResponseWrapper;
+import com.ripenapp.plasso.modelClass.buyerHome.request.BuyerHomeRequest;
+import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseWrapper;
+import com.ripenapp.plasso.modelClass.login.request.LoginRequest;
+import com.ripenapp.plasso.modelClass.login.response.LoginResponseWrapper;
+import com.ripenapp.plasso.modelClass.onGoingOrder.request.OrderStatusDetailRequest;
+import com.ripenapp.plasso.modelClass.onGoingOrder.response.OrderStatusDetailResponseWrapper;
+import com.ripenapp.plasso.modelClass.orderHistory.request.HistoryRequest;
+import com.ripenapp.plasso.modelClass.orderHistory.response.HistoryResponseWrapper;
+import com.ripenapp.plasso.modelClass.orderRating.request.OrderRatingRequest;
+import com.ripenapp.plasso.modelClass.orderRating.response.OrderRatingResponseWrapper;
+import com.ripenapp.plasso.modelClass.orderRequest.request.OrderRequest;
+import com.ripenapp.plasso.modelClass.orderRequest.response.OrderRequestResponseWrapper;
+import com.ripenapp.plasso.modelClass.orderStatusRequest.request.OrderStatusRequest;
+import com.ripenapp.plasso.modelClass.orderStatusRequest.response.OrderStatusRequestResponseWrapper;
+import com.ripenapp.plasso.modelClass.productDetails.request.ProductDetailRequest;
+import com.ripenapp.plasso.modelClass.productDetails.response.ProductDetailResponseWrapper;
+import com.ripenapp.plasso.modelClass.purchaseRequest.request.PurchaseRequest;
+import com.ripenapp.plasso.modelClass.purchaseRequest.response.PurchaseRequestResponseWrapper;
+import com.ripenapp.plasso.modelClass.saleProduct.SaleProductResponseWrapper;
+import com.ripenapp.plasso.modelClass.scrapColor.request.ScrapColorRequest;
+import com.ripenapp.plasso.modelClass.scrapColor.response.ScrapColorResponseWrapper;
+import com.ripenapp.plasso.modelClass.scrapType.ScrapTypeWrapper;
+import com.ripenapp.plasso.modelClass.sellerHome.SellerHomeResponseWrapper;
+import com.ripenapp.plasso.modelClass.sellerOrderDetails.request.SellerDetailRequest;
+import com.ripenapp.plasso.modelClass.sellerOrderDetails.response.SellerDetailResponseWrapper;
+import com.ripenapp.plasso.modelClass.sellerRatingReview.SellerRatingRequest;
+import com.ripenapp.plasso.modelClass.sellerStatus.request.SellerStatusRequest;
+import com.ripenapp.plasso.modelClass.sellerStatus.response.SellerStatusResponseWrapper;
+import com.ripenapp.plasso.modelClass.signUp.request.SignUpRequest;
+import com.ripenapp.plasso.modelClass.signUp.response.SignUpResponseWrapper;
+import com.ripenapp.plasso.modelClass.tryAgain.TryAgainResponseWrapper;
+import com.ripenapp.plasso.modelClass.viewAll.request.ViewAllRequest;
+import com.ripenapp.plasso.modelClass.viewAll.response.ViewAllResponseData;
+import com.ripenapp.plasso.modelClass.viewAll.response.ViewAllResponseWrapper;
+import com.ripenapp.plasso.utils.CommonUtils;
+import com.ripenapp.plasso.utils.ProcessDialog;
+
+import okhttp3.MultipartBody;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
+
+public class APIUtility {
+
+    public static final String BASE_URL = "http://13.235.176.85/plasso-plastic/";
+    private APIservice apIservice = null;
+
+    private static final String TAG = "APIUtility";
+
+
+    public APIUtility() {
+        APIServiceGenerator.setBaseUrl(BASE_URL);
+        APIServiceGenerator.addHeader("Content-Type", "application/json");
+
+        apIservice = APIServiceGenerator.createService(APIservice.class);
+    }
+
+    public void showDialog(Context context, boolean isDialog) {
+        if (isDialog) {
+            ProcessDialog.start(context);
+        }
+    }
+
+    public void dismissDialog(boolean isDialog) {
+        if (isDialog) {
+            ProcessDialog.dismiss();
+        }
+    }
+
+    public void login(Context context, final boolean isDialog, LoginRequest request, final APIResponseListener<LoginResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.login(request).enqueue(new Callback<LoginResponseWrapper>() {
+                @Override
+                public void onResponse(Call<LoginResponseWrapper> call, Response<LoginResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else if (response.body().getStatus() == 400) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+
+                    dismissDialog(isDialog);
+
+                }
+
+                @Override
+                public void onFailure(Call<LoginResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+
+                    CommonUtils.log("fail", new Gson().toJson(t.getMessage()));
+
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void signUp(Context context, final boolean isDialog, MultipartBody request, final APIResponseListener<SignUpResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+            APIservice apIservice = new RetrofitInstance(context).getRetrofitInstance().create(APIservice.class);
+            apIservice.signUp(request).enqueue(new Callback<SignUpResponseWrapper>() {
+                @Override
+                public void onResponse(Call<SignUpResponseWrapper> call, Response<SignUpResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+
+                }
+
+                @Override
+                public void onFailure(Call<SignUpResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                }
+            });
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void accountStatus(Context context, final boolean isDialog, String token, final APIResponseListener<StatusResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.accountStatus(token).enqueue(new Callback<StatusResponseWrapper>() {
+                @Override
+                public void onResponse(Call<StatusResponseWrapper> call, Response<StatusResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+
+                    dismissDialog(isDialog);
+
+                }
+
+                @Override
+                public void onFailure(Call<StatusResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void buyerHome(Context context, final boolean isDialog, String token, BuyerHomeRequest request, final APIResponseListener<BuyerHomeResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.buyerHome(token,request).enqueue(new Callback<BuyerHomeResponseWrapper>() {
+                @Override
+                public void onResponse(Call<BuyerHomeResponseWrapper> call, Response<BuyerHomeResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+
+                    dismissDialog(isDialog);
+
+                }
+
+                @Override
+                public void onFailure(Call<BuyerHomeResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void productDetails(Context context, final boolean isDialog, String token, ProductDetailRequest request, final APIResponseListener<ProductDetailResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.productDetails(token,request).enqueue(new Callback<ProductDetailResponseWrapper>() {
+                @Override
+                public void onResponse(Call<ProductDetailResponseWrapper> call, Response<ProductDetailResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<ProductDetailResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void scrapType(Context context, final boolean isDialog, final APIResponseListener<ScrapTypeWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.scrapType().enqueue(new Callback<ScrapTypeWrapper>() {
+                @Override
+                public void onResponse(Call<ScrapTypeWrapper> call, Response<ScrapTypeWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<ScrapTypeWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void scrapColor(Context context, final boolean isDialog, ScrapColorRequest request, final APIResponseListener<ScrapColorResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.scrapColor(request).enqueue(new Callback<ScrapColorResponseWrapper>() {
+                @Override
+                public void onResponse(Call<ScrapColorResponseWrapper> call, Response<ScrapColorResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<ScrapColorResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void viewAll(Context context, final boolean isDialog, String token, ViewAllRequest request,int page, final APIResponseListener<ViewAllResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.viewAllScrap(token,request,page).enqueue(new Callback<ViewAllResponseWrapper>() {
+                @Override
+                public void onResponse(Call<ViewAllResponseWrapper> call, Response<ViewAllResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<ViewAllResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void orderRequest(Context context, final boolean isDialog, String token, OrderRequest request, final APIResponseListener<OrderRequestResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.orderRequest(token,request).enqueue(new Callback<OrderRequestResponseWrapper>() {
+                @Override
+                public void onResponse(Call<OrderRequestResponseWrapper> call, Response<OrderRequestResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<OrderRequestResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void orderStatusRequest(Context context, final boolean isDialog, String token, OrderStatusRequest request, int page, final APIResponseListener<OrderStatusRequestResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.orderStatusRequest(token,request,page).enqueue(new Callback<OrderStatusRequestResponseWrapper>() {
+                @Override
+                public void onResponse(Call<OrderStatusRequestResponseWrapper> call, Response<OrderStatusRequestResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<OrderStatusRequestResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void orderStatusDetails(Context context, final boolean isDialog, String token, OrderStatusDetailRequest request,final APIResponseListener<OrderStatusDetailResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.orderStatusDetail(token,request).enqueue(new Callback<OrderStatusDetailResponseWrapper>() {
+                @Override
+                public void onResponse(Call<OrderStatusDetailResponseWrapper> call, Response<OrderStatusDetailResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<OrderStatusDetailResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void purchaseRequest(Context context, final boolean isDialog, String token, PurchaseRequest request, final APIResponseListener<PurchaseRequestResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.purchaseRequest(token,request).enqueue(new Callback<PurchaseRequestResponseWrapper>() {
+                @Override
+                public void onResponse(Call<PurchaseRequestResponseWrapper> call, Response<PurchaseRequestResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<PurchaseRequestResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void orderRating(Context context, final boolean isDialog, String token, OrderRatingRequest request, final APIResponseListener<OrderRatingResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.orderRating(token,request).enqueue(new Callback<OrderRatingResponseWrapper>() {
+                @Override
+                public void onResponse(Call<OrderRatingResponseWrapper> call, Response<OrderRatingResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<OrderRatingResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void orderHistory(Context context, final boolean isDialog, String token, HistoryRequest request, int page, final APIResponseListener<HistoryResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.orderHistory(token,request,page).enqueue(new Callback<HistoryResponseWrapper>() {
+                @Override
+                public void onResponse(Call<HistoryResponseWrapper> call, Response<HistoryResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<HistoryResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void sellerAccountStatus(Context context, final boolean isDialog, String token, final APIResponseListener<StatusResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.sellerAccountStatus(token).enqueue(new Callback<StatusResponseWrapper>() {
+                @Override
+                public void onResponse(Call<StatusResponseWrapper> call, Response<StatusResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+
+                    dismissDialog(isDialog);
+
+                }
+
+                @Override
+                public void onFailure(Call<StatusResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void sellerHome(Context context, final boolean isDialog, String token, final APIResponseListener<SellerHomeResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.sellerHome(token).enqueue(new Callback<SellerHomeResponseWrapper>() {
+                @Override
+                public void onResponse(Call<SellerHomeResponseWrapper> call, Response<SellerHomeResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+
+                    dismissDialog(isDialog);
+
+                }
+
+                @Override
+                public void onFailure(Call<SellerHomeResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void saleProduct(Context context, final boolean isDialog, String token, MultipartBody request, final APIResponseListener<SaleProductResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+            APIservice apIservice = new RetrofitInstance(context).getRetrofitInstance().create(APIservice.class);
+            apIservice.saleProduct(token,request).enqueue(new Callback<SaleProductResponseWrapper>() {
+                @Override
+                public void onResponse(Call<SaleProductResponseWrapper> call, Response<SaleProductResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+
+                }
+
+                @Override
+                public void onFailure(Call<SaleProductResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                }
+            });
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void sellerOrderStatus(Context context, final boolean isDialog, String token, SellerStatusRequest request, int page, final APIResponseListener<SellerStatusResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.sellerOrderStatus(token,request,page).enqueue(new Callback<SellerStatusResponseWrapper>() {
+                @Override
+                public void onResponse(Call<SellerStatusResponseWrapper> call, Response<SellerStatusResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<SellerStatusResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void sellerOrderDetails(Context context, final boolean isDialog, String token, SellerDetailRequest request, final APIResponseListener<SellerDetailResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.sellerOrderDetails(token,request).enqueue(new Callback<SellerDetailResponseWrapper>() {
+                @Override
+                public void onResponse(Call<SellerDetailResponseWrapper> call, Response<SellerDetailResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<SellerDetailResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void sellerRating(Context context, final boolean isDialog, String token, SellerRatingRequest request, final APIResponseListener<OrderRatingResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.sellerRating(token,request).enqueue(new Callback<OrderRatingResponseWrapper>() {
+                @Override
+                public void onResponse(Call<OrderRatingResponseWrapper> call, Response<OrderRatingResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<OrderRatingResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void sellerTryAgain(Context context, final boolean isDialog, String token, final APIResponseListener<TryAgainResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.sellerTryAgain(token).enqueue(new Callback<TryAgainResponseWrapper>() {
+                @Override
+                public void onResponse(Call<TryAgainResponseWrapper> call, Response<TryAgainResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<TryAgainResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void buyerTryAgain(Context context, final boolean isDialog, String token, final APIResponseListener<TryAgainResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.buyerTryAgain(token).enqueue(new Callback<TryAgainResponseWrapper>() {
+                @Override
+                public void onResponse(Call<TryAgainResponseWrapper> call, Response<TryAgainResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<TryAgainResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public interface APIResponseListener<T> {
+        void onReceiveResponse(T response);
+
+        void onStatusFailed(T response);
+
+        void onFailure();
+    }
+
+}
+
+
+

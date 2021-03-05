@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#6BB74F</color>
+    <color name="colorPrimaryDark">#6BB74F</color>
+    <color name="colorAccent">#fe8929</color>
+    <color name="teal_200">#EBA605</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="textWhiteColor">#EEF9EE</color>
+    <color name="splashColor">#65D6C7</color>
+    <color name="buttonGrayColor">#707070</color>
+    <color name="splash_background">#E8FBF7</color>
+    <color name="textColor">#A8A8A8</color>
+    <color name="lightGreen">#E3FBF6</color>
+    <color name="tabColor">#F6F6FB</color>
+    <color name="lightGray">#F5F5F5</color>
+    <color name="textViewTextColor">#F2F2F2</color>
+    <color name="filterViewColor">#D6D6D6</color>
+    <color name="lightPrimary">#E5F7E6</color>
+    <color name="splashRed">#FC8274</color>
+    <color name="splashBlue">#57C0A3</color>
+    <color name="splashDarkBlue">#56ACE5</color>
+    <color name="userTypeColor">#66D4BB</color>
+</resources>

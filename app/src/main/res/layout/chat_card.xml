@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="25dp"
+    android:layout_marginVertical="12sp"
+    android:id="@+id/chatCard">
+
+    <TextView
+        android:id="@+id/receiverTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:alpha="0.64"
+        android:fontFamily="@font/axiforma_regular"
+        android:text="12:30 PM"
+        android:textColor="@color/black"
+        android:textSize="11sp" />
+
+    <RelativeLayout
+        android:id="@+id/receiverLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="100dp"
+        android:layout_below="@id/receiverTime"
+        android:layout_marginTop="5dp"
+        android:background="@drawable/receiver_card">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            android:textSize="13sp"
+            android:gravity="start"
+            android:text="Hey, Good to see you!"
+            android:textColor="@color/black"
+            android:alpha="0.74"
+            android:fontFamily="@font/axiforma_medium"
+            android:id="@+id/recieverMessage"/>
+
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/senderTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:alpha="0.64"
+        android:fontFamily="@font/axiforma_regular"
+        android:text="12:30 PM"
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="23dp"
+        android:layout_below="@id/receiverLayout"
+        android:textColor="@color/black"
+        android:textSize="11sp" />
+
+    <RelativeLayout
+        android:id="@+id/senderLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/senderTime"
+        android:background="@drawable/sender_card"
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="5dp"
+        android:layout_marginStart="100dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp"
+            android:textSize="15sp"
+            android:gravity="left"
+            android:text="Hello, same here!"
+            android:textColor="@color/white"
+            android:fontFamily="@font/axiforma_medium"
+            android:id="@+id/senderMessage"/>
+
+    </RelativeLayout>
+</RelativeLayout>

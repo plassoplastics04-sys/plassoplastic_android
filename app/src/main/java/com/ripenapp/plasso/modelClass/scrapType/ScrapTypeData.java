@@ -1,0 +1,34 @@
+package com.ripenapp.plasso.modelClass.scrapType;
+
+import com.google.gson.annotations.SerializedName;
+
+public class ScrapTypeData {
+    @SerializedName("id")
+    private int id;
+    @SerializedName("scrap_type_name")
+    private String scrap_type_name;
+    private boolean isSelect;
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getScrap_type_name() {
+        return scrap_type_name;
+    }
+
+    public void setScrap_type_name(String scrap_type_name) {
+        this.scrap_type_name = scrap_type_name;
+    }
+
+    public boolean isSelect() {
+        return isSelect;
+    }
+
+    public void setSelect(boolean select) {
+        isSelect = select;
+    }
+}

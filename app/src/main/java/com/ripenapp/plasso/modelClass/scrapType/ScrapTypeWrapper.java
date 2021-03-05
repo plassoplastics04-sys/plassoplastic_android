@@ -1,0 +1,38 @@
+package com.ripenapp.plasso.modelClass.scrapType;
+
+import com.google.gson.annotations.SerializedName;
+
+import java.util.List;
+
+public class ScrapTypeWrapper {
+    @SerializedName("status")
+    private int status;
+    @SerializedName("message")
+    private String message;
+    @SerializedName("data")
+    private List<ScrapTypeData> data;
+
+    public int getStatus() {
+        return status;
+    }
+
+    public void setStatus(int status) {
+        this.status = status;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public List<ScrapTypeData> getData() {
+        return data;
+    }
+
+    public void setData(List<ScrapTypeData> data) {
+        this.data = data;
+    }
+}

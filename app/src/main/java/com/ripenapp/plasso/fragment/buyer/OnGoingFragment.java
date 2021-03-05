@@ -1,0 +1,122 @@
+package com.ripenapp.plasso.fragment.buyer;
+
+import android.content.Context;
+import android.os.Bundle;
+
+import androidx.databinding.DataBindingUtil;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import com.google.gson.Gson;
+import com.ripenapp.plasso.R;
+import com.ripenapp.plasso.adapter.AvailableScrapAdapter;
+import com.ripenapp.plasso.adapter.OngoingOrderAdapter;
+import com.ripenapp.plasso.adapter.OrderRequestAdapter;
+import com.ripenapp.plasso.databinding.FragmentOnGoingBinding;
+import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseProduct;
+import com.ripenapp.plasso.modelClass.orderStatusRequest.request.OrderStatusRequest;
+import com.ripenapp.plasso.modelClass.orderStatusRequest.response.OrderStatusRequestDataList;
+import com.ripenapp.plasso.modelClass.orderStatusRequest.response.OrderStatusRequestResponseWrapper;
+import com.ripenapp.plasso.preferences.PrefEntity;
+import com.ripenapp.plasso.preferences.Preferences;
+import com.ripenapp.plasso.retrofit.APIUtility;
+import com.ripenapp.plasso.utils.CommonUtils;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class OnGoingFragment extends Fragment {
+    FragmentOnGoingBinding binding;
+    private Context context;
+    private int currentPage = 1,lastPage=1;
+    private boolean loading;
+    private OngoingOrderAdapter adapter;
+    private List<OrderStatusRequestDataList> list = new ArrayList<>();
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        binding = DataBindingUtil.bind(inflater.inflate(R.layout.fragment_on_going, container, false));
+        context = getActivity();
+        binding.shimmerViewContainer.startShimmer();
+        return binding.getRoot();
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        getRequestData();
+        setPagination();
+    }
+
+    private void setPagination() {
+        binding.ongoingRecycler.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(RecyclerView recyclerView, int dx, int dy) {
+                LinearLayoutManager layoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
+                if (layoutManager.findLastVisibleItemPosition() == (adapter.getItemCount() - 3)) {
+                    if (loading) {
+                        currentPage++;
+                        getRequestData();
+                    }
+                    loading = false;
+                }
+            }
+        });
+
+        adapter = new OngoingOrderAdapter(getActivity(),list);
+        binding.ongoingRecycler.setLayoutManager(new LinearLayoutManager(getActivity()));
+        binding.ongoingRecycler.setAdapter(adapter);
+    }
+
+    private void getRequestData() {
+        OrderStatusRequest request = new OrderStatusRequest();
+        request.setOrder_status_type(1);
+
+        new APIUtility().orderStatusRequest(context, false, Preferences.getStringPreference(context, PrefEntity.TOKEN), request, currentPage, new APIUtility.APIResponseListener<OrderStatusRequestResponseWrapper>() {
+            @Override
+            public void onReceiveResponse(OrderStatusRequestResponseWrapper response) {
+                if (response!=null && response.getStatus()==200)
+                {
+                    binding.shimmerViewContainer.stopShimmer();
+                    binding.shimmerViewContainer.setVisibility(View.GONE);
+                    lastPage = response.getData().getLast_page();
+                    if (currentPage==1){
+                        list = new ArrayList<>();
+                    }
+                    if (response.getData().getData().size()>0) {
+                        if (currentPage<=lastPage) {
+                            loading = true;
+                            binding.noDataLayout.setVisibility(View.GONE);
+                            binding.ongoingRecycler.setVisibility(View.VISIBLE);
+                            list.addAll(response.getData().getData());
+                            adapter.update(list);
+                        }
+                    }else {
+                        if (currentPage<=1) {
+                            binding.ongoingRecycler.setVisibility(View.GONE);
+                            binding.noDataLayout.setVisibility(View.VISIBLE);
+                        }
+                    }
+                }
+            }
+
+            @Override
+            public void onStatusFailed(OrderStatusRequestResponseWrapper response) {
+                CommonUtils.alert(context,response.getMessage());
+            }
+
+            @Override
+            public void onFailure() {
+                CommonUtils.alert(context,getString(R.string.somethingwentwrong));
+            }
+        });
+    }
+
+}

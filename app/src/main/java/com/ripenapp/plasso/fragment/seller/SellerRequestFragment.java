@@ -1,0 +1,430 @@
+package com.ripenapp.plasso.fragment.seller;
+
+import android.Manifest;
+import android.app.DatePickerDialog;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+
+import androidx.annotation.Nullable;
+import androidx.databinding.DataBindingUtil;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.DatePicker;
+import android.widget.Toast;
+
+import com.google.android.material.tabs.TabLayout;
+import com.jaiselrahman.filepicker.activity.FilePickerActivity;
+import com.jaiselrahman.filepicker.config.Configurations;
+import com.jaiselrahman.filepicker.model.MediaFile;
+import com.ripenapp.plasso.R;
+import com.ripenapp.plasso.activity.BuyerDashboardActivity;
+import com.ripenapp.plasso.activity.SellerDashboardActivity;
+import com.ripenapp.plasso.adapter.ImageAdapter;
+import com.ripenapp.plasso.databinding.FragmentSellerRequestBinding;
+import com.ripenapp.plasso.modelClass.saleProduct.SaleProductResponseWrapper;
+import com.ripenapp.plasso.modelClass.scrapColor.request.ScrapColorRequest;
+import com.ripenapp.plasso.modelClass.scrapColor.response.ScrapColorResponseData;
+import com.ripenapp.plasso.modelClass.scrapColor.response.ScrapColorResponseWrapper;
+import com.ripenapp.plasso.modelClass.scrapType.ScrapTypeData;
+import com.ripenapp.plasso.modelClass.scrapType.ScrapTypeWrapper;
+import com.ripenapp.plasso.preferences.PrefEntity;
+import com.ripenapp.plasso.preferences.Preferences;
+import com.ripenapp.plasso.retrofit.APIUtility;
+import com.ripenapp.plasso.utils.CommonUtils;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.List;
+
+import okhttp3.MediaType;
+import okhttp3.MultipartBody;
+import okhttp3.RequestBody;
+
+import static android.app.Activity.RESULT_OK;
+
+public class SellerRequestFragment extends Fragment implements View.OnClickListener {
+    FragmentSellerRequestBinding binding;
+    private static final int CUSTOM_REQUEST_CODE = 1;
+    private List<String> typeList = new ArrayList<>();
+    private List<String> colorList = new ArrayList<>();
+    private List<String> washedList = new ArrayList<>();
+    private List<String> applicationList = new ArrayList<>();
+    private Context context;
+    private String scrapTypeId="",colorId="",washedId="",applicationId="";
+    private List<ScrapColorResponseData> colorData = new ArrayList<>();
+    private List<ScrapTypeData> data = new ArrayList<>();
+    private ArrayList<MediaFile> docList = new ArrayList<>();
+    private List<String> imageList = new ArrayList<>();
+    private String path="";
+    private DatePickerDialog picker;
+    private String dateValue="";
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        binding = DataBindingUtil.bind(inflater.inflate(R.layout.fragment_seller_request,container,false));
+        setListener();
+        return binding.getRoot();
+    }
+
+    private void setListener() {
+        context = getActivity();
+        checkPermission();
+        setScrapType();
+        getScrapTypeAPI();
+        setScrapColor();
+        setApplicationType();
+        setWashedData();
+        binding.shortage.setVisibility(View.GONE);
+        binding.postButton.setOnClickListener(this);
+        binding.addImageButton.setOnClickListener(this);
+        binding.validity.setOnClickListener(this);
+    }
+
+    private void getScrapTypeAPI() {
+        new APIUtility().scrapType(getActivity(), true, new APIUtility.APIResponseListener<ScrapTypeWrapper>() {
+            @Override
+            public void onReceiveResponse(ScrapTypeWrapper response) {
+                if (response!=null && response.getStatus()==200)
+                {
+                    data.clear();
+                    data.addAll(response.getData());
+                    setScrapType();
+                }
+            }
+
+            @Override
+            public void onStatusFailed(ScrapTypeWrapper response) {
+                CommonUtils.alert(context,response.getMessage());
+            }
+
+            @Override
+            public void onFailure() {
+                CommonUtils.alert(context,getString(R.string.somethingwentwrong));
+            }
+        });
+    }
+
+    private void setScrapType(){
+        typeList.clear();
+        typeList.add(getString(R.string.type_of_scrap));
+        for (int i=0;i<data.size();i++)
+            typeList.add(data.get(i).getScrap_type_name());
+
+        ArrayAdapter typeAdapter = new ArrayAdapter(getActivity(),R.layout.spinner_item,typeList);
+        typeAdapter.setDropDownViewResource(R.layout.spinner_item);
+        binding.scrapTypeSpinner.setAdapter(typeAdapter);
+
+        binding.scrapTypeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                if (i!=0){
+                    scrapTypeId = String.valueOf(data.get(i-1).getId());
+                    getScrapColorAPI(scrapTypeId);
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+    }
+
+    private void getScrapColorAPI(String scrapTypeId) {
+        ScrapColorRequest colorRequest= new ScrapColorRequest();
+        colorRequest.setScrap_type(Integer.parseInt(scrapTypeId));
+
+        new APIUtility().scrapColor(context, true, colorRequest, new APIUtility.APIResponseListener<ScrapColorResponseWrapper>() {
+            @Override
+            public void onReceiveResponse(ScrapColorResponseWrapper response) {
+                if (response!=null && response.getStatus()==200) {
+                    colorData.clear();
+                    colorData.addAll(response.getData());
+                    setScrapColor();
+                }
+            }
+
+            @Override
+            public void onStatusFailed(ScrapColorResponseWrapper response) {
+                CommonUtils.alert(context,response.getMessage());
+            }
+
+            @Override
+            public void onFailure() {
+                CommonUtils.alert(context,getString(R.string.somethingwentwrong));
+            }
+        });
+    }
+
+    private void setScrapColor() {
+        colorList.clear();
+        colorList.add(getString(R.string.color_of_scrap));
+        for (int i=0;i<colorData.size();i++)
+            colorList.add(colorData.get(i).getColor_name());
+
+        ArrayAdapter colorAdapter = new ArrayAdapter(getActivity(),R.layout.spinner_item,colorList);
+        colorAdapter.setDropDownViewResource(R.layout.spinner_item);
+        binding.colorSpinner.setAdapter(colorAdapter);
+
+        binding.colorSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                if (i!=0)
+                    colorId = String.valueOf(colorData.get(i-1).getId());
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+    }
+
+    private void setApplicationType() {
+        applicationList.clear();
+        applicationList.add(getString(R.string.select_application));
+        applicationList.add("abc");
+        applicationList.add("def");
+        applicationList.add("efg");
+
+        ArrayAdapter appAdapter = new ArrayAdapter(getActivity(),R.layout.spinner_item,applicationList);
+        appAdapter.setDropDownViewResource(R.layout.spinner_item);
+        binding.applicationSpinner.setAdapter(appAdapter);
+
+        binding.applicationSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                if (i!=0) {
+                    applicationId = binding.applicationSpinner.getSelectedItem().toString();
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+    }
+
+    private void setWashedData() {
+        washedList.clear();
+        washedList.add(getString(R.string.select_washed_type));
+        washedList.add(getString(R.string.washed));
+        washedList.add(getString(R.string.unwashed));
+
+        ArrayAdapter washedAdapter = new ArrayAdapter(getActivity(),R.layout.spinner_item,washedList);
+        washedAdapter.setDropDownViewResource(R.layout.spinner_item);
+        binding.washedSpinner.setAdapter(washedAdapter);
+
+        binding.washedSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                if (i!=0) {
+                    if (binding.washedSpinner.getSelectedItem().equals(getString(R.string.washed))) {
+                        washedId = "1";
+                        binding.shortage.setVisibility(View.VISIBLE);
+                        binding.shortage.setHint(getString(R.string.enter_moisture));
+                    }
+                    else if (binding.washedSpinner.getSelectedItem().equals(getString(R.string.unwashed))) {
+                        washedId = "0";
+                        binding.shortage.setVisibility(View.VISIBLE);
+                        binding.shortage.setHint(getString(R.string.enter_shortage));
+                    }else {
+                        binding.shortage.setVisibility(View.GONE);
+                    }
+                }else {
+                    binding.shortage.setVisibility(View.GONE);
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+    }
+
+
+    @Override
+    public void onClick(View view) {
+        switch (view.getId()){
+            case R.id.postButton:
+                validate();
+                break;
+            case R.id.addImageButton:
+                selectImage();
+                break;
+            case R.id.validity:
+                selectDate();
+                break;
+        }
+    }
+
+    private void selectDate() {
+        final Calendar calendar = Calendar.getInstance();
+        int day = calendar.get(Calendar.DAY_OF_MONTH);
+        int month = calendar.get(Calendar.MONTH);
+        int year = calendar.get(Calendar.YEAR);
+
+        picker = new DatePickerDialog(context,
+                new DatePickerDialog.OnDateSetListener() {
+                    @Override
+                    public void onDateSet(DatePicker view, int year1, int monthOfYear, int dayOfMonth) {
+                        int month1 = monthOfYear + 1;
+                        String formattedMonth = "" + month1;
+                        String formattedDayOfMonth = "" + dayOfMonth;
+                        if (month1 < 10) {
+                            formattedMonth = "0" + month1;
+                        }
+                        if (dayOfMonth < 10) {
+                            formattedDayOfMonth = "0" + dayOfMonth;
+                        }
+                        dateValue = year1 + "-" + formattedMonth + "-" + formattedDayOfMonth;
+                        binding.validityText.setText(dateValue);
+                    }
+                }, year, month, day);
+        picker.getDatePicker().setMinDate(calendar.getTimeInMillis());// TODO: used to hide past date,month and year
+
+        picker.show();
+    }
+
+    private void checkPermission() {
+        String[] permission = new String[]{
+                Manifest.permission.CAMERA,
+                Manifest.permission.READ_EXTERNAL_STORAGE,
+                Manifest.permission.WRITE_EXTERNAL_STORAGE};
+        CommonUtils.requestMultiplePermissions(context, permission);
+    }
+
+    private void selectImage() {
+        Intent intent = new Intent(getActivity(), FilePickerActivity.class);
+        intent.putExtra(FilePickerActivity.CONFIGS, new Configurations.Builder()
+                .setCheckPermission(true)
+                .setSelectedMediaFiles(docList)
+                .setSuffixes("jpg,png")
+                .setSingleChoiceMode(false)
+                .setShowFiles(true)
+                .setShowImages(true)
+                .setShowAudios(false)
+                .setShowVideos(false)
+                .setIgnoreNoMedia(false)
+                .enableVideoCapture(false)
+                .enableImageCapture(true)
+                .setIgnoreHiddenFile(true)
+                .setMaxSelection(20)
+                .build());
+        startActivityForResult(intent, CUSTOM_REQUEST_CODE);
+    }
+
+    private void validate() {
+        if (scrapTypeId.equals("") || scrapTypeId==null)
+            CommonUtils.alert(context,getString(R.string.select_type_of_scrap));
+        else if (colorId.equals("") || colorId==null)
+            CommonUtils.alert(context,getString(R.string.select_type_of_color));
+        else if (applicationId.equals("") || applicationId==null)
+            CommonUtils.alert(context,getString(R.string.select_application));
+        else if (binding.quantity.getText().toString().trim().isEmpty())
+            CommonUtils.alert(context,getString(R.string.enter_quantity_kg));
+        else if (binding.quantity.getText().toString().trim().equals("0"))
+            CommonUtils.alert(context,getString(R.string.quantity_geater_than_zero));
+        else if (washedId.equals("") || washedId==null)
+            CommonUtils.alert(context,getString(R.string.select_washedtype));
+        else if (binding.shortage.getText().toString().trim().isEmpty()) {
+            if (washedId.equals("1"))
+                CommonUtils.alert(context,getString(R.string.enter_moisture));
+            else if (washedId.equals("0"))
+                CommonUtils.alert(context,getString(R.string.enter_shortage));
+        }else if (binding.price.getText().toString().trim().isEmpty())
+            CommonUtils.alert(context,getString(R.string.enter_price));
+        else if (binding.price.getText().toString().trim().equals("0"))
+            CommonUtils.alert(context,getString(R.string.price_geater_than_zero));
+        else if (imageList.size()<=0)
+            CommonUtils.alert(context,getString(R.string.please_add_scrap_photos));
+        else {
+            postRequestAPI(binding.quantity.getText().toString().trim(),binding.price.getText().toString().trim(),binding.shortage.getText().toString().trim());
+        }
+    }
+
+    private void postRequestAPI(String quantity, String price, String shortage) {
+        MultipartBody.Builder builder = new MultipartBody.Builder();
+        builder.setType(MultipartBody.FORM);
+
+        builder.addFormDataPart("scrap_type_id",scrapTypeId);
+        builder.addFormDataPart("scrap_type_color_id",colorId);
+        builder.addFormDataPart("application",applicationId);
+        builder.addFormDataPart("quantity",quantity);
+        builder.addFormDataPart("wash_type",washedId);
+        if (washedId.equals("0"))
+            builder.addFormDataPart("shortage",shortage);
+        else if (washedId.equals("1"))
+            builder.addFormDataPart("moisture",shortage);
+        builder.addFormDataPart("price",price);
+        builder.addFormDataPart("additional_information",binding.information.getText().toString().trim());
+        if (dateValue!=null || dateValue.length()>0)
+            builder.addFormDataPart("validity",dateValue);
+
+        for (int i = 0; i < imageList.size(); i++) {
+            File file = new File(imageList.get(i));
+            builder.addFormDataPart("images[]", file.getName() + System.currentTimeMillis(), RequestBody.create(MediaType.parse("multipart/form-data"), file));
+        }
+
+        final MultipartBody requestBody = builder.build();
+
+        new APIUtility().saleProduct(context, true, Preferences.getStringPreference(context, PrefEntity.TOKEN), requestBody, new APIUtility.APIResponseListener<SaleProductResponseWrapper>() {
+            @Override
+            public void onReceiveResponse(SaleProductResponseWrapper response) {
+                if (response != null){
+                    if (response.getStatus() == 200) {
+                        CommonUtils.alert(context,response.getMessage());
+                        TabLayout tabLayout = getActivity().findViewById(R.id.tabs);
+                        tabLayout.getTabAt(0).select();
+                    } else CommonUtils.alert(context, response.getMessage());
+                }
+            }
+
+            @Override
+            public void onStatusFailed(SaleProductResponseWrapper response) {
+                CommonUtils.alert(context,response.getMessage());
+            }
+
+            @Override
+            public void onFailure() {
+                CommonUtils.alert(context,getString(R.string.somethingwentwrong));
+            }
+        });
+    }
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == CUSTOM_REQUEST_CODE && resultCode == RESULT_OK && data != null) {
+            docList =new ArrayList<>();
+            docList = data.getParcelableArrayListExtra(FilePickerActivity.MEDIA_FILES);
+            if (docList.size()>0) {
+                for (int i = 0; i< docList.size(); i++)
+                {
+                    imageList.add(docList.get(i).getPath());
+                    setImageAdapter();
+                }
+            } else {
+                Toast.makeText(context, getString(R.string.image_not_selected), Toast.LENGTH_SHORT).show();
+            }
+        }
+
+    }
+
+    private void setImageAdapter() {
+        ImageAdapter imageAdapter = new ImageAdapter(context,imageList);
+        binding.imageRecycler.setLayoutManager(new LinearLayoutManager(context, RecyclerView.HORIZONTAL,false));
+        binding.imageRecycler.setAdapter(imageAdapter);
+    }
+}
