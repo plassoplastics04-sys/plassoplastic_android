@@ -3,6 +3,8 @@ package com.ripenapp.plasso.retrofit;
 import com.ripenapp.plasso.modelClass.accountStatus.StatusResponseWrapper;
 import com.ripenapp.plasso.modelClass.buyerHome.request.BuyerHomeRequest;
 import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseWrapper;
+import com.ripenapp.plasso.modelClass.cms.request.CmsRequest;
+import com.ripenapp.plasso.modelClass.cms.response.CmsResponseWrapper;
 import com.ripenapp.plasso.modelClass.login.request.LoginRequest;
 import com.ripenapp.plasso.modelClass.login.response.LoginResponseWrapper;
 import com.ripenapp.plasso.modelClass.onGoingOrder.request.OrderStatusDetailRequest;
@@ -111,4 +113,7 @@ public interface APIservice {
 
     @GET("api/user/try-again")
     Call<TryAgainResponseWrapper> buyerTryAgain(@Header("Authorization") String token);
+
+    @POST("api/cms")
+    Call<CmsResponseWrapper> cmsData(@Body CmsRequest request);
 }

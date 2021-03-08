@@ -27,6 +27,7 @@ import com.jaiselrahman.filepicker.config.Configurations;
 import com.jaiselrahman.filepicker.model.MediaFile;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.activity.BuyerDashboardActivity;
+import com.ripenapp.plasso.activity.ScrapTypeActivity;
 import com.ripenapp.plasso.activity.SellerDashboardActivity;
 import com.ripenapp.plasso.adapter.ImageAdapter;
 import com.ripenapp.plasso.databinding.FragmentSellerRequestBinding;
@@ -60,7 +61,7 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
     private List<String> washedList = new ArrayList<>();
     private List<String> applicationList = new ArrayList<>();
     private Context context;
-    private String scrapTypeId="",colorId="",washedId="",applicationId="";
+    private String scrapTypeId="",scrapTypeName="",colorId="",washedId="",applicationId="";
     private List<ScrapColorResponseData> colorData = new ArrayList<>();
     private List<ScrapTypeData> data = new ArrayList<>();
     private ArrayList<MediaFile> docList = new ArrayList<>();
@@ -68,11 +69,13 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
     private String path="";
     private DatePickerDialog picker;
     private String dateValue="";
+    SellerDashboardActivity activity;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = DataBindingUtil.bind(inflater.inflate(R.layout.fragment_seller_request,container,false));
         setListener();
+        activity = (SellerDashboardActivity) getActivity();
         return binding.getRoot();
     }
 
@@ -80,7 +83,7 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
         context = getActivity();
         checkPermission();
         setScrapType();
-        getScrapTypeAPI();
+//        getScrapTypeAPI();
         setScrapColor();
         setApplicationType();
         setWashedData();
@@ -88,6 +91,7 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
         binding.postButton.setOnClickListener(this);
         binding.addImageButton.setOnClickListener(this);
         binding.validity.setOnClickListener(this);
+        binding.scrapType.setOnClickListener(this);
     }
 
     private void getScrapTypeAPI() {
@@ -267,6 +271,9 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
             case R.id.validity:
                 selectDate();
                 break;
+            case R.id.scrapType:
+                Intent intent = new Intent(context, ScrapTypeActivity.class);
+                startActivityForResult(intent,200);
         }
     }
 
@@ -386,7 +393,9 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
                 if (response != null){
                     if (response.getStatus() == 200) {
                         CommonUtils.alert(context,response.getMessage());
+                        Toast.makeText(context, response.getMessage(), Toast.LENGTH_SHORT).show();
                         TabLayout tabLayout = getActivity().findViewById(R.id.tabs);
+                        activity.isRequestClick = false;
                         tabLayout.getTabAt(0).select();
                     } else CommonUtils.alert(context, response.getMessage());
                 }
@@ -407,6 +416,12 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode==200){
+            scrapTypeId = data.getStringExtra("id");
+            scrapTypeName = data.getStringExtra("name");
+            binding.scrapType.setText(scrapTypeName);
+            getScrapColorAPI(scrapTypeId);
+        }
         if (requestCode == CUSTOM_REQUEST_CODE && resultCode == RESULT_OK && data != null) {
             docList =new ArrayList<>();
             docList = data.getParcelableArrayListExtra(FilePickerActivity.MEDIA_FILES);
@@ -428,4 +443,5 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
         binding.imageRecycler.setLayoutManager(new LinearLayoutManager(context, RecyclerView.HORIZONTAL,false));
         binding.imageRecycler.setAdapter(imageAdapter);
     }
+
 }

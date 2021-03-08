@@ -8,6 +8,8 @@ import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.modelClass.accountStatus.StatusResponseWrapper;
 import com.ripenapp.plasso.modelClass.buyerHome.request.BuyerHomeRequest;
 import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseWrapper;
+import com.ripenapp.plasso.modelClass.cms.request.CmsRequest;
+import com.ripenapp.plasso.modelClass.cms.response.CmsResponseWrapper;
 import com.ripenapp.plasso.modelClass.login.request.LoginRequest;
 import com.ripenapp.plasso.modelClass.login.response.LoginResponseWrapper;
 import com.ripenapp.plasso.modelClass.onGoingOrder.request.OrderStatusDetailRequest;
@@ -757,6 +759,37 @@ public class APIUtility {
 
                 @Override
                 public void onFailure(Call<TryAgainResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void cms(Context context, final boolean isDialog, CmsRequest request, final APIResponseListener<CmsResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.cmsData(request).enqueue(new Callback<CmsResponseWrapper>() {
+                @Override
+                public void onResponse(Call<CmsResponseWrapper> call, Response<CmsResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<CmsResponseWrapper> call, Throwable t) {
                     apiResponseListener.onFailure();
                     dismissDialog(isDialog);
 

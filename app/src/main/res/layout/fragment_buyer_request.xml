@@ -38,9 +38,22 @@
                         android:layout_height="match_parent"
                         android:layout_alignParentStart="true"
                         android:alpha="0.64"
+                        android:visibility="gone"
                         android:overlapAnchor="false"
                         android:background="@android:color/transparent" />
 
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:hint="@string/type_of_scrap"
+                        android:paddingHorizontal="16dp"
+                        android:gravity="center_vertical"
+                        android:fontFamily="@font/axiforma_medium"
+                        android:textSize="15sp"
+                        android:alpha="0.64"
+                        android:textColorHint="@color/black"
+                        android:textColor="@color/black"
+                        android:id="@+id/scrapType"/>
                     <ImageView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"

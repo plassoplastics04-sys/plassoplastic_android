@@ -4,9 +4,11 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 
+import androidx.annotation.Nullable;
 import androidx.databinding.DataBindingUtil;
 import androidx.fragment.app.Fragment;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,6 +19,7 @@ import android.widget.Toast;
 import com.google.android.material.tabs.TabLayout;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.activity.BuyerDashboardActivity;
+import com.ripenapp.plasso.activity.ScrapTypeActivity;
 import com.ripenapp.plasso.databinding.FragmentBuyerRequestBinding;
 import com.ripenapp.plasso.modelClass.purchaseRequest.request.PurchaseRequest;
 import com.ripenapp.plasso.modelClass.purchaseRequest.response.PurchaseRequestResponseWrapper;
@@ -39,9 +42,10 @@ public class BuyerRequestFragment extends Fragment implements View.OnClickListen
     private List<String> colorList = new ArrayList<>();
     private List<String> washedList = new ArrayList<>();
     private Context context;
-    private String scrapTypeId="",colorId="",washedId="";
+    private String scrapTypeId="",colorId="",washedId="",scrapTypeName="";
     private List<ScrapColorResponseData> colorData = new ArrayList<>();
     private List<ScrapTypeData> data = new ArrayList<>();
+    BuyerDashboardActivity activity;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = DataBindingUtil.bind(inflater.inflate(R.layout.fragment_buyer_request,container,false));
@@ -51,12 +55,14 @@ public class BuyerRequestFragment extends Fragment implements View.OnClickListen
 
     private void setListener() {
         context = getActivity();
+        activity = (BuyerDashboardActivity) getActivity();
         setScrapType();
-        getScrapTypeAPI();
+//        getScrapTypeAPI();
         setScrapColor();
         setWashedData();
         binding.shortage.setVisibility(View.GONE);
         binding.postButton.setOnClickListener(this);
+        binding.scrapType.setOnClickListener(this);
     }
 
     private void getScrapTypeAPI() {
@@ -203,6 +209,10 @@ public class BuyerRequestFragment extends Fragment implements View.OnClickListen
             case R.id.postButton:
                 validate();
                 break;
+            case R.id.scrapType:
+                Intent intent = new Intent(context, ScrapTypeActivity.class);
+                startActivityForResult(intent,200);
+                break;
         }
     }
 
@@ -246,6 +256,7 @@ public class BuyerRequestFragment extends Fragment implements View.OnClickListen
                 if (response!=null && response.getStatus()==200)
                 {
                     CommonUtils.alert(context,response.getMessage());
+                    activity.isRequestClick = false;
                     TabLayout tabLayout = getActivity().findViewById(R.id.tabs);
                     tabLayout.getTabAt(0).select();
                 }
@@ -261,5 +272,17 @@ public class BuyerRequestFragment extends Fragment implements View.OnClickListen
                 CommonUtils.alert(context,getString(R.string.somethingwentwrong));
             }
         });
+    }
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (resultCode==200)
+        {
+            scrapTypeName = data.getStringExtra("name");
+            scrapTypeId = data.getStringExtra("id");
+            binding.scrapType.setText(scrapTypeName);
+            getScrapColorAPI(scrapTypeId);
+        }
     }
 }

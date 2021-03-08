@@ -7,6 +7,8 @@ public class ScrapTypeData {
     private int id;
     @SerializedName("scrap_type_name")
     private String scrap_type_name;
+    @SerializedName("description")
+    private String description;
     private boolean isSelect;
     public int getId() {
         return id;
@@ -30,5 +32,13 @@ public class ScrapTypeData {
 
     public void setSelect(boolean select) {
         isSelect = select;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 }

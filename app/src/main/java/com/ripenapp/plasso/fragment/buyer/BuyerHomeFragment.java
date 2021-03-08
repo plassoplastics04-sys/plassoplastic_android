@@ -103,32 +103,38 @@ public class BuyerHomeFragment extends Fragment implements View.OnClickListener{
                 {
                     if (response.getData().getIs_verified()==1)
                     {
-                        getActivity().findViewById(R.id.layoutBottom).setVisibility(View.VISIBLE);
-                        getActivity().findViewById(R.id.requestImage).setVisibility(View.VISIBLE);
-                        binding.homeVerified.setVisibility(View.VISIBLE);
-                        binding.homeUnverified.setVisibility(View.GONE);
-                        getHomeDataAPI(Preferences.getStringPreference(context,PrefEntity.LAT),Preferences.getStringPreference(context,PrefEntity.LNG));
+                       if (isAdded()){
+                            getActivity().findViewById(R.id.layoutBottom).setVisibility(View.VISIBLE);
+                            getActivity().findViewById(R.id.requestImage).setVisibility(View.VISIBLE);
+                            binding.homeVerified.setVisibility(View.VISIBLE);
+                            binding.homeUnverified.setVisibility(View.GONE);
+                            getHomeDataAPI(Preferences.getStringPreference(context, PrefEntity.LAT), Preferences.getStringPreference(context, PrefEntity.LNG));
+                        }
                     }
                     else if (response.getData().getIs_verified()==0){
-                        getActivity().findViewById(R.id.layoutBottom).setVisibility(View.GONE);
-                        getActivity().findViewById(R.id.requestImage).setVisibility(View.GONE);
-                        binding.homeVerified.setVisibility(View.GONE);
-                        binding.homeUnverified.setVisibility(View.VISIBLE);
-                        binding.shimmerViewContainer.stopShimmer();
-                        binding.shimmerViewContainer.setVisibility(View.GONE);
-                        tryAgain = "logout";
+                       if (isAdded()){
+                            getActivity().findViewById(R.id.layoutBottom).setVisibility(View.GONE);
+                            getActivity().findViewById(R.id.requestImage).setVisibility(View.GONE);
+                            binding.homeVerified.setVisibility(View.GONE);
+                            binding.homeUnverified.setVisibility(View.VISIBLE);
+                            binding.shimmerViewContainer.stopShimmer();
+                            binding.shimmerViewContainer.setVisibility(View.GONE);
+                            tryAgain = "logout";
+                        }
                     }
                     else if (response.getData().getIs_verified()==2) {
-                        getActivity().findViewById(R.id.layoutBottom).setVisibility(View.GONE);
-                        getActivity().findViewById(R.id.requestImage).setVisibility(View.GONE);
-                        binding.homeVerified.setVisibility(View.GONE);
-                        binding.homeUnverified.setVisibility(View.VISIBLE);
-                        binding.shimmerViewContainer.stopShimmer();
-                        binding.shimmerViewContainer.setVisibility(View.GONE);
-                        binding.unverifyHeading.setText("Your account is rejected by admin");
-                        binding.message.setText(response.getData().getMessage());
-                        binding.logOutButton.setText(getString(R.string.try_again));
-                        tryAgain ="try";
+                        if (isAdded()){
+                            getActivity().findViewById(R.id.layoutBottom).setVisibility(View.GONE);
+                            getActivity().findViewById(R.id.requestImage).setVisibility(View.GONE);
+                            binding.homeVerified.setVisibility(View.GONE);
+                            binding.homeUnverified.setVisibility(View.VISIBLE);
+                            binding.shimmerViewContainer.stopShimmer();
+                            binding.shimmerViewContainer.setVisibility(View.GONE);
+                            binding.unverifyHeading.setText("Your account is rejected by admin");
+                            binding.message.setText(response.getData().getMessage());
+                            binding.logOutButton.setText(getString(R.string.try_again));
+                            tryAgain = "try";
+                        }
                     }
                 }else {
                     CommonUtils.alert(context,response.getMessage());

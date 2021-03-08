@@ -114,7 +114,7 @@ public class OnGoingFragment extends Fragment {
 
             @Override
             public void onFailure() {
-                CommonUtils.alert(context,getString(R.string.somethingwentwrong));
+                CommonUtils.alert(getActivity(),getString(R.string.somethingwentwrong));
             }
         });
     }

@@ -13,6 +13,7 @@ import com.bumptech.glide.Glide;
 import com.google.gson.Gson;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.activity.AboutUsActivity;
+import com.ripenapp.plasso.activity.FaqActivity;
 import com.ripenapp.plasso.activity.InboxActivity;
 import com.ripenapp.plasso.databinding.FragmentBuyerProfileBinding;
 import com.ripenapp.plasso.modelClass.login.response.LoginResponseData;
@@ -24,6 +25,8 @@ public class BuyerProfileFragment extends Fragment implements View.OnClickListen
     FragmentBuyerProfileBinding binding;
     private LoginResponseData data = new LoginResponseData();
     private Context context;
+    private Intent intent;
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = DataBindingUtil.bind(inflater.inflate(R.layout.fragment_buyer_profile, container, false));
@@ -60,17 +63,33 @@ public class BuyerProfileFragment extends Fragment implements View.OnClickListen
         switch (view.getId()){
             case R.id.editButton:
             case R.id.contactUs:
-            case R.id.faqLaout:
-            case R.id.privacyLayout:
-            case R.id.termLayout:
-            case R.id.inboxLayout:
-//                Intent intent = new Intent(context, InboxActivity.class);
-//                startActivity(intent);
                 CommonUtils.alert(context,"Under Development");
                 break;
-            case R.id.aboutLayout:
-                Intent intent = new Intent(context, AboutUsActivity.class);
+            case R.id.faqLaout:
+                intent = new Intent(context, FaqActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
+                break;
+            case R.id.inboxLayout:
+                intent = new Intent(context, InboxActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                startActivity(intent);
+                break;
+            case R.id.aboutLayout:
+                intent = new Intent(context, AboutUsActivity.class);
+                intent.putExtra("type","1");
+                startActivity(intent);
+                break;
+            case R.id.privacyLayout:
+                intent = new Intent(context, AboutUsActivity.class);
+                intent.putExtra("type","2");
+                startActivity(intent);
+                break;
+            case R.id.termLayout:
+                intent = new Intent(context, AboutUsActivity.class);
+                intent.putExtra("type","3");
+                startActivity(intent);
+                break;
         }
     }
 }

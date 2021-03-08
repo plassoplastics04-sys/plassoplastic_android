@@ -163,4 +163,7 @@
     <string name="rs">Rs.</string>
     <string name="write_message_here">Write message here...</string>
     <string name="try_again">Try Again</string>
+    <string name="frequently_asked_questions">Frequently Asked Questions</string>
+    <string name="search_questions">Search questions...</string>
+    <string name="last_updated_on">Last update on</string>
 </resources>

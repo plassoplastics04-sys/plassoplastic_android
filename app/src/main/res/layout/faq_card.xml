@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/round_selected"
+    android:layout_marginHorizontal="20dp"
+    android:layout_marginVertical="7.5dp"
+    android:elevation="10dp">
+
+    <RelativeLayout
+        android:id="@+id/questionLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="15sp">
+
+        <TextView
+            android:id="@+id/questionText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:fontFamily="@font/axiforma_semibold"
+            android:layout_centerVertical="true"
+            android:lineSpacingExtra="10dp"
+            android:text="What scrap metal can be recycled?"
+            android:textColor="@color/black"
+            android:textSize="13sp" />
+
+        <ImageView
+            android:id="@+id/arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:src="@mipmap/down" />
+    </RelativeLayout>
+
+    <View
+        android:id="@+id/view"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        android:layout_below="@id/questionLayout"
+        android:background="@color/filterViewColor" />
+
+    <TextView
+        android:id="@+id/answer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/view"
+        android:layout_margin="15sp"
+        android:visibility="gone"
+        android:alpha="0.68"
+        android:fontFamily="@font/axiforma_regular"
+        android:lineSpacingExtra="10dp"
+        android:text="Scrap metals such as aluminum, copper, steel, brass, and iron can be reused many times to make many new products, such as: Construction – roads and bridges Manufacturing – cars and aircraft Containers New and stronger metals Furniture and fittings"
+        android:textAlignment="textStart"
+        android:textColor="@color/black"
+        android:layout_marginBottom="12sp"
+        android:textSize="12sp" />
+</RelativeLayout>

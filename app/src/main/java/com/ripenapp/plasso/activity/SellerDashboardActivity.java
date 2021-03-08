@@ -25,10 +25,12 @@ import com.ripenapp.plasso.fragment.seller.SellerHistoryFragment;
 import com.ripenapp.plasso.fragment.seller.SellerHomeFragment;
 import com.ripenapp.plasso.fragment.seller.SellerRequestFragment;
 import com.ripenapp.plasso.fragment.seller.SellerStatusFragment;
+import com.ripenapp.plasso.utils.CommonUtils;
 
 public class SellerDashboardActivity extends BaseActivity {
 
     ActivitySellerDashboardBinding binding;
+    public boolean isRequestClick;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
@@ -48,21 +50,40 @@ public class SellerDashboardActivity extends BaseActivity {
         binding.tabs.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
             @Override
             public void onTabSelected(TabLayout.Tab tab) {
-                if (binding.tabs.getSelectedTabPosition() == 0) {
-                    replaceFragment(new SellerHomeFragment());
-                    tab.setIcon(R.mipmap.home_selected);
-                } else if (binding.tabs.getSelectedTabPosition() == 1) {
-                    replaceFragment(new SellerStatusFragment());
-                    tab.setIcon(R.mipmap.status);
-                } else if (binding.tabs.getSelectedTabPosition() == 2) {
-                    replaceFragment(new SellerHistoryFragment());
-                    tab.setIcon(R.mipmap.noun_history_3542590);
-                } else if (binding.tabs.getSelectedTabPosition() == 3) {
-                    replaceFragment(new BuyerProfileFragment());
-                    tab.setIcon(R.mipmap.profile_selected);
-                } else if (binding.tabs.getSelectedTabPosition() == 4) {
-                    replaceFragment(new SellerRequestFragment());
-                    binding.requestImage.setImageResource(R.mipmap.add_selected);
+                switch (binding.tabs.getSelectedTabPosition()) {
+                    case 0:
+                        if (isRequestClick)
+                            isShowPopup(new SellerHomeFragment());
+                        else
+                            replaceFragment(new SellerHomeFragment());
+                        tab.setIcon(R.mipmap.home_selected);
+                        break;
+                    case 1:
+                        if (isRequestClick)
+                            isShowPopup(new SellerStatusFragment());
+                        else
+                            replaceFragment(new SellerStatusFragment());
+                        tab.setIcon(R.mipmap.status);
+                        break;
+                    case 2:
+                        if (isRequestClick)
+                            isShowPopup(new SellerHistoryFragment());
+                        else
+                            replaceFragment(new SellerHistoryFragment());
+                        tab.setIcon(R.mipmap.noun_history_3542590);
+                        break;
+                    case 3:
+                        if (isRequestClick)
+                            isShowPopup(new BuyerProfileFragment());
+                        else
+                            replaceFragment(new BuyerProfileFragment());
+                        tab.setIcon(R.mipmap.profile_selected);
+                        break;
+                    case 4:
+                        isRequestClick = true;
+                        replaceFragment(new SellerRequestFragment());
+                        binding.requestImage.setImageResource(R.mipmap.add_selected);
+                        break;
                 }
             }
 
@@ -87,6 +108,42 @@ public class SellerDashboardActivity extends BaseActivity {
 
             }
         });
+    }
+
+    private void isShowPopup(Fragment fragment){
+        if(isRequestClick){
+            Dialog dialog = new Dialog(this);
+            ((ViewGroup)dialog.getWindow().getDecorView()).getChildAt(0).startAnimation(AnimationUtils.loadAnimation(this,android.R.anim.fade_in));
+            dialog.setCancelable(false);
+            dialog.setCanceledOnTouchOutside(false);
+            dialog.setContentView(R.layout.alert_dialog);
+            dialog.getWindow().setBackgroundDrawableResource(R.drawable.round20);
+
+            TextView title = dialog.findViewById(R.id.title);
+            title.setText(R.string.app_name);
+
+            TextView message = dialog.findViewById(R.id.message);
+            message.setText("Do you want to cancel the request");
+
+            TextView dialogButton = dialog.findViewById(R.id.okRight);
+            dialogButton.setVisibility(View.VISIBLE);
+            dialogButton.setOnClickListener(v -> {
+                isRequestClick=false;
+                replaceFragment(fragment);
+                dialog.dismiss();
+            });
+
+            TextView cancel =dialog.findViewById(R.id.cancelDialog);
+            cancel.setVisibility(View.VISIBLE);
+            cancel.setOnClickListener(v -> {
+                isRequestClick=true;
+                binding.tabs.getTabAt(4).select();
+                replaceFragment(new SellerRequestFragment());
+                binding.requestImage.setImageResource(R.mipmap.add_selected);
+                dialog.dismiss();
+            });
+            dialog.show();
+        }
     }
 
     private void replaceFragment(Fragment fragment) {

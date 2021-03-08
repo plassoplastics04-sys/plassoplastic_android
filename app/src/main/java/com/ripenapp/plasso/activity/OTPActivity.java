@@ -2,10 +2,12 @@ package com.ripenapp.plasso.activity;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.Toast;
 
@@ -43,6 +45,7 @@ public class OTPActivity extends BaseActivity implements VerificationListener, V
     }
 
     private void setData() {
+        Toast.makeText(this,getString(R.string.otp_sent_to), Toast.LENGTH_SHORT).show();
         code = getIntent().getStringExtra("code");
         number = getIntent().getStringExtra("number");
         sendOTPapi(number);
@@ -76,7 +79,6 @@ public class OTPActivity extends BaseActivity implements VerificationListener, V
     }
 
     private void sendOTPapi(String number) {
-        Toast.makeText(this, R.string.otp_sent_to, Toast.LENGTH_SHORT).show();
         new SendOTPConfigBuilder()
                 .setCountryCode(Integer.parseInt("+91"))
                 .setMobileNumber(number)
