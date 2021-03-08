@@ -31,5 +31,6 @@ public class ChatActivity extends BaseActivity {
         binding.chatRecycler.setAdapter(adapter);
 
         binding.backButton.setOnClickListener(view -> onBackPressed());
+
     }
 }

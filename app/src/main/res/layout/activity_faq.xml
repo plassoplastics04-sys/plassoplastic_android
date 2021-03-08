@@ -39,11 +39,10 @@
             android:alpha="0.69"
             android:layout_marginTop="5dp"
             android:fontFamily="@font/axiforma_regular"
-            android:text="Last update on 10 Feb 2021"
             android:textColor="@color/black"
             android:textSize="13sp" />
 
-        <EditText
+        <AutoCompleteTextView
             android:id="@+id/searchText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -52,6 +51,7 @@
             android:background="@drawable/round_login"
             android:drawableStart="@mipmap/noun_search_875352"
             android:drawablePadding="13sp"
+            android:imeOptions="actionSearch"
             android:fontFamily="@font/axiforma_medium"
             android:hint="@string/search_questions"
             android:paddingHorizontal="17sp"

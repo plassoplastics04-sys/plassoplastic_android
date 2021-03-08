@@ -25,7 +25,8 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Plasso"
         android:usesCleartextTraffic="true">
-        <activity android:name=".activity.ScrapTypeActivity"></activity>
+        <activity android:name=".activity.ContactUsActivity"></activity>
+        <activity android:name=".activity.ScrapTypeActivity" />
         <activity android:name=".activity.FaqActivity" />
         <activity android:name=".activity.AboutUsActivity" />
         <activity

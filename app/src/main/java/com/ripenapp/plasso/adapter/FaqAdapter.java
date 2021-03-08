@@ -12,12 +12,18 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ripenapp.plasso.R;
+import com.ripenapp.plasso.modelClass.faqs.response.FaqResponseDataList;
+
+import java.util.List;
+
 public class FaqAdapter extends RecyclerView.Adapter<FaqAdapter.ViewHolderFaq> {
     private Context context;
+    private List<FaqResponseDataList> list;
     private boolean isClicked;
 
-    public FaqAdapter(Context context) {
+    public FaqAdapter(Context context,List<FaqResponseDataList> list) {
         this.context = context;
+        this.list = list;
     }
 
     @NonNull
@@ -29,12 +35,18 @@ public class FaqAdapter extends RecyclerView.Adapter<FaqAdapter.ViewHolderFaq> {
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolderFaq holder, int position) {
-
+        holder.question.setText(list.get(position).getQuestion());
+        holder.answer.setText(list.get(position).getAnswer());
     }
 
     @Override
     public int getItemCount() {
-        return 5;
+        return list.size();
+    }
+
+    public void update(List<FaqResponseDataList> list) {
+        this.list = list;
+        notifyDataSetChanged();
     }
 
     public class ViewHolderFaq extends RecyclerView.ViewHolder {
@@ -62,7 +74,6 @@ public class FaqAdapter extends RecyclerView.Adapter<FaqAdapter.ViewHolderFaq> {
                     answer.setVisibility(View.GONE);
                     isClicked = false;
                 }
-             /*   notifyDataSetChanged();*/
             });
         }
     }

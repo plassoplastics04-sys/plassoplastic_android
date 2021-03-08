@@ -166,4 +166,6 @@
     <string name="frequently_asked_questions">Frequently Asked Questions</string>
     <string name="search_questions">Search questions...</string>
     <string name="last_updated_on">Last update on</string>
+    <string name="want_to_call_us">Want to call us?</string>
+    <string name="write_your_query_here">Write your query here...</string>
 </resources>

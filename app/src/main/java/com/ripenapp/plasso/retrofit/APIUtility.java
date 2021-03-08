@@ -10,6 +10,8 @@ import com.ripenapp.plasso.modelClass.buyerHome.request.BuyerHomeRequest;
 import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseWrapper;
 import com.ripenapp.plasso.modelClass.cms.request.CmsRequest;
 import com.ripenapp.plasso.modelClass.cms.response.CmsResponseWrapper;
+import com.ripenapp.plasso.modelClass.faqs.request.FaqRequest;
+import com.ripenapp.plasso.modelClass.faqs.response.FaqResponseWrapper;
 import com.ripenapp.plasso.modelClass.login.request.LoginRequest;
 import com.ripenapp.plasso.modelClass.login.response.LoginResponseWrapper;
 import com.ripenapp.plasso.modelClass.onGoingOrder.request.OrderStatusDetailRequest;
@@ -790,6 +792,37 @@ public class APIUtility {
 
                 @Override
                 public void onFailure(Call<CmsResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void faqs(Context context, final boolean isDialog, FaqRequest request, int page, final APIResponseListener<FaqResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.faqs(request,page).enqueue(new Callback<FaqResponseWrapper>() {
+                @Override
+                public void onResponse(Call<FaqResponseWrapper> call, Response<FaqResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<FaqResponseWrapper> call, Throwable t) {
                     apiResponseListener.onFailure();
                     dismissDialog(isDialog);
 

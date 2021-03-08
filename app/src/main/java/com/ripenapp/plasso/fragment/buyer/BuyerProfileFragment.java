@@ -13,6 +13,7 @@ import com.bumptech.glide.Glide;
 import com.google.gson.Gson;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.activity.AboutUsActivity;
+import com.ripenapp.plasso.activity.ContactUsActivity;
 import com.ripenapp.plasso.activity.FaqActivity;
 import com.ripenapp.plasso.activity.InboxActivity;
 import com.ripenapp.plasso.databinding.FragmentBuyerProfileBinding;
@@ -62,16 +63,20 @@ public class BuyerProfileFragment extends Fragment implements View.OnClickListen
     public void onClick(View view) {
         switch (view.getId()){
             case R.id.editButton:
-            case R.id.contactUs:
                 CommonUtils.alert(context,"Under Development");
                 break;
-            case R.id.faqLaout:
-                intent = new Intent(context, FaqActivity.class);
+            case R.id.contactUs:
+                intent = new Intent(context, ContactUsActivity.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
                 break;
             case R.id.inboxLayout:
                 intent = new Intent(context, InboxActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                startActivity(intent);
+                break;
+            case R.id.faqLaout:
+                intent = new Intent(context, FaqActivity.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
                 break;
