@@ -9,7 +9,7 @@
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="wrap_content">
 
             <ImageView
                 android:id="@+id/backButton"
@@ -22,12 +22,12 @@
                 android:src="@mipmap/back" />
 
             <RelativeLayout
+                android:id="@+id/imageLayout"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_centerHorizontal="true"
                 android:layout_below="@id/backButton"
-                android:visibility="gone"
-                android:id="@+id/imageLayout">
+                android:layout_centerHorizontal="true"
+                android:visibility="gone">
 
                 <de.hdodenhof.circleimageview.CircleImageView
                     android:id="@+id/profileImage"

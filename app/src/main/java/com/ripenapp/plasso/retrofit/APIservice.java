@@ -5,6 +5,8 @@ import com.ripenapp.plasso.modelClass.buyerHome.request.BuyerHomeRequest;
 import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseWrapper;
 import com.ripenapp.plasso.modelClass.cms.request.CmsRequest;
 import com.ripenapp.plasso.modelClass.cms.response.CmsResponseWrapper;
+import com.ripenapp.plasso.modelClass.contactBuyer.request.ContactBuyerRequest;
+import com.ripenapp.plasso.modelClass.contactBuyer.response.ContactBuyerResponseWrapper;
 import com.ripenapp.plasso.modelClass.faqs.request.FaqRequest;
 import com.ripenapp.plasso.modelClass.faqs.response.FaqResponseWrapper;
 import com.ripenapp.plasso.modelClass.login.request.LoginRequest;
@@ -121,4 +123,11 @@ public interface APIservice {
 
     @POST("api/faq")
     Call<FaqResponseWrapper> faqs(@Body FaqRequest request, @Query("page") int page);
+
+    @POST("api/user/contact-us")
+    Call<ContactBuyerResponseWrapper> contactBuyer(@Header("Authorization") String token, @Body ContactBuyerRequest request);
+
+    @POST("api/seller/contact-us")
+    Call<ContactBuyerResponseWrapper> contactSeller(@Header("Authorization") String token, @Body ContactBuyerRequest request);
+
 }

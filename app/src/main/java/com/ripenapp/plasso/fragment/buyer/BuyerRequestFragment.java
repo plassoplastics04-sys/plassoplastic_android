@@ -211,7 +211,7 @@ public class BuyerRequestFragment extends Fragment implements View.OnClickListen
                 break;
             case R.id.scrapType:
                 Intent intent = new Intent(context, ScrapTypeActivity.class);
-                startActivityForResult(intent,200);
+                startActivityForResult(intent,201);
                 break;
         }
     }
@@ -277,12 +277,14 @@ public class BuyerRequestFragment extends Fragment implements View.OnClickListen
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (resultCode==200)
+        if (resultCode==201)
         {
-            scrapTypeName = data.getStringExtra("name");
-            scrapTypeId = data.getStringExtra("id");
-            binding.scrapType.setText(scrapTypeName);
-            getScrapColorAPI(scrapTypeId);
+            if (data!=null) {
+                scrapTypeName = data.getStringExtra("name");
+                scrapTypeId = data.getStringExtra("id");
+                binding.scrapType.setText(scrapTypeName);
+                getScrapColorAPI(scrapTypeId);
+            }
         }
     }
 }

@@ -22,4 +22,5 @@
     <color name="splashBlue">#57C0A3</color>
     <color name="splashDarkBlue">#56ACE5</color>
     <color name="userTypeColor">#66D4BB</color>
+    <color name="numberColorGray">#EEEEEE</color>
 </resources>

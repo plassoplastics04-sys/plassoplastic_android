@@ -1,18 +1,127 @@
 package com.ripenapp.plasso.activity;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.databinding.DataBindingUtil;
 
+import android.Manifest;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.Toast;
 
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.databinding.ActivityContactUsBinding;
+import com.ripenapp.plasso.modelClass.contactBuyer.request.ContactBuyerRequest;
+import com.ripenapp.plasso.modelClass.contactBuyer.response.ContactBuyerResponseWrapper;
+import com.ripenapp.plasso.preferences.PrefEntity;
+import com.ripenapp.plasso.preferences.Preferences;
+import com.ripenapp.plasso.retrofit.APIUtility;
+import com.ripenapp.plasso.utils.CommonUtils;
 
-public class ContactUsActivity extends BaseActivity {
+public class ContactUsActivity extends BaseActivity implements View.OnClickListener {
     ActivityContactUsBinding binding;
+    private int callStatus =0;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         super.onCreate(savedInstanceState);
         binding = DataBindingUtil.setContentView(this,R.layout.activity_contact_us);
+        setListener();
+    }
+
+    private void setListener() {
+        binding.backButton.setOnClickListener(this);
+        binding.callLayout.setOnClickListener(this);
+        binding.submit.setOnClickListener(this);
+    }
+
+    private void setCalling() {
+        if ((ContextCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED)) {
+            String[] permission = new String[]{Manifest.permission.CALL_PHONE};
+            CommonUtils.requestMultiplePermissions(this, permission);
+        }else {
+            callStatus =1;
+            Intent intent = new Intent(Intent.ACTION_DIAL);
+            String temp = "tel:" + getString(R.string.contactlNumber);
+            intent.setData(Uri.parse(temp));
+            startActivity(intent);
+        }
+    }
+
+    @Override
+    public void onClick(View view) {
+        switch (view.getId()){
+            case R.id.callLayout:
+                setCalling();
+                break;
+            case R.id.backButton:
+                finish();
+                break;
+            case R.id.submit:
+                if(!binding.information.getText().toString().trim().isEmpty())
+                {
+                    if(Preferences.getStringPreference(this, PrefEntity.LOGIN_AS).equals("1"))
+                        contactUsSeller();
+                    else if(Preferences.getStringPreference(this, PrefEntity.LOGIN_AS).equals("2"))
+                        contactUsBuyer();
+                }else
+                    CommonUtils.alert(this,getString(R.string.enter_your_query));
+                break;
+        }
+    }
+
+    private void contactUsBuyer() {
+        ContactBuyerRequest request = new ContactBuyerRequest();
+        request.setCall_opted(callStatus);
+        request.setQuery(binding.information.getText().toString().trim());
+        new APIUtility().contactBuyer(this, true, Preferences.getStringPreference(this, PrefEntity.TOKEN), request, new APIUtility.APIResponseListener<ContactBuyerResponseWrapper>() {
+            @Override
+            public void onReceiveResponse(ContactBuyerResponseWrapper response) {
+                if (response!=null && response.getStatus()==200) {
+                    Toast.makeText(ContactUsActivity.this, response.getMessage(), Toast.LENGTH_SHORT).show();
+                    finish();
+                }
+            }
+
+            @Override
+            public void onStatusFailed(ContactBuyerResponseWrapper response) {
+                CommonUtils.alert(ContactUsActivity.this,response.getMessage());
+            }
+
+            @Override
+            public void onFailure() {
+                CommonUtils.alert(ContactUsActivity.this,getString(R.string.somethingwentwrong));
+            }
+        });
+    }
+
+    private void contactUsSeller() {
+        ContactBuyerRequest request = new ContactBuyerRequest();
+        request.setCall_opted(callStatus);
+        request.setQuery(binding.information.getText().toString().trim());
+
+        new APIUtility().contactSeller(this, true, Preferences.getStringPreference(this, PrefEntity.TOKEN), request, new APIUtility.APIResponseListener<ContactBuyerResponseWrapper>() {
+            @Override
+            public void onReceiveResponse(ContactBuyerResponseWrapper response) {
+                if (response!=null && response.getStatus()==200) {
+                    Toast.makeText(ContactUsActivity.this, response.getMessage(), Toast.LENGTH_SHORT).show();
+                    finish();
+                }
+            }
+
+            @Override
+            public void onStatusFailed(ContactBuyerResponseWrapper response) {
+                CommonUtils.alert(ContactUsActivity.this,response.getMessage());
+            }
+
+            @Override
+            public void onFailure() {
+                CommonUtils.alert(ContactUsActivity.this,getString(R.string.somethingwentwrong));
+            }
+        });
     }
 }

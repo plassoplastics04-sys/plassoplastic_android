@@ -65,6 +65,7 @@ import com.karumi.dexter.listener.PermissionRequestErrorListener;
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.activity.SelectUserActivity;
+import com.ripenapp.plasso.preferences.PrefEntity;
 import com.ripenapp.plasso.preferences.Preferences;
 import com.varunjohn1990.iosdialogs4android.IOSDialog;
 
@@ -1203,21 +1204,6 @@ public class CommonUtils {
     }
 
     public static void showDialog(Context context, String msg,Intent intent) {
-       /* new IOSDialog.Builder(context)
-                .title(context.getString(R.string.app_name))
-                .message(msg)
-                .positiveButtonText(context.getString(R.string.ok))
-                .positiveClickListener(new IOSDialog.Listener() {
-                    @Override
-                    public void onClick(IOSDialog iosDialog) {
-                        context.startActivity(intent);
-                        iosDialog.dismiss();
-                        ((Activity)context).finish();
-                    }
-                })
-                .build()
-                .show();
-*/
         Dialog dialog = new Dialog(context);
         ((ViewGroup)dialog.getWindow().getDecorView()).getChildAt(0).startAnimation(AnimationUtils.loadAnimation(context,android.R.anim.fade_in));
         dialog.setCancelable(true);
@@ -1271,6 +1257,7 @@ public class CommonUtils {
         dialogButton.setVisibility(View.VISIBLE);
         dialogButton.setOnClickListener(v -> {
             Preferences.removeAllPreference(context);
+            Preferences.removePreference(context, PrefEntity.IS_LOGIN);
             Intent a = new Intent(context, SelectUserActivity.class);
             a.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             context.startActivity(a);

@@ -28,7 +28,7 @@ public class ScrapTypeActivity extends BaseActivity implements ScrapTypeAdapter.
         super.onCreate(savedInstanceState);
         binding = DataBindingUtil.setContentView(this,R.layout.activity_scrap_type);
         context = ScrapTypeActivity.this;
-        binding.backButton.setOnClickListener(view -> finish());
+        binding.backButton.setOnClickListener(view -> onBackPressed());
         getScrapTypeAPI();
     }
 
@@ -61,7 +61,7 @@ public class ScrapTypeActivity extends BaseActivity implements ScrapTypeAdapter.
         Intent intent = new Intent();
         intent.putExtra("id",id);
         intent.putExtra("name",name);
-        setResult(200,intent);
+        setResult(201,intent);
         finish();
     }
 }

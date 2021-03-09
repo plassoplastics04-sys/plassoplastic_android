@@ -1,4 +1,4 @@
-<layout>
+<layout xmlns:app="http://schemas.android.com/apk/res-auto">
     <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
@@ -169,6 +169,7 @@
                     android:maxLines="1"
                     android:paddingHorizontal="16dp"
                     android:inputType="number"
+                    android:maxLength="3"
                     android:textColorHint="@color/buttonGrayColor"
                     android:textColor="@color/black"
                     android:imeOptions="actionNext"
@@ -188,11 +189,24 @@
                     android:imeOptions="actionNext"
                     android:hint="@string/price" />
 
+                <TextView
+                    android:id="@+id/locationView"
+                    style="@style/EditTextStyle"
+                    android:layout_below="@id/price"
+                    android:layout_marginTop="15dp"
+                    android:drawablePadding="20sp"
+                    android:gravity="center_vertical"
+                    android:hint="@string/location"
+                    android:maxLines="1"
+                    android:textColorHint="@color/buttonGrayColor"
+                    android:paddingHorizontal="16dp"
+                    app:drawableEndCompat="@mipmap/location_pin" />
+
                 <RelativeLayout
                     android:id="@+id/validity"
                     android:layout_width="match_parent"
                     android:layout_height="50dp"
-                    android:layout_below="@id/price"
+                    android:layout_below="@id/locationView"
                     android:layout_marginHorizontal="20dp"
                     android:layout_marginTop="15sp"
                     android:paddingHorizontal="13sp"

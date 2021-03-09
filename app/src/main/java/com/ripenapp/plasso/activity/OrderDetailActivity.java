@@ -11,6 +11,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -21,6 +22,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.google.gson.Gson;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.adapter.ImageAdapter;
 import com.ripenapp.plasso.databinding.ActivityOrderDetailBinding;
@@ -176,7 +178,9 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
             binding.getRequestQuantity.setText(data.getQuantity() + getString(R.string.kg));
         }else {
             binding.scrapType.setText(data.getScrap_type().getScrap_type_name());
-            binding.validity.setText(data.getRequested_at());
+//            binding.validity.setText(data.getRequested_at());
+            binding.validityView.setVisibility(View.GONE);
+            binding.validity.setVisibility(View.GONE);
             binding.colorName.setText(data.getScrap_type_color().getColor_name());
             binding.quantity.setText(data.getQuantity() + getString(R.string.kg));
             if (data.getWash_type().equals("0")) {

@@ -16,6 +16,7 @@ import com.ripenapp.plasso.activity.AboutUsActivity;
 import com.ripenapp.plasso.activity.ContactUsActivity;
 import com.ripenapp.plasso.activity.FaqActivity;
 import com.ripenapp.plasso.activity.InboxActivity;
+import com.ripenapp.plasso.activity.UpdateProfileActivity;
 import com.ripenapp.plasso.databinding.FragmentBuyerProfileBinding;
 import com.ripenapp.plasso.modelClass.login.response.LoginResponseData;
 import com.ripenapp.plasso.preferences.PrefEntity;
@@ -64,6 +65,9 @@ public class BuyerProfileFragment extends Fragment implements View.OnClickListen
         switch (view.getId()){
             case R.id.editButton:
                 CommonUtils.alert(context,"Under Development");
+                /*intent = new Intent(context, UpdateProfileActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                startActivity(intent);*/
                 break;
             case R.id.contactUs:
                 intent = new Intent(context, ContactUsActivity.class);
@@ -71,9 +75,10 @@ public class BuyerProfileFragment extends Fragment implements View.OnClickListen
                 startActivity(intent);
                 break;
             case R.id.inboxLayout:
-                intent = new Intent(context, InboxActivity.class);
+                CommonUtils.alert(context,"Under Development");
+                /*intent = new Intent(context, InboxActivity.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(intent);
+                startActivity(intent);*/
                 break;
             case R.id.faqLaout:
                 intent = new Intent(context, FaqActivity.class);

@@ -168,4 +168,12 @@
     <string name="last_updated_on">Last update on</string>
     <string name="want_to_call_us">Want to call us?</string>
     <string name="write_your_query_here">Write your query here...</string>
+    <string name="enter_your_query">Please enter your query</string>
+    <string name="edit_profile">Edit Profile</string>
+    <string name="name">Name</string>
+    <string name="select_scrap_location">Please select scrap location</string>
+    <string name="phone_number">Phone number</string>
+    <string name="email_address">Email address</string>
+    <string name="save_changes">Save Changes</string>
+    <string name="notifications">Notifications</string>
 </resources>

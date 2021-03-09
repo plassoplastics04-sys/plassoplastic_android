@@ -35,7 +35,6 @@ import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.databinding.ActivitySignUpBinding;
 import com.ripenapp.plasso.modelClass.gstVerify.request.GSTRequest;
 import com.ripenapp.plasso.modelClass.gstVerify.response.GSTResponseWrapper;
-import com.ripenapp.plasso.modelClass.signUp.request.SignUpRequest;
 import com.ripenapp.plasso.modelClass.signUp.response.SignUpResponseWrapper;
 import com.ripenapp.plasso.preferences.PrefEntity;
 import com.ripenapp.plasso.preferences.Preferences;
@@ -79,11 +78,11 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
         super.onCreate(savedInstanceState);
         binding = DataBindingUtil.setContentView(this, R.layout.activity_sign_up);
         context = SignUpActivity.this;
-        getId();
+        setListener();
     }
 
-    private void getId() {
-        checkPermission();
+    private void setListener() {
+//        checkPermission();
         number = getIntent().getStringExtra("number");
         binding.backButton.setOnClickListener(this);
         binding.continueButton.setOnClickListener(this);
@@ -237,6 +236,7 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
                 Manifest.permission.WRITE_EXTERNAL_STORAGE};
         CommonUtils.requestMultiplePermissions(context, permission);
     }
+
     private void selectPicture() {
         Intent intent = new Intent(context, FilePickerActivity.class);
         intent.putExtra(FilePickerActivity.CONFIGS, new Configurations.Builder()

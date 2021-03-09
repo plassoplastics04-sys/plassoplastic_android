@@ -5,6 +5,7 @@ import android.app.DatePickerDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
+import android.net.Uri;
 import android.os.Bundle;
 
 import androidx.annotation.Nullable;
@@ -13,6 +14,8 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.provider.Settings;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -25,10 +28,17 @@ import com.google.android.material.tabs.TabLayout;
 import com.jaiselrahman.filepicker.activity.FilePickerActivity;
 import com.jaiselrahman.filepicker.config.Configurations;
 import com.jaiselrahman.filepicker.model.MediaFile;
+import com.karumi.dexter.Dexter;
+import com.karumi.dexter.MultiplePermissionsReport;
+import com.karumi.dexter.PermissionToken;
+import com.karumi.dexter.listener.PermissionRequest;
+import com.karumi.dexter.listener.multi.MultiplePermissionsListener;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.activity.BuyerDashboardActivity;
+import com.ripenapp.plasso.activity.MapActivity;
 import com.ripenapp.plasso.activity.ScrapTypeActivity;
 import com.ripenapp.plasso.activity.SellerDashboardActivity;
+import com.ripenapp.plasso.activity.SignUpActivity;
 import com.ripenapp.plasso.adapter.ImageAdapter;
 import com.ripenapp.plasso.databinding.FragmentSellerRequestBinding;
 import com.ripenapp.plasso.modelClass.saleProduct.SaleProductResponseWrapper;
@@ -51,6 +61,7 @@ import okhttp3.MediaType;
 import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
 
+import static android.Manifest.permission.ACCESS_FINE_LOCATION;
 import static android.app.Activity.RESULT_OK;
 
 public class SellerRequestFragment extends Fragment implements View.OnClickListener {
@@ -66,7 +77,7 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
     private List<ScrapTypeData> data = new ArrayList<>();
     private ArrayList<MediaFile> docList = new ArrayList<>();
     private List<String> imageList = new ArrayList<>();
-    private String path="";
+    private String path="",lat="0.0",lon="0.0",address="";
     private DatePickerDialog picker;
     private String dateValue="";
     SellerDashboardActivity activity;
@@ -92,6 +103,7 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
         binding.addImageButton.setOnClickListener(this);
         binding.validity.setOnClickListener(this);
         binding.scrapType.setOnClickListener(this);
+        binding.locationView.setOnClickListener(this);
     }
 
     private void getScrapTypeAPI() {
@@ -273,9 +285,41 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
                 break;
             case R.id.scrapType:
                 Intent intent = new Intent(context, ScrapTypeActivity.class);
-                startActivityForResult(intent,200);
+                startActivityForResult(intent,201);
+                break;
+            case R.id.locationView:
+                requestPermission();
+                break;
         }
     }
+
+    public void requestPermission() {
+        Dexter.withContext(context)
+                .withPermissions(ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+                .withListener(new MultiplePermissionsListener() {
+                    @Override
+                    public void onPermissionsChecked(MultiplePermissionsReport report) {
+                        if (report.areAllPermissionsGranted()) {
+                            Intent intent = new Intent(context, MapActivity.class);
+                            startActivityForResult(intent, 200);
+                        } else {
+                            Intent intent = new Intent();
+                            intent.setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                            Uri uri = Uri.fromParts("package", context.getPackageName(), null);
+                            intent.setData(uri);
+                            CommonUtils.showDialog(context, getString(R.string.you_have_to_turn_location), intent);
+                        }
+                    }
+
+                    @Override
+                    public void onPermissionRationaleShouldBeShown(List<PermissionRequest> permissions, PermissionToken token) {
+                        token.continuePermissionRequest();
+                    }
+                }).withErrorListener(error -> CommonUtils.alert(context, getString(R.string.somethingwentwrong)))
+                .onSameThread()
+                .check();
+    }
+
 
     private void selectDate() {
         final Calendar calendar = Calendar.getInstance();
@@ -355,6 +399,8 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
             CommonUtils.alert(context,getString(R.string.enter_price));
         else if (binding.price.getText().toString().trim().equals("0"))
             CommonUtils.alert(context,getString(R.string.price_geater_than_zero));
+        else if (binding.locationView.getText().toString().trim().equals(""))
+            CommonUtils.alert(context,getString(R.string.select_scrap_location));
         else if (imageList.size()<=0)
             CommonUtils.alert(context,getString(R.string.please_add_scrap_photos));
         else {
@@ -377,6 +423,8 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
             builder.addFormDataPart("moisture",shortage);
         builder.addFormDataPart("price",price);
         builder.addFormDataPart("additional_information",binding.information.getText().toString().trim());
+        builder.addFormDataPart("latitude",lat);
+        builder.addFormDataPart("longitude",lon);
         if (dateValue!=null || dateValue.length()>0)
             builder.addFormDataPart("validity",dateValue);
 
@@ -416,12 +464,25 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode==200){
-            scrapTypeId = data.getStringExtra("id");
-            scrapTypeName = data.getStringExtra("name");
-            binding.scrapType.setText(scrapTypeName);
-            getScrapColorAPI(scrapTypeId);
+        if (requestCode == 200) {
+            if (resultCode == RESULT_OK) {
+                if (data != null || data.getStringExtra("address") != null || data.getStringExtra("address").length() > 0) {
+                    binding.locationView.setText(data.getStringExtra("address"));
+                    lat = String.valueOf(data.getDoubleExtra("lat", 0));
+                    lon = String.valueOf(data.getDoubleExtra("lon", 0));
+
+                }
+            }
         }
+        if (requestCode==201){
+            if (data!=null) {
+                scrapTypeId = data.getStringExtra("id");
+                scrapTypeName = data.getStringExtra("name");
+                binding.scrapType.setText(scrapTypeName);
+                getScrapColorAPI(scrapTypeId);
+            }
+        }
+
         if (requestCode == CUSTOM_REQUEST_CODE && resultCode == RESULT_OK && data != null) {
             docList =new ArrayList<>();
             docList = data.getParcelableArrayListExtra(FilePickerActivity.MEDIA_FILES);
