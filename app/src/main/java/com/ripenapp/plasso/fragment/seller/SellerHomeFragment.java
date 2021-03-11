@@ -9,12 +9,15 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import android.os.Handler;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import com.google.gson.Gson;
 import com.ripenapp.plasso.R;
+import com.ripenapp.plasso.activity.SelectUserActivity;
 import com.ripenapp.plasso.activity.ViewAllActivity;
 import com.ripenapp.plasso.adapter.AvailableScrapAdapter;
 import com.ripenapp.plasso.adapter.RatingAdapter;
@@ -111,8 +114,7 @@ public class SellerHomeFragment extends Fragment implements View.OnClickListener
                             tryAgain = "try";
                         }
                     }
-                }else
-                    CommonUtils.alert(context,response.getMessage());
+                }
             }
 
             @Override

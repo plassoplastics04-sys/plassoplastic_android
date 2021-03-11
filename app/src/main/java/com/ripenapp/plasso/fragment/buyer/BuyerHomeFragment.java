@@ -25,6 +25,7 @@ import com.karumi.dexter.listener.PermissionRequest;
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.activity.MapActivity;
+import com.ripenapp.plasso.activity.NotificationActivity;
 import com.ripenapp.plasso.activity.ViewAllActivity;
 import com.ripenapp.plasso.adapter.AvailableScrapAdapter;
 import com.ripenapp.plasso.adapter.RatingAdapter;
@@ -288,7 +289,10 @@ public class BuyerHomeFragment extends Fragment implements View.OnClickListener{
                 startActivity(intent1);
                 break;
             case R.id.notificationButton:
-                CommonUtils.alert(context,"Under Development");
+                Intent nIntent= new Intent(context, NotificationActivity.class);
+                nIntent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                startActivity(nIntent);
+//                CommonUtils.alert(context,"Under Development");
                 break;
         }
     }

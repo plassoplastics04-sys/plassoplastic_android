@@ -64,10 +64,10 @@ public class BuyerProfileFragment extends Fragment implements View.OnClickListen
     public void onClick(View view) {
         switch (view.getId()){
             case R.id.editButton:
-                CommonUtils.alert(context,"Under Development");
-                /*intent = new Intent(context, UpdateProfileActivity.class);
+//                CommonUtils.alert(context,"Under Development");
+                intent = new Intent(context, UpdateProfileActivity.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(intent);*/
+                startActivity(intent);
                 break;
             case R.id.contactUs:
                 intent = new Intent(context, ContactUsActivity.class);
@@ -75,10 +75,10 @@ public class BuyerProfileFragment extends Fragment implements View.OnClickListen
                 startActivity(intent);
                 break;
             case R.id.inboxLayout:
-                CommonUtils.alert(context,"Under Development");
-                /*intent = new Intent(context, InboxActivity.class);
+//                CommonUtils.alert(context,"Under Development");
+                intent = new Intent(context, InboxActivity.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                startActivity(intent);*/
+                startActivity(intent);
                 break;
             case R.id.faqLaout:
                 intent = new Intent(context, FaqActivity.class);

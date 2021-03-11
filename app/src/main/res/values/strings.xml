@@ -176,4 +176,8 @@
     <string name="email_address">Email address</string>
     <string name="save_changes">Save Changes</string>
     <string name="notifications">Notifications</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="your_account_is_deleted">Your account has deleted by admin</string>
+    <string name="no_messages_found">No Messages Found!</string>
 </resources>

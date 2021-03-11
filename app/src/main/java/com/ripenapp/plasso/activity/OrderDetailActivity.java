@@ -45,7 +45,7 @@ import java.util.List;
 public class OrderDetailActivity extends BaseActivity implements View.OnClickListener {
     ActivityOrderDetailBinding binding;
     private List<String> imageList = new ArrayList<>();
-    private String productId= "",type ="",credit ="0";
+    private String productId= "",type ="",credit ="0",orderId="",scrapType="";
     private Context context;
     private ImageAdapter imageAdapter;
     private String creditStatus ="";
@@ -144,8 +144,10 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
     }
 
     private void setRequestedData(OrderStatusDetailResponseData data) {
+        orderId = String.valueOf(data.getId());
         binding.getRequestQuantity.setText(data.getQuantity());
         if (data.getProduct()!=null) {
+            scrapType =data.getProduct().getScrap_type().getScrap_type_name();
             binding.scrapType.setText(data.getProduct().getScrap_type().getScrap_type_name());
             binding.validity.setText(data.getProduct().getValidity());
             binding.colorName.setText(data.getProduct().getScrap_type_color().getColor_name());
@@ -177,6 +179,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
 
             binding.getRequestQuantity.setText(data.getQuantity() + getString(R.string.kg));
         }else {
+            scrapType = data.getScrap_type().getScrap_type_name();
             binding.scrapType.setText(data.getScrap_type().getScrap_type_name());
 //            binding.validity.setText(data.getRequested_at());
             binding.validityView.setVisibility(View.GONE);
@@ -227,6 +230,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
     }
 
     private void setData(ProductDetailResponseData data) {
+        orderId = String.valueOf(data.getId());
         binding.scrapType.setText(data.getScrap_type().getScrap_type_name());
         binding.validity.setText(data.getValidity());
         binding.colorName.setText(data.getScrap_type_color().getColor_name());
@@ -299,6 +303,14 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
         LinearLayout call = view.findViewById(R.id.callLayout);
         LinearLayout chat = view.findViewById(R.id.chatLayout);
         call.setOnClickListener(view1 -> setCalling());
+        chat.setOnClickListener(view12 -> {
+            Intent intent = new Intent(context,ChatActivity.class);
+            intent.putExtra("id",orderId);
+            intent.putExtra("type","0");
+            intent.putExtra("productType",scrapType);
+            intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            startActivity(intent);
+        });
     }
 
     private void setCalling() {

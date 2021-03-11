@@ -32,7 +32,7 @@ import com.ripenapp.plasso.utils.CommonUtils;
 
 public class OrderHistoryActivity extends BaseActivity implements View.OnClickListener {
     ActivityOrderHistoryBinding binding;
-    private String productId ="";
+    private String productId ="",productType="",orderId="";
     private Context context;
     private BottomSheetDialog bottomSheetDialog;
 
@@ -83,8 +83,10 @@ public class OrderHistoryActivity extends BaseActivity implements View.OnClickLi
     }
 
     private void setData(OrderStatusDetailResponseData data) {
+        orderId = String.valueOf(data.getId());
         if (data.getProduct()!=null)
         {
+            productType = data.getProduct().getScrap_type().getScrap_type_name();
             binding.scrapType.setText(data.getProduct().getScrap_type().getScrap_type_name());
             binding.validity.setText(data.getRequested_at());
             binding.colorName.setText(data.getProduct().getScrap_type_color().getColor_name());
@@ -102,6 +104,7 @@ public class OrderHistoryActivity extends BaseActivity implements View.OnClickLi
             binding.application.setText(data.getProduct().getApplication());
 
         }else {
+            productType = data.getScrap_type().getScrap_type_name();
             binding.scrapType.setText(data.getScrap_type().getScrap_type_name());
             binding.colorName.setText(data.getScrap_type_color().getColor_name());
             binding.quantity.setText(data.getQuantity()+getString(R.string.kg));
@@ -186,6 +189,14 @@ public class OrderHistoryActivity extends BaseActivity implements View.OnClickLi
         LinearLayout chat = view.findViewById(R.id.chatLayout);
 
         call.setOnClickListener(view1 -> setCalling());
+        chat.setOnClickListener(view12 -> {
+            Intent intent = new Intent(context,ChatActivity.class);
+            intent.putExtra("id",orderId);
+            intent.putExtra("type","1");
+            intent.putExtra("productType",productType);
+            intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            startActivity(intent);
+        });
     }
 
     private void setCalling() {

@@ -59,8 +59,10 @@ public class AboutUsActivity extends AppCompatActivity {
             public void onReceiveResponse(CmsResponseWrapper response) {
                 if (response!=null && response.getStatus()==200)
                 {
-                    binding.updatedOn.setText(getString(R.string.last_updated_on)+" "+response.getData().getUpdated_on());
-                    binding.cmsText.setText(Html.fromHtml(Html.fromHtml(response.getData().getContent()).toString()));
+                    if (response.getData().getContent()!=null) {
+                        binding.updatedOn.setText(getString(R.string.last_updated_on) + " " + response.getData().getUpdated_on());
+                        binding.cmsText.setText(Html.fromHtml(Html.fromHtml(response.getData().getContent()).toString()));
+                    }
                 }
             }
 

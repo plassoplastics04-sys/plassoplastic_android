@@ -59,7 +59,7 @@
                 android:layout_height="match_parent"
                 android:layout_marginTop="18dp"
                 tools:listitem="@layout/chat_card"
-                android:layout_above="@id/sendLayout"
+                android:layout_above="@id/view"
                 android:overScrollMode="never" />
 
             <View
@@ -75,7 +75,6 @@
                 android:id="@+id/sendLayout"
                 android:layout_margin="10dp"
                 android:layout_alignParentBottom="true">
-
 
                 <EditText
                     android:id="@+id/message"

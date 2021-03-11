@@ -1,8 +1,15 @@
 package com.ripenapp.plasso.retrofit;
 
 import com.ripenapp.plasso.modelClass.accountStatus.StatusResponseWrapper;
+import com.ripenapp.plasso.modelClass.buyerChatDetails.request.BuyerChatRequest;
+import com.ripenapp.plasso.modelClass.buyerChatDetails.response.BuyerChatResponseWrapper;
 import com.ripenapp.plasso.modelClass.buyerHome.request.BuyerHomeRequest;
 import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseWrapper;
+import com.ripenapp.plasso.modelClass.buyerInbox.BuyerInboxWrapper;
+import com.ripenapp.plasso.modelClass.buyerSendMessage.BuyerSendMsgRequest;
+import com.ripenapp.plasso.modelClass.sellerInboxList.InboxResponseWrapper;
+import com.ripenapp.plasso.modelClass.chatDetails.request.ChatDetailRequest;
+import com.ripenapp.plasso.modelClass.chatDetails.response.ChatDetailResponseWrapper;
 import com.ripenapp.plasso.modelClass.cms.request.CmsRequest;
 import com.ripenapp.plasso.modelClass.cms.response.CmsResponseWrapper;
 import com.ripenapp.plasso.modelClass.contactBuyer.request.ContactBuyerRequest;
@@ -35,20 +42,19 @@ import com.ripenapp.plasso.modelClass.sellerOrderDetails.response.SellerDetailRe
 import com.ripenapp.plasso.modelClass.sellerRatingReview.SellerRatingRequest;
 import com.ripenapp.plasso.modelClass.sellerStatus.request.SellerStatusRequest;
 import com.ripenapp.plasso.modelClass.sellerStatus.response.SellerStatusResponseWrapper;
-import com.ripenapp.plasso.modelClass.signUp.request.SignUpRequest;
+import com.ripenapp.plasso.modelClass.sendMessage.request.SendRequest;
+import com.ripenapp.plasso.modelClass.sendMessage.response.SendResponseWrapper;
 import com.ripenapp.plasso.modelClass.signUp.response.SignUpResponseWrapper;
 import com.ripenapp.plasso.modelClass.tryAgain.TryAgainResponseWrapper;
 import com.ripenapp.plasso.modelClass.viewAll.request.ViewAllRequest;
 import com.ripenapp.plasso.modelClass.viewAll.response.ViewAllResponseWrapper;
 
 import okhttp3.MultipartBody;
-import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
 import retrofit2.http.POST;
-import retrofit2.http.PUT;
 import retrofit2.http.Query;
 
 public interface APIservice {
@@ -130,4 +136,21 @@ public interface APIservice {
     @POST("api/seller/contact-us")
     Call<ContactBuyerResponseWrapper> contactSeller(@Header("Authorization") String token, @Body ContactBuyerRequest request);
 
+    @GET("api/seller/chat/list")
+    Call<InboxResponseWrapper> sellerInbox(@Header("Authorization") String token);
+
+    @POST("api/seller/chat/details")
+    Call<ChatDetailResponseWrapper> sellerChatDetails(@Header("Authorization") String token, @Body ChatDetailRequest request);
+
+    @POST("api/seller/chat/send-message")
+    Call<SendResponseWrapper> sendMessage(@Header("Authorization") String token, @Body SendRequest request);
+
+    @GET("api/user/chat/list")
+    Call<BuyerInboxWrapper> buyerInbox(@Header("Authorization") String token);
+
+    @POST("api/user/chat/details")
+    Call<BuyerChatResponseWrapper> buyerChatDetails(@Header("Authorization") String token, @Body BuyerChatRequest request);
+
+    @POST("api/user/chat/send-message")
+    Call<SendResponseWrapper> buyerSendMessage(@Header("Authorization") String token, @Body BuyerSendMsgRequest request);
 }

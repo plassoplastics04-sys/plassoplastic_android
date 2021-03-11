@@ -3,7 +3,6 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="25dp"
-    android:layout_marginVertical="12sp"
     android:id="@+id/chatCard">
 
     <TextView
@@ -12,7 +11,7 @@
         android:layout_height="wrap_content"
         android:alpha="0.64"
         android:fontFamily="@font/axiforma_regular"
-        android:text="12:30 PM"
+        android:layout_marginTop="5dp"
         android:textColor="@color/black"
         android:textSize="11sp" />
 
@@ -32,7 +31,6 @@
             android:paddingVertical="12dp"
             android:textSize="13sp"
             android:gravity="start"
-            android:text="Hey, Good to see you!"
             android:textColor="@color/black"
             android:alpha="0.74"
             android:fontFamily="@font/axiforma_medium"
@@ -46,9 +44,8 @@
         android:layout_height="wrap_content"
         android:alpha="0.64"
         android:fontFamily="@font/axiforma_regular"
-        android:text="12:30 PM"
         android:layout_alignParentEnd="true"
-        android:layout_marginTop="23dp"
+        android:layout_marginTop="5dp"
         android:layout_below="@id/receiverLayout"
         android:textColor="@color/black"
         android:textSize="11sp" />
@@ -70,7 +67,6 @@
             android:paddingVertical="12dp"
             android:textSize="15sp"
             android:gravity="left"
-            android:text="Hello, same here!"
             android:textColor="@color/white"
             android:fontFamily="@font/axiforma_medium"
             android:id="@+id/senderMessage"/>

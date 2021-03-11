@@ -44,7 +44,7 @@ import java.util.List;
 
 public class SellerStatusDetailsActivity extends BaseActivity implements View.OnClickListener {
     ActivitySellerStatusDetailsBinding binding;
-    private String productId ="",type="";
+    private String productId ="",type="",scrapType="";
     private Context context;
     private BottomSheetDialog bottomSheetDialog;
     private ImageAdapter imageAdapter;
@@ -136,6 +136,7 @@ public class SellerStatusDetailsActivity extends BaseActivity implements View.On
     }
 
     private void setData(SellerDetailResponseData data) {
+        scrapType = data.getScrap_type().getScrap_type_name();
         binding.scrapType.setText(data.getScrap_type().getScrap_type_name());
         binding.colorName.setText(data.getScrap_type_color().getColor_name());
         binding.quantity.setText(data.getQuantity()+getString(R.string.kg));
@@ -246,6 +247,17 @@ public class SellerStatusDetailsActivity extends BaseActivity implements View.On
         LinearLayout chat = view.findViewById(R.id.chatLayout);
 
         call.setOnClickListener(view1 -> setCalling());
+        chat.setOnClickListener(view12 -> {
+            Intent intent = new Intent(context,ChatActivity.class);
+            intent.putExtra("id",productId);
+            if (type.equals("status"))
+                intent.putExtra("type","0");
+            else if (type.equals("history"))
+                intent.putExtra("type","1");
+            intent.putExtra("productType",scrapType);
+            intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            startActivity(intent);
+        });
     }
 
     private void setCalling() {

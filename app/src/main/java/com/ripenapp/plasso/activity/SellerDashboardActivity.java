@@ -41,7 +41,7 @@ public class SellerDashboardActivity extends BaseActivity {
     }
 
     private void setId() {
-        binding.tabs.addTab(binding.tabs.newTab().setText(R.string.home).setIcon(R.drawable.selectorhome));
+        binding.tabs.addTab(binding.tabs.newTab().setText(R.string.home).setIcon(R.mipmap.home_selected));
         binding.tabs.addTab(binding.tabs.newTab().setText(R.string.status).setIcon(R.mipmap.status_unselect));
         binding.tabs.addTab(binding.tabs.newTab().setText(R.string.history).setIcon(R.mipmap.history_unselect));
         binding.tabs.addTab(binding.tabs.newTab().setText(R.string.profile).setIcon(R.mipmap.profile_unselect));

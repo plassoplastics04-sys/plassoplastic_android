@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/notificationCard">
+
+    <ImageView
+        android:id="@+id/notificationIcon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="15sp"
+        android:src="@mipmap/bell" />
+
+    <LinearLayout
+        android:id="@+id/mainLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="15sp"
+        android:layout_marginEnd="15sp"
+        android:layout_toEndOf="@id/notificationIcon">
+
+        <TextView
+            android:id="@+id/notificationMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/axiforma_semibold"
+            android:lineSpacingExtra="10dp"
+            android:text="Your request has been submitted successful."
+            android:textColor="@color/black"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:fontFamily="@font/axiforma_regular"
+            android:text="10:30 AM"
+            android:textColor="@color/buttonGrayColor"
+            android:textSize="10dp" />
+
+    </LinearLayout>
+
+    <View
+        android:id="@+id/line"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        android:layout_below="@id/mainLayout"
+        android:layout_marginTop="15sp"
+        android:layout_toEndOf="@id/notificationIcon"
+        android:layout_marginEnd="15sp"
+        android:background="@color/filterViewColor" />
+</RelativeLayout>
