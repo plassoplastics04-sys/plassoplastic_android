@@ -197,6 +197,8 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
             public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
                 if (i!=0)
                     colorId = String.valueOf(colorData.get(i-1).getId());
+                else
+                    colorId="";
             }
 
             @Override
@@ -222,7 +224,8 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
             public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
                 if (i!=0) {
                     applicationId = binding.applicationSpinner.getSelectedItem().toString();
-                }
+                }else
+                    applicationId="";
             }
 
             @Override
@@ -260,6 +263,7 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
                     }
                 }else {
                     binding.shortage.setVisibility(View.GONE);
+                    washedId ="";
                 }
             }
 

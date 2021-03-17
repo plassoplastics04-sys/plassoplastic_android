@@ -294,7 +294,7 @@ public class MapActivity extends BaseActivity implements OnMapReadyCallback, Vie
         switch (view.getId())
         {
             case R.id.confirm_button:
-                if (pincode != null || !pincode.equals("")) {
+                if (pincode != null && !pincode.equals("")) {
                     Intent intent = new Intent();
                     intent.putExtra("lat", lat);
                     intent.putExtra("lon", lon);
@@ -306,7 +306,7 @@ public class MapActivity extends BaseActivity implements OnMapReadyCallback, Vie
                     setResult(RESULT_OK, intent);
                     finish();
                 }else
-                    Toast.makeText(this, "Pincode not found on this location", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, getString(R.string.pincode_not_found), Toast.LENGTH_SHORT).show();
                 break;
             case R.id.backButton:
                 onBackPressed();

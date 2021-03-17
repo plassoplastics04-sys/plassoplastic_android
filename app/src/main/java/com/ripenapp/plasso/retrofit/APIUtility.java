@@ -15,6 +15,7 @@ import com.ripenapp.plasso.modelClass.buyerHome.request.BuyerHomeRequest;
 import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseWrapper;
 import com.ripenapp.plasso.modelClass.buyerInbox.BuyerInboxWrapper;
 import com.ripenapp.plasso.modelClass.buyerSendMessage.BuyerSendMsgRequest;
+import com.ripenapp.plasso.modelClass.editProfile.EditProfileResponseWrapper;
 import com.ripenapp.plasso.modelClass.sellerInboxList.InboxResponseWrapper;
 import com.ripenapp.plasso.modelClass.chatDetails.request.ChatDetailRequest;
 import com.ripenapp.plasso.modelClass.chatDetails.response.ChatDetailResponseWrapper;
@@ -1110,6 +1111,126 @@ public class APIUtility {
                 }
             });
 
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void sellerGet(Context context, final boolean isDialog, String token, final APIResponseListener<LoginResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.sellerGet(token).enqueue(new Callback<LoginResponseWrapper>() {
+                @Override
+                public void onResponse(Call<LoginResponseWrapper> call, Response<LoginResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<LoginResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void buyerGet(Context context, final boolean isDialog, String token, final APIResponseListener<LoginResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.buyerGet(token).enqueue(new Callback<LoginResponseWrapper>() {
+                @Override
+                public void onResponse(Call<LoginResponseWrapper> call, Response<LoginResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<LoginResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void buyerEdit(Context context, final boolean isDialog,String token, MultipartBody request, final APIResponseListener<EditProfileResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+            APIservice apIservice = new RetrofitInstance(context).getRetrofitInstance().create(APIservice.class);
+            apIservice.buyerEdit(token,request).enqueue(new Callback<EditProfileResponseWrapper>() {
+                @Override
+                public void onResponse(Call<EditProfileResponseWrapper> call, Response<EditProfileResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+
+                }
+
+                @Override
+                public void onFailure(Call<EditProfileResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                }
+            });
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void sellerEdit(Context context, final boolean isDialog,String token, MultipartBody request, final APIResponseListener<EditProfileResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+            APIservice apIservice = new RetrofitInstance(context).getRetrofitInstance().create(APIservice.class);
+            apIservice.sellerEdit(token,request).enqueue(new Callback<EditProfileResponseWrapper>() {
+                @Override
+                public void onResponse(Call<EditProfileResponseWrapper> call, Response<EditProfileResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+
+                }
+
+                @Override
+                public void onFailure(Call<EditProfileResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                }
+            });
         } else {
             dismissDialog(isDialog);
             CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));

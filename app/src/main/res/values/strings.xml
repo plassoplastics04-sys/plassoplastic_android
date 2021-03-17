@@ -180,4 +180,7 @@
     <string name="yesterday">Yesterday</string>
     <string name="your_account_is_deleted">Your account has deleted by admin</string>
     <string name="no_messages_found">No Messages Found!</string>
+    <string name="already_requested">You have already requested</string>
+    <string name="profile_will_updated">Your profile will updated after approved by admin</string>
+    <string name="pincode_not_found">Pincode not found on this location</string>
 </resources>

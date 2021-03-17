@@ -2,7 +2,9 @@ package com.ripenapp.plasso.modelClass.login.response;
 
 import com.google.gson.annotations.SerializedName;
 
-public class LoginResponseData {
+import java.io.Serializable;
+
+public class LoginResponseData implements Serializable {
     @SerializedName("id")
     private int id;
     @SerializedName("name")

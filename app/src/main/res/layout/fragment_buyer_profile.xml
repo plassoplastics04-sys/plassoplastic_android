@@ -61,7 +61,6 @@
                     android:layout_centerHorizontal="true"
                     android:layout_marginTop="14sp"
                     android:fontFamily="@font/axiforma_bold"
-                    android:text="Abhishek Singh"
                     android:textColor="@color/black"
                     android:textSize="21sp" />
 
@@ -73,7 +72,6 @@
                     android:layout_centerHorizontal="true"
                     android:layout_marginTop="10dp"
                     android:fontFamily="@font/axiforma_medium"
-                    android:text="+91 9876543210"
                     android:textColor="@color/black"
                     android:textSize="17sp" />
 
@@ -92,7 +90,6 @@
                         android:id="@+id/credit"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/buyer"
                         android:textColor="@color/userTypeColor"
                         android:textSize="13sp"
                         android:fontFamily="@font/axiforma_medium"
@@ -160,7 +157,6 @@
                         android:layout_marginStart="16dp"
                         android:layout_toEndOf="@id/cIcon"
                         android:fontFamily="@font/axiforma_bold"
-                        android:text="Shaki Group Pvt. Ltd."
                         android:textColor="@color/black"
                         android:textSize="13sp" />
                 </RelativeLayout>
@@ -199,7 +195,6 @@
                         android:layout_marginStart="20dp"
                         android:layout_toEndOf="@id/gstIcon"
                         android:fontFamily="@font/axiforma_bold"
-                        android:text="29AADCB2230M1ZP"
                         android:textColor="@color/black"
                         android:textSize="13sp" />
                 </RelativeLayout>

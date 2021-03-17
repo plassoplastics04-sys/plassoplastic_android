@@ -233,6 +233,14 @@ public class SellerStatusDetailsActivity extends BaseActivity implements View.On
                 binding.processDate.setText(data.getProductStatus().getRejected_at());
                 binding.processTick.setImageResource(R.mipmap.green_tick);
                 binding.processDetail.setText(getString(R.string.order_rejected_by_admin));
+                binding.processLine.setVisibility(View.GONE);
+                binding.dispatchLine.setVisibility(View.GONE);
+                binding.dispatchView.setVisibility(View.GONE);
+                binding.dispatchTick.setVisibility(View.GONE);
+                binding.dispatchLayout.setVisibility(View.GONE);
+                binding.completdLayout.setVisibility(View.GONE);
+                binding.completdView.setVisibility(View.GONE);
+                binding.completedTick.setVisibility(View.GONE);
             }
         }
     }

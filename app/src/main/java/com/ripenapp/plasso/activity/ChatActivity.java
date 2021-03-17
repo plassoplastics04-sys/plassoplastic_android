@@ -8,10 +8,12 @@ import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.os.Handler;
+import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 
+import com.google.gson.Gson;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.adapter.ChatAdapter;
 import com.ripenapp.plasso.databinding.ActivityChatBinding;
@@ -70,10 +72,14 @@ public class ChatActivity extends BaseActivity {
         orderId = getIntent().getStringExtra("id");
         scrapType = getIntent().getStringExtra("productType");
         type = getIntent().getStringExtra("type");
-        if (type.equals("1"))
+        if (type.equals("1")) {
             binding.sendLayout.setVisibility(View.GONE);
-        else
+            binding.view.setVisibility(View.GONE);
+        }
+        else {
             binding.sendLayout.setVisibility(View.VISIBLE);
+            binding.view.setVisibility(View.VISIBLE);
+        }
         binding.orderId.setText(getString(R.string.order_id_lowercase)+" "+orderId);
         binding.scrapType.setText(scrapType);
         if(Preferences.getStringPreference(context,PrefEntity.LOGIN_AS).equals("1"))

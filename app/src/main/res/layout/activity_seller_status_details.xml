@@ -508,12 +508,14 @@
                         </LinearLayout>
 
                         <View
+                            android:id="@+id/dispatchView"
                             android:layout_width="match_parent"
                             android:layout_height="0.1dp"
                             android:background="@color/textColor"
                             android:layout_marginVertical="10dp"/>
 
                         <LinearLayout
+                            android:id="@+id/dispatchLayout"
                             android:layout_width="wrap_content"
                             android:layout_height="0dp"
                             android:layout_weight="1"
@@ -552,12 +554,14 @@
                         </LinearLayout>
 
                         <View
+                            android:id="@+id/completdView"
                             android:layout_width="match_parent"
                             android:layout_height="0.1dp"
                             android:background="@color/textColor"
                             android:layout_marginVertical="10dp"/>
 
                         <LinearLayout
+                            android:id="@+id/completdLayout"
                             android:layout_width="wrap_content"
                             android:layout_height="0dp"
                             android:layout_weight="1"

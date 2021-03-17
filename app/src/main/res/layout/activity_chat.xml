@@ -60,6 +60,7 @@
                 android:layout_marginTop="18dp"
                 tools:listitem="@layout/chat_card"
                 android:layout_above="@id/view"
+                android:layout_marginBottom="3dp"
                 android:overScrollMode="never" />
 
             <View

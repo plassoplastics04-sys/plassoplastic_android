@@ -5,8 +5,10 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import android.content.Context;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 
+import com.google.gson.Gson;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.adapter.InboxAdapter;
 import com.ripenapp.plasso.databinding.ActivityInboxBinding;

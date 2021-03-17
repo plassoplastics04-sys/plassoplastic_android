@@ -234,8 +234,14 @@ public class SellerHomeFragment extends Fragment implements View.OnClickListener
         new APIUtility().sellerTryAgain(context, false, Preferences.getStringPreference(context, PrefEntity.TOKEN), new APIUtility.APIResponseListener<TryAgainResponseWrapper>() {
             @Override
             public void onReceiveResponse(TryAgainResponseWrapper response) {
-                if (response!=null && response.getStatus()==200)
-                    CommonUtils.logout(context);
+                if (response!=null && response.getStatus()==200) {
+                    Toast.makeText(context, response.getMessage(), Toast.LENGTH_SHORT).show();
+                    Preferences.removeAllPreference(context);
+                    Preferences.removePreference(context, PrefEntity.IS_LOGIN);
+                    Intent intent = new Intent(context, SelectUserActivity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    context.startActivity(intent);
+                }
             }
 
             @Override

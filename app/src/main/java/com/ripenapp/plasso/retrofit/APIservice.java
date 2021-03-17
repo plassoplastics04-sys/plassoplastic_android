@@ -7,6 +7,7 @@ import com.ripenapp.plasso.modelClass.buyerHome.request.BuyerHomeRequest;
 import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseWrapper;
 import com.ripenapp.plasso.modelClass.buyerInbox.BuyerInboxWrapper;
 import com.ripenapp.plasso.modelClass.buyerSendMessage.BuyerSendMsgRequest;
+import com.ripenapp.plasso.modelClass.editProfile.EditProfileResponseWrapper;
 import com.ripenapp.plasso.modelClass.sellerInboxList.InboxResponseWrapper;
 import com.ripenapp.plasso.modelClass.chatDetails.request.ChatDetailRequest;
 import com.ripenapp.plasso.modelClass.chatDetails.response.ChatDetailResponseWrapper;
@@ -153,4 +154,16 @@ public interface APIservice {
 
     @POST("api/user/chat/send-message")
     Call<SendResponseWrapper> buyerSendMessage(@Header("Authorization") String token, @Body BuyerSendMsgRequest request);
+
+    @GET("api/seller/get-profile")
+    Call<LoginResponseWrapper> sellerGet(@Header("Authorization") String token);
+
+    @GET("api/user/get-profile")
+    Call<LoginResponseWrapper> buyerGet(@Header("Authorization") String token);
+
+    @POST("api/user/edit-profile")
+    Call<EditProfileResponseWrapper> buyerEdit(@Header("Authorization") String token, @Body MultipartBody requestBody);
+
+    @POST("api/seller/edit-profile")
+    Call<EditProfileResponseWrapper> sellerEdit(@Header("Authorization") String token, @Body MultipartBody requestBody);
 }

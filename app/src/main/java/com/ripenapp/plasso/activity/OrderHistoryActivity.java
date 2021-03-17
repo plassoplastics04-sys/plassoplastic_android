@@ -176,6 +176,14 @@ public class OrderHistoryActivity extends BaseActivity implements View.OnClickLi
             binding.processDate.setText(data.getRequested_at());
             binding.processTick.setImageResource(R.mipmap.green_tick);
             binding.processDetail.setText(R.string.order_rejected_by_admin);
+            binding.processLine.setVisibility(View.GONE);
+            binding.dispatchLine.setVisibility(View.GONE);
+            binding.dispatchView.setVisibility(View.GONE);
+            binding.dispatchTick.setVisibility(View.GONE);
+            binding.dispatchLayout.setVisibility(View.GONE);
+            binding.completdLayout.setVisibility(View.GONE);
+            binding.completdView.setVisibility(View.GONE);
+            binding.completedTick.setVisibility(View.GONE);
         }
     }
 

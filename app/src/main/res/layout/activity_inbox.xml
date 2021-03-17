@@ -37,6 +37,7 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
+                android:visibility="gone"
                 android:src="@mipmap/search" />
 
         </RelativeLayout>
@@ -47,11 +48,29 @@
             android:background="@color/filterViewColor"
             android:layout_below="@id/topLayout"/>
 
-        <LinearLayout
+        <AutoCompleteTextView
+            android:id="@+id/searchText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@id/topLayout"
+            android:layout_marginHorizontal="20dp"
             android:layout_marginTop="10dp"
+            android:background="@drawable/round_login"
+            android:drawableStart="@mipmap/noun_search_875352"
+            android:drawablePadding="13sp"
+            android:imeOptions="actionSearch"
+            android:fontFamily="@font/axiforma_medium"
+            android:hint="Search by order id or scrap type"
+            android:paddingHorizontal="17sp"
+            android:paddingVertical="13sp"
+            android:textColor="@color/black"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/searchText"
+            android:layout_marginTop="5dp"
             android:orientation="vertical">
 
             <com.facebook.shimmer.ShimmerFrameLayout

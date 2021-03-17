@@ -156,6 +156,8 @@ public class BuyerRequestFragment extends Fragment implements View.OnClickListen
             public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
                 if (i!=0)
                     colorId = String.valueOf(colorData.get(i-1).getId());
+                else
+                    colorId="";
             }
 
             @Override
@@ -193,6 +195,7 @@ public class BuyerRequestFragment extends Fragment implements View.OnClickListen
                     }
                 }else {
                     binding.shortage.setVisibility(View.GONE);
+                    washedId="";
                 }
             }
 

@@ -2,6 +2,7 @@ package com.ripenapp.plasso.adapter;
 
 import android.content.Context;
 import android.content.Intent;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,6 +14,7 @@ import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.google.gson.Gson;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.activity.ChatActivity;
 import com.ripenapp.plasso.modelClass.buyerInbox.BuyerInboxData;
@@ -52,9 +54,6 @@ public class InboxAdapter extends RecyclerView.Adapter<InboxAdapter.ViewHolderCh
                 Glide.with(context).load(list.get(position).getProduct_image().getImage()).placeholder(R.mipmap.placeholder).into(holder.image);
             holder.date.setText(CommonUtils.formatDateToTodayYesterday(context, list.get(position).getMessage_date()));
 
-            productId = list.get(position).getSeller_product_id();
-            productType = list.get(position).getScrap_type();
-            type = list.get(position).getIsCompleted();
         }
         else if (Preferences.getStringPreference(context, PrefEntity.LOGIN_AS).equals("2")){
             holder.message.setText(buyerList.get(position).getMessage());
@@ -65,10 +64,6 @@ public class InboxAdapter extends RecyclerView.Adapter<InboxAdapter.ViewHolderCh
             else
                 Glide.with(context).load(R.mipmap.placeholder).into(holder.image);
             holder.date.setText(CommonUtils.formatDateToTodayYesterday(context, buyerList.get(position).getMessage_date()));
-
-            productId = buyerList.get(position).getOrder_id();
-            productType = buyerList.get(position).getScrap_type();
-            type = buyerList.get(position).getIsCompleted();
         }
     }
 
@@ -97,9 +92,15 @@ public class InboxAdapter extends RecyclerView.Adapter<InboxAdapter.ViewHolderCh
 
             inboxCard.setOnClickListener(view -> {
                 Intent intent = new Intent(context, ChatActivity.class);
-                intent.putExtra("id",productId);
-                intent.putExtra("type",type);
-                intent.putExtra("productType",productType);
+                if (Preferences.getStringPreference(context,PrefEntity.LOGIN_AS).equals("2")) {
+                    intent.putExtra("id", buyerList.get(getAdapterPosition()).getOrder_id());
+                    intent.putExtra("type", buyerList.get(getAdapterPosition()).getIsCompleted());
+                    intent.putExtra("productType", buyerList.get(getAdapterPosition()).getScrap_type());
+                }else if (Preferences.getStringPreference(context,PrefEntity.LOGIN_AS).equals("1")) {
+                    intent.putExtra("id", list.get(getAdapterPosition()).getSeller_product_id());
+                    intent.putExtra("type", list.get(getAdapterPosition()).getIsCompleted());
+                    intent.putExtra("productType", list.get(getAdapterPosition()).getScrap_type());
+                }
                 intent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 context.startActivity(intent);
             });

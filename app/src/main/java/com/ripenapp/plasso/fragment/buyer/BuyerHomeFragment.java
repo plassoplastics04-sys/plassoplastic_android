@@ -1,8 +1,11 @@
 package com.ripenapp.plasso.fragment.buyer;
 
 import android.Manifest;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
+import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.Bundle;
 
@@ -16,6 +19,7 @@ import android.provider.Settings;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import com.google.gson.Gson;
 import com.karumi.dexter.Dexter;
@@ -26,6 +30,7 @@ import com.karumi.dexter.listener.multi.MultiplePermissionsListener;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.activity.MapActivity;
 import com.ripenapp.plasso.activity.NotificationActivity;
+import com.ripenapp.plasso.activity.SelectUserActivity;
 import com.ripenapp.plasso.activity.ViewAllActivity;
 import com.ripenapp.plasso.adapter.AvailableScrapAdapter;
 import com.ripenapp.plasso.adapter.RatingAdapter;
@@ -42,6 +47,7 @@ import com.ripenapp.plasso.preferences.PrefEntity;
 import com.ripenapp.plasso.preferences.Preferences;
 import com.ripenapp.plasso.retrofit.APIUtility;
 import com.ripenapp.plasso.utils.CommonUtils;
+import com.ripenapp.plasso.utils.InternetConnected;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -49,9 +55,8 @@ import java.util.List;
 import static android.Manifest.permission.ACCESS_FINE_LOCATION;
 import static android.app.Activity.RESULT_OK;
 
-public class BuyerHomeFragment extends Fragment implements View.OnClickListener{
+public class BuyerHomeFragment extends Fragment implements View.OnClickListener, InternetConnected.NetworkChangeCallback{
     FragmentBuyerHomeBinding binding;
-    private static final String TAG = "BuyerHomeFragment";
     private Handler handler;
     private int count,count1;
     private String lat="",lon="",address="";
@@ -62,9 +67,11 @@ public class BuyerHomeFragment extends Fragment implements View.OnClickListener{
     private List<BuyerHomeResponseProduct> productList = new ArrayList<>();
     private RatingAdapter ratingAdapter;
     private String tryAgain="";
+    private InternetConnected internetConnected;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        internetConnected=new InternetConnected(this);
         binding = DataBindingUtil.bind(inflater.inflate(R.layout.fragment_buyer_home, container, false));
         context = getActivity();
         binding.shimmerViewContainer.startShimmer();
@@ -79,7 +86,7 @@ public class BuyerHomeFragment extends Fragment implements View.OnClickListener{
     }
 
     private void setData() {
-        checkAccountStatusAPI();
+//        checkAccountStatusAPI();
         lat = Preferences.getStringPreference(context,PrefEntity.LAT);
         lon = Preferences.getStringPreference(context,PrefEntity.LNG);
         loginResponseData = new Gson().fromJson(Preferences.getStringPreference(context,PrefEntity.RESPONSE),LoginResponseData.class);
@@ -292,7 +299,6 @@ public class BuyerHomeFragment extends Fragment implements View.OnClickListener{
                 Intent nIntent= new Intent(context, NotificationActivity.class);
                 nIntent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(nIntent);
-//                CommonUtils.alert(context,"Under Development");
                 break;
         }
     }
@@ -301,8 +307,14 @@ public class BuyerHomeFragment extends Fragment implements View.OnClickListener{
         new APIUtility().buyerTryAgain(context, false, Preferences.getStringPreference(context, PrefEntity.TOKEN), new APIUtility.APIResponseListener<TryAgainResponseWrapper>() {
             @Override
             public void onReceiveResponse(TryAgainResponseWrapper response) {
-                if (response!=null && response.getStatus()==200)
-                    CommonUtils.logout(context);
+                if (response!=null && response.getStatus()==200) {
+                    Toast.makeText(context, response.getMessage(), Toast.LENGTH_SHORT).show();
+                    Preferences.removeAllPreference(context);
+                    Preferences.removePreference(context, PrefEntity.IS_LOGIN);
+                    Intent intent = new Intent(context, SelectUserActivity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    context.startActivity(intent);
+                }
             }
 
             @Override
@@ -341,5 +353,23 @@ public class BuyerHomeFragment extends Fragment implements View.OnClickListener{
                 }).withErrorListener(error -> CommonUtils.alert(context, getString(R.string.somethingwentwrong)))
                 .onSameThread()
                 .check();
+    }
+
+    @Override
+    public void onNetworkChanged(boolean status) {
+        if(status){
+            if (isAdded())
+            checkAccountStatusAPI();
+        }else {
+            if (isAdded())
+            CommonUtils.alert(context,getString(R.string.no_internet));
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        IntentFilter intentFilter = new IntentFilter(ConnectivityManager.CONNECTIVITY_ACTION);
+        context.registerReceiver(internetConnected, intentFilter);
     }
 }

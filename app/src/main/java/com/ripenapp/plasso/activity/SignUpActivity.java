@@ -70,7 +70,7 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
     private boolean isGSTValid = false;
     private ArrayList<MediaFile> doclist = new ArrayList<>();
     public static String CLIENT_SECRET_KEY_FOR_GST_VERIFICATION = "ya4f66FrR0QoBmZ3YwQVhksepy52";
-    private String path="";
+    private String path = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -108,7 +108,8 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
                         businessType = "2";
                     else if (binding.businessType.getSelectedItem().equals(getString(R.string.recycler)))
                         businessType = "3";
-                }
+                } else
+                    businessType = "";
             }
 
             @Override
@@ -153,13 +154,11 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
             @Override
             public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
                 if (charSequence.toString().trim().length() == 15) {
-                    if (CommonUtils.verifyGSTN(binding.gstNumber.getText().toString()))
-                    {
+                    if (CommonUtils.verifyGSTN(binding.gstNumber.getText().toString())) {
 //                        verifyGST(charSequence.toString());
                         binding.gstCheck.setImageResource(R.drawable.check);
 //                        binding.gstCheck.setImageResource(0);
-                    } else
-                        {
+                    } else {
                         isGSTValid = false;
                         binding.gstNumber.setError("Invalid GST number. Ex: 12ABCDE1234F6Z7");
                     }
@@ -188,26 +187,27 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.POST, Constant.GST_URL, jsonObject, new Response.Listener<JSONObject>() {
             @Override
             public void onResponse(JSONObject response) {
-                GSTResponseWrapper gstWrapper = new Gson().fromJson(response.toString(),GSTResponseWrapper.class);
-                if(gstWrapper.getError()!=null){
+                GSTResponseWrapper gstWrapper = new Gson().fromJson(response.toString(), GSTResponseWrapper.class);
+                if (gstWrapper.getError() != null) {
                     isGSTValid = false;
                     binding.gstNumber.setError("GST number not found");
                     binding.gstCheck.setImageResource(0);
-                }else {
+                } else {
                     isGSTValid = true;
-                    Log.i("TAG", "onResponse: "+new Gson().toJson(gstWrapper));
+                    Log.i("TAG", "onResponse: " + new Gson().toJson(gstWrapper));
                     binding.gstCheck.setImageResource(R.drawable.check);
-                    Preferences.setStringPreference(context,PrefEntity.PAN_NUMBER,gstWrapper.getTaxpayerInfo().getPanNo());
-                    Preferences.setStringPreference(context,PrefEntity.COMPANY_NAME,gstWrapper.getTaxpayerInfo().getLgnm());
+                    Preferences.setStringPreference(context, PrefEntity.PAN_NUMBER, gstWrapper.getTaxpayerInfo().getPanNo());
+                    Preferences.setStringPreference(context, PrefEntity.COMPANY_NAME, gstWrapper.getTaxpayerInfo().getLgnm());
                 }
             }
-        }, error -> Log.i("TAG", "onErrorResponse: "+new Gson().toJson(error))){
+        }, error -> Log.i("TAG", "onErrorResponse: " + new Gson().toJson(error))) {
             @Override
             public Map<String, String> getHeaders() throws AuthFailureError {
-               Map<String, String> map = new HashMap<>();
-               map.put("Content-Type", "application/json");
-               return map;
-            }};
+                Map<String, String> map = new HashMap<>();
+                map.put("Content-Type", "application/json");
+                return map;
+            }
+        };
         AppController.getInstance().addToRequestQueue(jsonObjectRequest);
     }
 
@@ -256,6 +256,7 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
                 .build());
         startActivityForResult(intent, CUSTOM_REQUEST_CODE);
     }
+
     public void requestPermission() {
         Dexter.withContext(this)
                 .withPermissions(ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
@@ -333,20 +334,20 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
         MultipartBody.Builder builder = new MultipartBody.Builder();
         builder.setType(MultipartBody.FORM);
 
-        builder.addFormDataPart("user_type",Preferences.getStringPreference(context,PrefEntity.LOGIN_AS));
-        builder.addFormDataPart("mobile_no",number);
-        builder.addFormDataPart("email",email);
-        builder.addFormDataPart("name",name);
-        builder.addFormDataPart("city",city);
-        builder.addFormDataPart("state",state);
-        builder.addFormDataPart("company_name",companyName);
-        builder.addFormDataPart("business_type",businessType);
-        builder.addFormDataPart("pan_no",panNumber);
-        builder.addFormDataPart("gst_no",gstNumber);
-        builder.addFormDataPart("latitude",lat);
-        builder.addFormDataPart("longitude",lon);
-        builder.addFormDataPart("address",location);
-        builder.addFormDataPart("pincode",pincode);
+        builder.addFormDataPart("user_type", Preferences.getStringPreference(context, PrefEntity.LOGIN_AS));
+        builder.addFormDataPart("mobile_no", number);
+        builder.addFormDataPart("email", email);
+        builder.addFormDataPart("name", name);
+        builder.addFormDataPart("city", city);
+        builder.addFormDataPart("state", state);
+        builder.addFormDataPart("company_name", companyName);
+        builder.addFormDataPart("business_type", businessType);
+        builder.addFormDataPart("pan_no", panNumber);
+        builder.addFormDataPart("gst_no", gstNumber);
+        builder.addFormDataPart("latitude", lat);
+        builder.addFormDataPart("longitude", lon);
+        builder.addFormDataPart("address", location);
+        builder.addFormDataPart("pincode", pincode);
 
         if (path != null && !path.equals("")) {
             File fileCoverImage = new File(path);
@@ -360,10 +361,10 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
                     Preferences.setStringPreference(context, PrefEntity.TOKEN, "Bearer " + response.getData().getAccess_token());
                     Preferences.setStringPreference(context, PrefEntity.IS_LOGIN, "true");
                     Preferences.setStringPreference(context, PrefEntity.RESPONSE, new Gson().toJson(response.getData()));
-                    Preferences.setStringPreference(context,PrefEntity.LAT,response.getData().getLatitude());
-                    Preferences.setStringPreference(context,PrefEntity.LNG,response.getData().getLongitude());
-                    Preferences.setStringPreference(context,PrefEntity.ADDRESS,response.getData().getAddress());
-                    Preferences.setStringPreference(context,PrefEntity.CREDIT_OPTTION,String.valueOf(response.getData().getCredit_option()));
+                    Preferences.setStringPreference(context, PrefEntity.LAT, response.getData().getLatitude());
+                    Preferences.setStringPreference(context, PrefEntity.LNG, response.getData().getLongitude());
+                    Preferences.setStringPreference(context, PrefEntity.ADDRESS, response.getData().getAddress());
+                    Preferences.setStringPreference(context, PrefEntity.CREDIT_OPTTION, String.valueOf(response.getData().getCredit_option()));
 
                     if (Preferences.getStringPreference(context, PrefEntity.LOGIN_AS).equals("1")) {
                         Intent intent = new Intent(context, SellerDashboardActivity.class);
