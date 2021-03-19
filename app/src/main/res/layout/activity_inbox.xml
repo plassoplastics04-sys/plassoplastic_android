@@ -58,7 +58,9 @@
             android:background="@drawable/round_login"
             android:drawableStart="@mipmap/noun_search_875352"
             android:drawablePadding="13sp"
+            android:inputType="text"
             android:imeOptions="actionSearch"
+            android:maxLines="1"
             android:fontFamily="@font/axiforma_medium"
             android:hint="Search by order id or scrap type"
             android:paddingHorizontal="17sp"
@@ -84,12 +86,23 @@
                 <include layout="@layout/shimmer_recylerview" />
 
             </com.facebook.shimmer.ShimmerFrameLayout>
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/inboxRecycler"
+
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:id="@+id/swipeRefresh"
                 android:overScrollMode="never"
-                tools:listitem="@layout/inbox_card" />
+                android:layout_gravity="center">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/inboxRecycler"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:overScrollMode="never"
+                    android:layout_marginTop="10dp"
+                    android:layoutAnimation="@anim/layout_animation_from_bottom"
+                    tools:listitem="@layout/inbox_card" />
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
         </LinearLayout>
 
         <LinearLayout

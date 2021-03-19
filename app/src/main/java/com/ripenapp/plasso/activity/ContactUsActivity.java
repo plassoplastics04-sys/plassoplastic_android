@@ -46,7 +46,7 @@ public class ContactUsActivity extends BaseActivity implements View.OnClickListe
         }else {
             callStatus =1;
             Intent intent = new Intent(Intent.ACTION_DIAL);
-            String temp = "tel:" + getString(R.string.contactlNumber);
+            String temp = "tel:" +"+91"+Preferences.getStringPreference(this,PrefEntity.ADMIN_NUMBER);
             intent.setData(Uri.parse(temp));
             startActivity(intent);
         }

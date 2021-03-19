@@ -3,11 +3,13 @@ package com.ripenapp.plasso.fragment.buyer;
 import android.content.Context;
 import android.os.Bundle;
 
+import androidx.core.content.ContextCompat;
 import androidx.databinding.DataBindingUtil;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.os.Handler;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -48,6 +50,17 @@ public class OrderRequestFragment extends Fragment {
     public void onStart() {
         super.onStart();
         getRequestData();
+        binding.swipeRefresh.setOnRefreshListener(() -> {
+            binding.swipeRefresh.setColorSchemeColors(ContextCompat.getColor(context,R.color.colorPrimary));
+            refreshContent();
+        });
+    }
+
+    public void refreshContent() {
+        new Handler().postDelayed(() -> {
+            currentPage=1;
+            getRequestData();
+        }, 400);
     }
 
     private void setPagination() {
@@ -81,6 +94,7 @@ public class OrderRequestFragment extends Fragment {
                 {
                     binding.shimmerViewContainer.stopShimmer();
                     binding.shimmerViewContainer.setVisibility(View.GONE);
+                    binding.swipeRefresh.setRefreshing(false);
                     lastPage = response.getData().getLast_page();
                     if (currentPage==1){
                         list = new ArrayList<>();

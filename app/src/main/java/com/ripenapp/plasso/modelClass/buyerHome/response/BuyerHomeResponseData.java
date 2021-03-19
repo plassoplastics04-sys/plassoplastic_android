@@ -13,6 +13,8 @@ public class BuyerHomeResponseData {
     private List<BuyerHomeResponseProduct> products;
     @SerializedName("rating")
     private List<BuyerHomeResponseRate> rating;
+    @SerializedName("notification_count")
+    private String notification_count;
 
     public List<BuyerHomeResponseBanner> getBanner() {
         return banner;
@@ -44,5 +46,13 @@ public class BuyerHomeResponseData {
 
     public void setRating(List<BuyerHomeResponseRate> rating) {
         this.rating = rating;
+    }
+
+    public String getNotification_count() {
+        return notification_count;
+    }
+
+    public void setNotification_count(String notification_count) {
+        this.notification_count = notification_count;
     }
 }

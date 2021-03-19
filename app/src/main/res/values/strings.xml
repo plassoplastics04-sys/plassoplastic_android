@@ -153,6 +153,7 @@
     <string name="select_application">Select application</string>
     <string name="no_history_found">No History Found!</string>
     <string name="no_data_found">No Data Found!</string>
+    <string name="no_notification_found">No Notification Found!</string>
     <string name="shortage">Shortage</string>
     <string name="moisture">Moisture</string>
     <string name="to_date">To Date</string>

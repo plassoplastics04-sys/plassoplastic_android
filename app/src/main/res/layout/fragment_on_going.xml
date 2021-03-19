@@ -10,24 +10,33 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-        <com.facebook.shimmer.ShimmerFrameLayout
-            android:id="@+id/shimmer_view_container"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:orientation="vertical"
-            android:visibility="visible">
+            <com.facebook.shimmer.ShimmerFrameLayout
+                android:id="@+id/shimmer_view_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:orientation="vertical"
+                android:visibility="visible">
 
-            <include layout="@layout/shimmer_recylerview" />
+                <include layout="@layout/shimmer_recylerview" />
 
-        </com.facebook.shimmer.ShimmerFrameLayout>
-        <androidx.recyclerview.widget.RecyclerView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:id="@+id/ongoingRecycler"
-            android:visibility="gone"
-            tools:listitem="@layout/available_card"/>
+            </com.facebook.shimmer.ShimmerFrameLayout>
 
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:id="@+id/swipeRefresh"
+                android:overScrollMode="never"
+                android:layout_gravity="center">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:id="@+id/ongoingRecycler"
+                    android:visibility="gone"
+                    android:layoutAnimation="@anim/layout_animation_from_bottom"
+                    tools:listitem="@layout/available_card"/>
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
         </LinearLayout>
 
         <LinearLayout

@@ -10,11 +10,16 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ripenapp.plasso.R;
+import com.ripenapp.plasso.modelClass.notification.buyer.BuyerNotificationList;
+
+import java.util.List;
 
 public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapter.ViewNotification> {
     private Context context;
-    public NotificationAdapter(Context context) {
+    private List<BuyerNotificationList> list;
+    public NotificationAdapter(Context context, List<BuyerNotificationList> list) {
         this.context = context;
+        this.list = list;
     }
 
     @NonNull
@@ -26,12 +31,13 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapte
 
     @Override
     public void onBindViewHolder(@NonNull ViewNotification holder, int position) {
-
+        holder.notification.setText(list.get(position).getMessage());
+        holder.time.setText(list.get(position).getTime());
     }
 
     @Override
     public int getItemCount() {
-        return 2;
+        return list.size();
     }
 
     public class ViewNotification extends RecyclerView.ViewHolder {

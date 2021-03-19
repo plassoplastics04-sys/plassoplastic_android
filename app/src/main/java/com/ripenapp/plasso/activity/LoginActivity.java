@@ -8,12 +8,15 @@ import android.graphics.BlurMaskFilter;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Toast;
 
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.databinding.ActivityLoginBinding;
+import com.ripenapp.plasso.preferences.PrefEntity;
+import com.ripenapp.plasso.preferences.Preferences;
 import com.ripenapp.plasso.utils.CommonUtils;
 
 public class LoginActivity extends BaseActivity {
@@ -45,6 +48,7 @@ public class LoginActivity extends BaseActivity {
             public void afterTextChanged(Editable editable) {
             }
         });
+
     }
 
     private void validateLogin() {

@@ -33,13 +33,21 @@
 
             </com.facebook.shimmer.ShimmerFrameLayout>
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/orderRecycler"
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_below="@id/heading"
-                android:visibility="gone"
-                tools:listitem="@layout/available_card" />
+                android:id="@+id/swipeRefresh"
+                android:overScrollMode="never"
+                android:layout_gravity="center">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/orderRecycler"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone"
+                    android:layoutAnimation="@anim/layout_animation_from_bottom"
+                    tools:listitem="@layout/available_card" />
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
         </LinearLayout>
 
         <LinearLayout

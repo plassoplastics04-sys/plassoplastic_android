@@ -57,7 +57,7 @@ public class FaqActivity extends BaseActivity {
 
             @Override
             public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-                if (charSequence.length()>0){
+                if (charSequence.length()>=0){
                     getFaqData();
                 }
                 else {

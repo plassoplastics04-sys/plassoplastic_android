@@ -1,13 +1,18 @@
 package com.ripenapp.plasso.retrofit;
 
+import com.ripenapp.plasso.fragment.updateToken.request.UpdateTokenRequest;
+import com.ripenapp.plasso.fragment.updateToken.response.UpdateTokenResponseWrapper;
 import com.ripenapp.plasso.modelClass.accountStatus.StatusResponseWrapper;
+import com.ripenapp.plasso.modelClass.adminNumber.NumberResponseWrapper;
 import com.ripenapp.plasso.modelClass.buyerChatDetails.request.BuyerChatRequest;
 import com.ripenapp.plasso.modelClass.buyerChatDetails.response.BuyerChatResponseWrapper;
 import com.ripenapp.plasso.modelClass.buyerHome.request.BuyerHomeRequest;
 import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseWrapper;
+import com.ripenapp.plasso.modelClass.buyerInbox.BuyerInboxRequest;
 import com.ripenapp.plasso.modelClass.buyerInbox.BuyerInboxWrapper;
 import com.ripenapp.plasso.modelClass.buyerSendMessage.BuyerSendMsgRequest;
 import com.ripenapp.plasso.modelClass.editProfile.EditProfileResponseWrapper;
+import com.ripenapp.plasso.modelClass.notification.buyer.BuyerNotificationWrapper;
 import com.ripenapp.plasso.modelClass.sellerInboxList.InboxResponseWrapper;
 import com.ripenapp.plasso.modelClass.chatDetails.request.ChatDetailRequest;
 import com.ripenapp.plasso.modelClass.chatDetails.response.ChatDetailResponseWrapper;
@@ -137,8 +142,8 @@ public interface APIservice {
     @POST("api/seller/contact-us")
     Call<ContactBuyerResponseWrapper> contactSeller(@Header("Authorization") String token, @Body ContactBuyerRequest request);
 
-    @GET("api/seller/chat/list")
-    Call<InboxResponseWrapper> sellerInbox(@Header("Authorization") String token);
+    @POST("api/seller/chat/list")
+    Call<InboxResponseWrapper> sellerInbox(@Header("Authorization") String token, @Body BuyerInboxRequest request);
 
     @POST("api/seller/chat/details")
     Call<ChatDetailResponseWrapper> sellerChatDetails(@Header("Authorization") String token, @Body ChatDetailRequest request);
@@ -146,8 +151,8 @@ public interface APIservice {
     @POST("api/seller/chat/send-message")
     Call<SendResponseWrapper> sendMessage(@Header("Authorization") String token, @Body SendRequest request);
 
-    @GET("api/user/chat/list")
-    Call<BuyerInboxWrapper> buyerInbox(@Header("Authorization") String token);
+    @POST("api/user/chat/list")
+    Call<BuyerInboxWrapper> buyerInbox(@Header("Authorization") String token, @Body BuyerInboxRequest request);
 
     @POST("api/user/chat/details")
     Call<BuyerChatResponseWrapper> buyerChatDetails(@Header("Authorization") String token, @Body BuyerChatRequest request);
@@ -166,4 +171,19 @@ public interface APIservice {
 
     @POST("api/seller/edit-profile")
     Call<EditProfileResponseWrapper> sellerEdit(@Header("Authorization") String token, @Body MultipartBody requestBody);
+
+    @POST("api/user/device-token")
+    Call<UpdateTokenResponseWrapper> buyerToken(@Header("Authorization") String token, @Body UpdateTokenRequest request);
+
+    @POST("api/seller/device-token")
+    Call<UpdateTokenResponseWrapper> sellerToken(@Header("Authorization") String token, @Body UpdateTokenRequest request);
+
+    @GET("api/user/notification")
+    Call<BuyerNotificationWrapper> buyerNotification(@Header("Authorization") String token);
+
+    @GET("api/seller/notification")
+    Call<BuyerNotificationWrapper> sellerNotification(@Header("Authorization") String token);
+
+    @GET("api/help-support")
+    Call<NumberResponseWrapper> adminNumber();
 }

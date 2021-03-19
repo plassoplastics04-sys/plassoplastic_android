@@ -319,7 +319,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
             CommonUtils.requestMultiplePermissions(this, permission);
         }else {
             Intent intent = new Intent(Intent.ACTION_DIAL);
-            String temp = "tel:" + getString(R.string.contactlNumber);
+            String temp = "tel:" +"+91"+Preferences.getStringPreference(context,PrefEntity.ADMIN_NUMBER);
             intent.setData(Uri.parse(temp));
             startActivity(intent);
         }

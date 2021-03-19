@@ -1237,6 +1237,7 @@ public class CommonUtils {
     }
 
     public static void logout(Context context) {
+        String authToken = Preferences.getStringPreference(context,PrefEntity.DEVICE_TOKEN);
         Dialog dialog = new Dialog(context);
         dialog.setCancelable(true);
         dialog.setCanceledOnTouchOutside(true);
@@ -1256,6 +1257,7 @@ public class CommonUtils {
             Preferences.removePreference(context, PrefEntity.IS_LOGIN);
             Intent a = new Intent(context, SelectUserActivity.class);
             a.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            Preferences.setStringPreference(context,PrefEntity.DEVICE_TOKEN,authToken);
             context.startActivity(a);
             dialog.dismiss();
         });

@@ -42,41 +42,37 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.ViewHolderChat
             ChatDetailResponseData current = list.get(position);
             if (list.size() > 0) {
                 if (current.getIsSender() == 0 && current.getMessage() != null && !current.getMessage().trim().isEmpty()) {
-                    holder.receiverLayout.setVisibility(View.VISIBLE);
+                    holder.admin.setVisibility(View.VISIBLE);
                     holder.receiverMessage.setText(current.getMessage());
                     holder.receiverTime.setText(current.getTime());
                 } else {
-                    holder.receiverLayout.setVisibility(View.GONE);
-                    holder.receiverTime.setVisibility(View.GONE);
+                    holder.admin.setVisibility(View.GONE);
                 }
                 if (current.getIsSender() == 1 && current.getMessage() != null && !current.getMessage().trim().isEmpty()) {
-                    holder.senderLayout.setVisibility(View.VISIBLE);
+                    holder.user.setVisibility(View.VISIBLE);
                     holder.senderMessage.setText(current.getMessage());
                     holder.senderTime.setText(current.getTime());
                 } else {
-                    holder.senderLayout.setVisibility(View.GONE);
-                    holder.senderTime.setVisibility(View.GONE);
+                    holder.user.setVisibility(View.GONE);
                 }
             }
         }
         else if (Preferences.getStringPreference(context, PrefEntity.LOGIN_AS).equals("2")){
             BuyerChatResponseData current = buyerList.get(position);
             if (buyerList.size() > 0) {
-                if (current.getIsSender() == 0 && current.getMessage() != null && !current.getMessage().trim().isEmpty()) {
-                    holder.receiverLayout.setVisibility(View.VISIBLE);
+                if (current.getIsSender() == 0) {
+                    holder.admin.setVisibility(View.VISIBLE);
                     holder.receiverMessage.setText(current.getMessage());
                     holder.receiverTime.setText(current.getTime());
                 } else {
-                    holder.receiverLayout.setVisibility(View.GONE);
-                    holder.receiverTime.setVisibility(View.GONE);
+                    holder.admin.setVisibility(View.GONE);
                 }
-                if (current.getIsSender() == 1 && current.getMessage() != null && !current.getMessage().trim().isEmpty()) {
-                    holder.senderLayout.setVisibility(View.VISIBLE);
+                if (current.getIsSender() == 1) {
+                    holder.user.setVisibility(View.VISIBLE);
                     holder.senderMessage.setText(current.getMessage());
                     holder.senderTime.setText(current.getTime());
                 } else {
-                    holder.senderLayout.setVisibility(View.GONE);
-                    holder.senderTime.setVisibility(View.GONE);
+                    holder.user.setVisibility(View.GONE);
                 }
             }
         }
@@ -92,8 +88,18 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.ViewHolderChat
         return size;
     }
 
+    @Override
+    public int getItemViewType(int position) {
+        return super.getItemViewType(position);
+    }
+
+    @Override
+    public long getItemId(int position) {
+        return super.getItemId(position);
+    }
+
     public class ViewHolderChat extends RecyclerView.ViewHolder {
-        RelativeLayout senderLayout, receiverLayout;
+        RelativeLayout senderLayout, receiverLayout,admin,user;
         TextView senderMessage, receiverMessage,senderTime, receiverTime;
         public ViewHolderChat(@NonNull View itemView) {
             super(itemView);
@@ -103,6 +109,8 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.ViewHolderChat
             receiverLayout = itemView.findViewById(R.id.receiverLayout);
             receiverMessage = itemView.findViewById(R.id.recieverMessage);
             receiverTime = itemView.findViewById(R.id.receiverTime);
+            admin =itemView.findViewById(R.id.adminLayout);
+            user = itemView.findViewById(R.id.userLayout);
         }
     }
 }

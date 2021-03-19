@@ -77,6 +77,12 @@ public class InboxAdapter extends RecyclerView.Adapter<InboxAdapter.ViewHolderCh
         return size;
     }
 
+    public void update(List<InboxResponseData> sellerList,List<BuyerInboxData> buyerList) {
+        this.list = sellerList;
+        this.buyerList = buyerList;
+        notifyDataSetChanged();
+    }
+
     public class ViewHolderChat extends RecyclerView.ViewHolder {
         CardView inboxCard;
         ImageView image;

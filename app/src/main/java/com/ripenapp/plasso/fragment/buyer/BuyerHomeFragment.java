@@ -15,7 +15,9 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import android.os.Handler;
+import android.preference.Preference;
 import android.provider.Settings;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -36,11 +38,15 @@ import com.ripenapp.plasso.adapter.AvailableScrapAdapter;
 import com.ripenapp.plasso.adapter.RatingAdapter;
 import com.ripenapp.plasso.adapter.ViewPagerAdapter;
 import com.ripenapp.plasso.databinding.FragmentBuyerHomeBinding;
+import com.ripenapp.plasso.fragment.updateToken.request.UpdateTokenRequest;
+import com.ripenapp.plasso.fragment.updateToken.response.UpdateTokenResponseWrapper;
 import com.ripenapp.plasso.modelClass.accountStatus.StatusResponseWrapper;
+import com.ripenapp.plasso.modelClass.adminNumber.NumberResponseWrapper;
 import com.ripenapp.plasso.modelClass.buyerHome.request.BuyerHomeRequest;
 import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseBanner;
 import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseProduct;
 import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseWrapper;
+import com.ripenapp.plasso.modelClass.gstVerify.request.GSTRequest;
 import com.ripenapp.plasso.modelClass.login.response.LoginResponseData;
 import com.ripenapp.plasso.modelClass.tryAgain.TryAgainResponseWrapper;
 import com.ripenapp.plasso.preferences.PrefEntity;
@@ -68,7 +74,31 @@ public class BuyerHomeFragment extends Fragment implements View.OnClickListener,
     private RatingAdapter ratingAdapter;
     private String tryAgain="";
     private InternetConnected internetConnected;
+    private List<BuyerHomeResponseBanner> bannerList = new ArrayList<>();
+    private List<BuyerHomeResponseBanner> addList = new ArrayList<>();
+    private Runnable runnable=new Runnable() {
+        @Override
+        public void run() {
+            if (count == bannerList.size() - 1)
+                count = 0;
+            else
+                count++;
+            binding.bannerViewpager.setCurrentItem(count, true);
+            handler.postDelayed(this, 7000);
+        }
+    };
 
+    private Runnable runnable1=new Runnable() {
+        @Override
+        public void run() {
+            if (count1 == addList.size() - 1)
+                count1 = 0;
+            else
+                count1++;
+            binding.addViewPager.setCurrentItem(count1, true);
+            handler.postDelayed(this, 5000);
+        }
+    };
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         internetConnected=new InternetConnected(this);
@@ -85,8 +115,16 @@ public class BuyerHomeFragment extends Fragment implements View.OnClickListener,
             setData();
     }
 
+    @Override
+    public void onPause() {
+        super.onPause();
+        handler = new Handler();
+        handler.removeCallbacks(runnable);
+        handler.removeCallbacks(runnable1);
+    }
+
     private void setData() {
-//        checkAccountStatusAPI();
+        updateToken();
         lat = Preferences.getStringPreference(context,PrefEntity.LAT);
         lon = Preferences.getStringPreference(context,PrefEntity.LNG);
         loginResponseData = new Gson().fromJson(Preferences.getStringPreference(context,PrefEntity.RESPONSE),LoginResponseData.class);
@@ -101,6 +139,30 @@ public class BuyerHomeFragment extends Fragment implements View.OnClickListener,
         binding.availableRecycler.setLayoutManager(new LinearLayoutManager(context));
         binding.availableRecycler.setAdapter(availableScrapAdapter);
         binding.notificationButton.setOnClickListener(this);
+    }
+
+    private void updateToken() {
+        UpdateTokenRequest request = new UpdateTokenRequest();
+        request.setDevice_token(Preferences.getStringPreference(context,PrefEntity.DEVICE_TOKEN));
+
+        new APIUtility().buyerToken(context, false, Preferences.getStringPreference(context, PrefEntity.TOKEN), request, new APIUtility.APIResponseListener<UpdateTokenResponseWrapper>() {
+            @Override
+            public void onReceiveResponse(UpdateTokenResponseWrapper response) {
+                if (response!=null && response.getStatus()==200){
+
+                }else Log.i("TAG", "onReceiveResponse: "+response.getMessage());
+            }
+
+            @Override
+            public void onStatusFailed(UpdateTokenResponseWrapper response) {
+                CommonUtils.alert(context,response.getMessage());
+            }
+
+            @Override
+            public void onFailure() {
+                CommonUtils.alert(context,getString(R.string.somethingwentwrong));
+            }
+        });
     }
 
     private void checkAccountStatusAPI() {
@@ -173,6 +235,7 @@ public class BuyerHomeFragment extends Fragment implements View.OnClickListener,
                 {
                     binding.shimmerViewContainer.stopShimmer();
                     binding.shimmerViewContainer.setVisibility(View.GONE);
+                    getAdminNumber();
                     if (response.getData().getBanner().size()>0) {
                         binding.bannerViewpager.setVisibility(View.VISIBLE);
                         setBanner(response.getData().getBanner(), "banner");
@@ -218,42 +281,46 @@ public class BuyerHomeFragment extends Fragment implements View.OnClickListener,
         });
     }
 
+    private void getAdminNumber() {
+        new APIUtility().adminNumber(context, false, new APIUtility.APIResponseListener<NumberResponseWrapper>() {
+            @Override
+            public void onReceiveResponse(NumberResponseWrapper response) {
+                if (response!=null && response.getStatus()==200)
+                {
+                    Preferences.setStringPreference(context,PrefEntity.ADMIN_NUMBER,response.getData().getMobile_no());
+                }
+            }
+
+            @Override
+            public void onStatusFailed(NumberResponseWrapper response) {
+
+            }
+
+            @Override
+            public void onFailure() {
+
+            }
+        });
+    }
+
     private void setBanner(List<BuyerHomeResponseBanner> list, String type) {
         if (type.equals("banner")) {
+            bannerList = list;
             viewPagerAdapter = new ViewPagerAdapter(context, list, type);
             binding.bannerViewpager.setAdapter(viewPagerAdapter);
             binding.bannerViewpager.setPageMargin(40);
             handler = new Handler();
             count = 0;
-            handler.postDelayed(new Runnable() {
-                @Override
-                public void run() {
-                    if (count == list.size() - 1)
-                        count = 0;
-                    else
-                        count++;
-                    binding.bannerViewpager.setCurrentItem(count, true);
-                    handler.postDelayed(this, 8000);
-                }
-            }, 8000);
+            handler.post(runnable);
         }else if (type.equals("add")){
+            addList.clear();
+            addList = list;
             viewPagerAdapter = new ViewPagerAdapter(context, list, type);
             binding.addViewPager.setAdapter(viewPagerAdapter);
             binding.addViewPager.setPageMargin(40);
-
             handler = new Handler();
             count1 = 0;
-            handler.postDelayed(new Runnable() {
-                @Override
-                public void run() {
-                    if (count1 == list.size() - 1)
-                        count1 = 0;
-                    else
-                        count1++;
-                    binding.addViewPager.setCurrentItem(count1, true);
-                    handler.postDelayed(this, 5000);
-                }
-            }, 5000);
+            handler.post(runnable1);
         }
     }
 

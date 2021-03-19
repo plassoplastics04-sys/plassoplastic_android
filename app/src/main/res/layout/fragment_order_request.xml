@@ -22,12 +22,20 @@
 
             </com.facebook.shimmer.ShimmerFrameLayout>
 
-            <androidx.recyclerview.widget.RecyclerView
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:id="@+id/requestRecycler"
-                android:visibility="gone"
-                tools:listitem="@layout/order_request_card"/>
+                android:id="@+id/swipeRefresh"
+                android:overScrollMode="never"
+                android:layout_gravity="center">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:id="@+id/requestRecycler"
+                    android:layoutAnimation="@anim/layout_animation_from_bottom"
+                    tools:listitem="@layout/order_request_card"/>
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
         </LinearLayout>
         <LinearLayout
             android:layout_width="wrap_content"

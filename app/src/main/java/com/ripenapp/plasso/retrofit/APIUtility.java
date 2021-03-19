@@ -8,14 +8,19 @@ import android.widget.Toast;
 import com.google.gson.Gson;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.activity.SelectUserActivity;
+import com.ripenapp.plasso.fragment.updateToken.request.UpdateTokenRequest;
+import com.ripenapp.plasso.fragment.updateToken.response.UpdateTokenResponseWrapper;
 import com.ripenapp.plasso.modelClass.accountStatus.StatusResponseWrapper;
+import com.ripenapp.plasso.modelClass.adminNumber.NumberResponseWrapper;
 import com.ripenapp.plasso.modelClass.buyerChatDetails.request.BuyerChatRequest;
 import com.ripenapp.plasso.modelClass.buyerChatDetails.response.BuyerChatResponseWrapper;
 import com.ripenapp.plasso.modelClass.buyerHome.request.BuyerHomeRequest;
 import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseWrapper;
+import com.ripenapp.plasso.modelClass.buyerInbox.BuyerInboxRequest;
 import com.ripenapp.plasso.modelClass.buyerInbox.BuyerInboxWrapper;
 import com.ripenapp.plasso.modelClass.buyerSendMessage.BuyerSendMsgRequest;
 import com.ripenapp.plasso.modelClass.editProfile.EditProfileResponseWrapper;
+import com.ripenapp.plasso.modelClass.notification.buyer.BuyerNotificationWrapper;
 import com.ripenapp.plasso.modelClass.sellerInboxList.InboxResponseWrapper;
 import com.ripenapp.plasso.modelClass.chatDetails.request.ChatDetailRequest;
 import com.ripenapp.plasso.modelClass.chatDetails.response.ChatDetailResponseWrapper;
@@ -930,11 +935,11 @@ public class APIUtility {
         }
     }
 
-    public void sellerInbox(Context context, final boolean isDialog, String token, final APIResponseListener<InboxResponseWrapper> apiResponseListener) {
+    public void sellerInbox(Context context, final boolean isDialog, String token,BuyerInboxRequest request, final APIResponseListener<InboxResponseWrapper> apiResponseListener) {
         if (CommonUtils.isNetworkAvailable(context)) {
             showDialog(context, isDialog);
 
-            apIservice.sellerInbox(token).enqueue(new Callback<InboxResponseWrapper>() {
+            apIservice.sellerInbox(token,request).enqueue(new Callback<InboxResponseWrapper>() {
                 @Override
                 public void onResponse(Call<InboxResponseWrapper> call, Response<InboxResponseWrapper> response) {
                     if (response.body() != null) {
@@ -1023,11 +1028,11 @@ public class APIUtility {
         }
     }
 
-    public void buyerInbox(Context context, final boolean isDialog, String token, final APIResponseListener<BuyerInboxWrapper> apiResponseListener) {
+    public void buyerInbox(Context context, final boolean isDialog, String token, BuyerInboxRequest request, final APIResponseListener<BuyerInboxWrapper> apiResponseListener) {
         if (CommonUtils.isNetworkAvailable(context)) {
             showDialog(context, isDialog);
 
-            apIservice.buyerInbox(token).enqueue(new Callback<BuyerInboxWrapper>() {
+            apIservice.buyerInbox(token,request).enqueue(new Callback<BuyerInboxWrapper>() {
                 @Override
                 public void onResponse(Call<BuyerInboxWrapper> call, Response<BuyerInboxWrapper> response) {
                     if (response.body() != null) {
@@ -1231,6 +1236,160 @@ public class APIUtility {
                     apiResponseListener.onFailure();
                 }
             });
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void buyerToken(Context context, final boolean isDialog, String token, UpdateTokenRequest request, final APIResponseListener<UpdateTokenResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.buyerToken(token,request).enqueue(new Callback<UpdateTokenResponseWrapper>() {
+                @Override
+                public void onResponse(Call<UpdateTokenResponseWrapper> call, Response<UpdateTokenResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<UpdateTokenResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void sellerToken(Context context, final boolean isDialog, String token, UpdateTokenRequest request, final APIResponseListener<UpdateTokenResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.sellerToken(token,request).enqueue(new Callback<UpdateTokenResponseWrapper>() {
+                @Override
+                public void onResponse(Call<UpdateTokenResponseWrapper> call, Response<UpdateTokenResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<UpdateTokenResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void buyerNotification(Context context, final boolean isDialog, String token, final APIResponseListener<BuyerNotificationWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.buyerNotification(token).enqueue(new Callback<BuyerNotificationWrapper>() {
+                @Override
+                public void onResponse(Call<BuyerNotificationWrapper> call, Response<BuyerNotificationWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<BuyerNotificationWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void sellerNotification(Context context, final boolean isDialog, String token, final APIResponseListener<BuyerNotificationWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.sellerNotification(token).enqueue(new Callback<BuyerNotificationWrapper>() {
+                @Override
+                public void onResponse(Call<BuyerNotificationWrapper> call, Response<BuyerNotificationWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<BuyerNotificationWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void adminNumber(Context context, final boolean isDialog, final APIResponseListener<NumberResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.adminNumber().enqueue(new Callback<NumberResponseWrapper>() {
+                @Override
+                public void onResponse(Call<NumberResponseWrapper> call, Response<NumberResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<NumberResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+                }
+            });
+
         } else {
             dismissDialog(isDialog);
             CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));

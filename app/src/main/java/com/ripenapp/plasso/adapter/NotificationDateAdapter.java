@@ -11,12 +11,19 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ripenapp.plasso.R;
+import com.ripenapp.plasso.modelClass.notification.buyer.BuyerNotificationNotification;
+import com.ripenapp.plasso.utils.CommonUtils;
+
+import java.util.List;
 
 public class NotificationDateAdapter extends RecyclerView.Adapter<NotificationDateAdapter.ViewDate> {
     private Context context;
+    private List<BuyerNotificationNotification> dateList;
+    private NotificationAdapter adapter;
 
-    public NotificationDateAdapter(Context context) {
+    public NotificationDateAdapter(Context context, List<BuyerNotificationNotification> list) {
         this.context = context;
+        this.dateList = list;
     }
 
     @NonNull
@@ -28,12 +35,20 @@ public class NotificationDateAdapter extends RecyclerView.Adapter<NotificationDa
 
     @Override
     public void onBindViewHolder(@NonNull ViewDate holder, int position) {
+        if (dateList.size()>0){
+            holder.date.setText(CommonUtils.formatDateToTodayYesterday(context, dateList.get(position).getDate()));
 
+            if (dateList.get(position).getList().size()>0){
+                adapter = new NotificationAdapter(context,dateList.get(position).getList());
+                holder.recyclerView.setLayoutManager(new LinearLayoutManager(context));
+                holder.recyclerView.setAdapter(adapter);
+            }
+        }
     }
 
     @Override
     public int getItemCount() {
-        return 4;
+        return dateList.size();
     }
 
     public class ViewDate extends RecyclerView.ViewHolder {
@@ -43,10 +58,6 @@ public class NotificationDateAdapter extends RecyclerView.Adapter<NotificationDa
             super(itemView);
             date = itemView.findViewById(R.id.recent);
             recyclerView = itemView.findViewById(R.id.notificationRecycler);
-
-            NotificationAdapter adapter = new NotificationAdapter(context);
-            recyclerView.setLayoutManager(new LinearLayoutManager(context));
-            recyclerView.setAdapter(adapter);
         }
     }
 }

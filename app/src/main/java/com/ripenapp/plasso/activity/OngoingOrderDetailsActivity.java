@@ -58,7 +58,7 @@ public class OngoingOrderDetailsActivity extends BaseActivity implements View.On
         request.setOrder_id(productId);
         request.setOrder_status_type(1);
 
-        new APIUtility().orderStatusDetails(context, false, Preferences.getStringPreference(context, PrefEntity.TOKEN), request, new APIUtility.APIResponseListener<OrderStatusDetailResponseWrapper>() {
+        new APIUtility().orderStatusDetails(context, true, Preferences.getStringPreference(context, PrefEntity.TOKEN), request, new APIUtility.APIResponseListener<OrderStatusDetailResponseWrapper>() {
             @Override
             public void onReceiveResponse(OrderStatusDetailResponseWrapper response) {
                 if(response!=null && response.getStatus()==200){
@@ -220,7 +220,7 @@ public class OngoingOrderDetailsActivity extends BaseActivity implements View.On
             CommonUtils.requestMultiplePermissions(this, permission);
         }else {
             Intent intent = new Intent(Intent.ACTION_DIAL);
-            String temp = "tel:" + getString(R.string.contactlNumber);
+            String temp = "tel:" +"+91"+Preferences.getStringPreference(context,PrefEntity.ADMIN_NUMBER);
             intent.setData(Uri.parse(temp));
             startActivity(intent);
         }

@@ -3,17 +3,11 @@ import androidx.core.content.ContextCompat;
 import androidx.databinding.DataBindingUtil;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import android.app.Activity;
 import android.content.Context;
-import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.os.Handler;
-import android.util.Log;
 import android.view.View;
-import android.view.WindowManager;
-import android.view.inputmethod.InputMethodManager;
 
-import com.google.gson.Gson;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.adapter.ChatAdapter;
 import com.ripenapp.plasso.databinding.ActivityChatBinding;
@@ -40,13 +34,14 @@ public class ChatActivity extends BaseActivity {
     private Context context;
     private ChatAdapter adapter;
     private Handler handler;
+    private boolean isFirst;
     private List<BuyerChatResponseData> buyerChat = new ArrayList<>();
     private List<ChatDetailResponseData> sellerChat = new ArrayList<>();
     private Runnable runnable=new Runnable() {
         @Override
         public void run() {
             if(Preferences.getStringPreference(context,PrefEntity.LOGIN_AS).equals("1"))
-                getChatDetails(orderId);
+                getSellerChatDetails(orderId);
             else if (Preferences.getStringPreference(context,PrefEntity.LOGIN_AS).equals("2"))
                 getBuyerChatDetail(orderId);
             handler.postDelayed(this, 3000);
@@ -83,19 +78,24 @@ public class ChatActivity extends BaseActivity {
         binding.orderId.setText(getString(R.string.order_id_lowercase)+" "+orderId);
         binding.scrapType.setText(scrapType);
         if(Preferences.getStringPreference(context,PrefEntity.LOGIN_AS).equals("1"))
-            getChatDetails(orderId);
+            getSellerChatDetails(orderId);
         else if (Preferences.getStringPreference(context,PrefEntity.LOGIN_AS).equals("2"))
             getBuyerChatDetail(orderId);
         binding.backButton.setOnClickListener(view -> onBackPressed());
         binding.sendButton.setOnClickListener(view -> {
             if (!binding.message.getText().toString().trim().isEmpty()){
                 if(Preferences.getStringPreference(context,PrefEntity.LOGIN_AS).equals("1"))
-                    sendMessage();
+                    sendSellerMessage();
                 else if (Preferences.getStringPreference(context,PrefEntity.LOGIN_AS).equals("2"))
                     sendMessageBuyer();
             }
         });
         setTimer();
+
+
+        adapter = new ChatAdapter(context,buyerChat,sellerChat);
+        binding.chatRecycler.setLayoutManager(new LinearLayoutManager(context));
+        binding.chatRecycler.setAdapter(adapter);
     }
 
     private void setTimer() {
@@ -115,6 +115,7 @@ public class ChatActivity extends BaseActivity {
                 {
                     getBuyerChatDetail(orderId);
                     binding.message.setText("");
+                    isFirst = false;
                 }
             }
 
@@ -143,10 +144,11 @@ public class ChatActivity extends BaseActivity {
                     if (response.getData().size()>0) {
                         buyerChat.addAll(response.getData());
                         binding.chatRecycler.setVisibility(View.VISIBLE);
-                        adapter = new ChatAdapter(context,buyerChat,sellerChat);
-                        binding.chatRecycler.setLayoutManager(new LinearLayoutManager(context));
-                        binding.chatRecycler.setAdapter(adapter);
-                        binding.chatRecycler.scrollToPosition(response.getData().size()-1);
+                        adapter.notifyDataSetChanged();
+                        if(!isFirst) {
+                            binding.chatRecycler.scrollToPosition(response.getData().size() - 1);
+                            isFirst=true;
+                        }
                     }else {
                         binding.chatRecycler.setVisibility(View.GONE);
                     }
@@ -165,7 +167,7 @@ public class ChatActivity extends BaseActivity {
         });
     }
 
-    private void getChatDetails(String orderId) {
+    private void getSellerChatDetails(String orderId) {
         ChatDetailRequest request = new ChatDetailRequest();
         request.setSeller_product_id(orderId);
 
@@ -178,10 +180,11 @@ public class ChatActivity extends BaseActivity {
                     if (response.getData().size()>0) {
                         sellerChat.addAll(response.getData());
                         binding.chatRecycler.setVisibility(View.VISIBLE);
-                        adapter = new ChatAdapter(context,buyerChat,sellerChat);
-                        binding.chatRecycler.setLayoutManager(new LinearLayoutManager(context));
-                        binding.chatRecycler.setAdapter(adapter);
-                        binding.chatRecycler.scrollToPosition(response.getData().size()-1);
+                        adapter.notifyDataSetChanged();
+                        if(!isFirst) {
+                            binding.chatRecycler.scrollToPosition(response.getData().size() - 1);
+                            isFirst=true;
+                        }
                     }else {
                         binding.chatRecycler.setVisibility(View.GONE);
                     }
@@ -200,7 +203,7 @@ public class ChatActivity extends BaseActivity {
         });
     }
 
-    private void sendMessage() {
+    private void sendSellerMessage() {
         SendRequest request = new SendRequest();
         request.setSeller_product_id(orderId);
         request.setMessage(binding.message.getText().toString().trim());
@@ -209,8 +212,9 @@ public class ChatActivity extends BaseActivity {
             @Override
             public void onReceiveResponse(SendResponseWrapper response) {
                 if (response!=null && response.getStatus()==200) {
-                    getChatDetails(orderId);
+                    getSellerChatDetails(orderId);
                     binding.message.setText("");
+                    isFirst = false;
                 }
             }
 
