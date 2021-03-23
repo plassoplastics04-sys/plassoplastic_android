@@ -41,6 +41,8 @@ import com.ripenapp.plasso.activity.SellerDashboardActivity;
 import com.ripenapp.plasso.activity.SignUpActivity;
 import com.ripenapp.plasso.adapter.ImageAdapter;
 import com.ripenapp.plasso.databinding.FragmentSellerRequestBinding;
+import com.ripenapp.plasso.modelClass.quantity.UnitResponseData;
+import com.ripenapp.plasso.modelClass.quantity.UnitResponseWrapper;
 import com.ripenapp.plasso.modelClass.saleProduct.SaleProductResponseWrapper;
 import com.ripenapp.plasso.modelClass.scrapColor.request.ScrapColorRequest;
 import com.ripenapp.plasso.modelClass.scrapColor.response.ScrapColorResponseData;
@@ -72,7 +74,7 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
     private List<String> washedList = new ArrayList<>();
     private List<String> applicationList = new ArrayList<>();
     private Context context;
-    private String scrapTypeId="",scrapTypeName="",colorId="",washedId="",applicationId="";
+    private String scrapTypeId="",scrapTypeName="",colorId="",washedId="",applicationId="",unitId="";
     private List<ScrapColorResponseData> colorData = new ArrayList<>();
     private List<ScrapTypeData> data = new ArrayList<>();
     private ArrayList<MediaFile> docList = new ArrayList<>();
@@ -81,6 +83,8 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
     private DatePickerDialog picker;
     private String dateValue="";
     SellerDashboardActivity activity;
+    private List<String> unitList = new ArrayList<>();
+    private List<UnitResponseData> unitData = new ArrayList<>();
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -93,11 +97,11 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
     private void setListener() {
         context = getActivity();
         checkPermission();
-        setScrapType();
-//        getScrapTypeAPI();
         setScrapColor();
         setApplicationType();
         setWashedData();
+        setUnit();
+        getUnitAPI();
         binding.shortage.setVisibility(View.GONE);
         binding.postButton.setOnClickListener(this);
         binding.addImageButton.setOnClickListener(this);
@@ -106,20 +110,20 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
         binding.locationView.setOnClickListener(this);
     }
 
-    private void getScrapTypeAPI() {
-        new APIUtility().scrapType(getActivity(), true, new APIUtility.APIResponseListener<ScrapTypeWrapper>() {
+    private void getUnitAPI() {
+        new APIUtility().quantityUnit(context, false, new APIUtility.APIResponseListener<UnitResponseWrapper>() {
             @Override
-            public void onReceiveResponse(ScrapTypeWrapper response) {
+            public void onReceiveResponse(UnitResponseWrapper response) {
                 if (response!=null && response.getStatus()==200)
                 {
-                    data.clear();
-                    data.addAll(response.getData());
-                    setScrapType();
+                    unitData.clear();
+                    unitData.addAll(response.getData());
+                    setUnit();
                 }
             }
 
             @Override
-            public void onStatusFailed(ScrapTypeWrapper response) {
+            public void onStatusFailed(UnitResponseWrapper response) {
                 CommonUtils.alert(context,response.getMessage());
             }
 
@@ -130,23 +134,23 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
         });
     }
 
-    private void setScrapType(){
-        typeList.clear();
-        typeList.add(getString(R.string.type_of_scrap));
-        for (int i=0;i<data.size();i++)
-            typeList.add(data.get(i).getScrap_type_name());
+    private void setUnit() {
+        unitList.clear();
+        unitList.add(getString(R.string.select_unit_type));
+        for (int i=0;i<unitData.size();i++)
+            unitList.add(unitData.get(i).getUnit_name());
 
-        ArrayAdapter typeAdapter = new ArrayAdapter(getActivity(),R.layout.spinner_item,typeList);
-        typeAdapter.setDropDownViewResource(R.layout.spinner_item);
-        binding.scrapTypeSpinner.setAdapter(typeAdapter);
+        ArrayAdapter unitAdapter = new ArrayAdapter(getActivity(),R.layout.spinner_item,unitList);
+        unitAdapter.setDropDownViewResource(R.layout.spinner_item);
+        binding.unitSpinner.setAdapter(unitAdapter);
 
-        binding.scrapTypeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+        binding.unitSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                if (i!=0){
-                    scrapTypeId = String.valueOf(data.get(i-1).getId());
-                    getScrapColorAPI(scrapTypeId);
-                }
+                if (i!=0)
+                    unitId = String.valueOf(unitData.get(i-1).getId());
+                else
+                    unitId="";
             }
 
             @Override
@@ -388,6 +392,8 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
             CommonUtils.alert(context,getString(R.string.select_type_of_color));
         else if (applicationId.equals("") || applicationId==null)
             CommonUtils.alert(context,getString(R.string.select_application));
+        else if (unitId.equals("") || unitId==null)
+            CommonUtils.alert(context,getString(R.string.select_unit_type));
         else if (binding.quantity.getText().toString().trim().isEmpty())
             CommonUtils.alert(context,getString(R.string.enter_quantity_kg));
         else if (binding.quantity.getText().toString().trim().equals("0"))
@@ -420,6 +426,7 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
         builder.addFormDataPart("scrap_type_color_id",colorId);
         builder.addFormDataPart("application",applicationId);
         builder.addFormDataPart("quantity",quantity);
+        builder.addFormDataPart("quantity_unit_id",unitId);
         builder.addFormDataPart("wash_type",washedId);
         if (washedId.equals("0"))
             builder.addFormDataPart("shortage",shortage);

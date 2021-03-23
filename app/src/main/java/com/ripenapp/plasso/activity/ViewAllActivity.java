@@ -5,6 +5,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.os.Bundle;
+import android.view.View;
+
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.adapter.AvailableScrapAdapter;
 import com.ripenapp.plasso.databinding.ActivityViewAllBinding;
@@ -28,6 +30,7 @@ public class ViewAllActivity extends BaseActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         super.onCreate(savedInstanceState);
         binding = DataBindingUtil.setContentView(this,R.layout.activity_view_all);
         getViewAllData();

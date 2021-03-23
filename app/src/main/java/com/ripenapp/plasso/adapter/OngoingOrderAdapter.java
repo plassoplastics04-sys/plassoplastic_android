@@ -44,12 +44,12 @@ public class OngoingOrderAdapter extends RecyclerView.Adapter<OngoingOrderAdapte
             if (list.get(position).getProduct()!=null) {
                 holder.scrapType.setText(list.get(position).getProduct().getScrap_type().getScrap_type_name());
                 holder.color.setText(list.get(position).getProduct().getScrap_type_color().getColor_name());
-                holder.quantity.setText(list.get(position).getQuantity() + context.getString(R.string.kg));
+                holder.quantity.setText(list.get(position).getQuantity() + " "+list.get(position).getQuantity_unit().getUnit_name());
                 holder.validty.setText(list.get(position).getRequested_on());
             }else {
                 holder.scrapType.setText(list.get(position).getScrap_type().getScrap_type_name());
                 holder.color.setText(list.get(position).getScrap_type_color().getColor_name());
-                holder.quantity.setText(list.get(position).getQuantity() + context.getString(R.string.kg));
+                holder.quantity.setText(list.get(position).getQuantity() + " "+ list.get(position).getQuantity_unit().getUnit_name());
                 holder.validty.setText(list.get(position).getRequested_on());
             }
         }

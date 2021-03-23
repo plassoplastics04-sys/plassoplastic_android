@@ -13,6 +13,8 @@ public class OrderStatusRequestDataList {
     private int product_id;
     @SerializedName("quantity")
     private String quantity;
+    @SerializedName("quantity_unit_id")
+    private String quantity_unit_id;
     @SerializedName("credit_option")
     private int credit_option;
     @SerializedName("price")
@@ -53,6 +55,8 @@ public class OrderStatusRequestDataList {
     private OrderStatusRequestScrapType scrap_type;
     @SerializedName("scrap_type_color")
     private OrderStatusRequestColor scrap_type_color;
+    @SerializedName("quantity_unit")
+    private QuantityUnitResponse quantity_unit;
 
     public int getId() {
         return id;
@@ -244,5 +248,21 @@ public class OrderStatusRequestDataList {
 
     public void setScrap_type_color(OrderStatusRequestColor scrap_type_color) {
         this.scrap_type_color = scrap_type_color;
+    }
+
+    public String getQuantity_unit_id() {
+        return quantity_unit_id;
+    }
+
+    public void setQuantity_unit_id(String quantity_unit_id) {
+        this.quantity_unit_id = quantity_unit_id;
+    }
+
+    public QuantityUnitResponse getQuantity_unit() {
+        return quantity_unit;
+    }
+
+    public void setQuantity_unit(QuantityUnitResponse quantity_unit) {
+        this.quantity_unit = quantity_unit;
     }
 }

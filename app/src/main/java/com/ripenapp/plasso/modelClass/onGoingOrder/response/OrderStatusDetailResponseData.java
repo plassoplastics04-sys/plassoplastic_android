@@ -1,6 +1,7 @@
 package com.ripenapp.plasso.modelClass.onGoingOrder.response;
 
 import com.google.gson.annotations.SerializedName;
+import com.ripenapp.plasso.modelClass.orderStatusRequest.response.QuantityUnitResponse;
 
 public class OrderStatusDetailResponseData {
     @SerializedName("id")
@@ -11,6 +12,8 @@ public class OrderStatusDetailResponseData {
     private int product_id;
     @SerializedName("quantity")
     private String quantity;
+    @SerializedName("quantity_unit_id")
+    private int quantity_unit_id;
     @SerializedName("credit_option")
     private int credit_option;
     @SerializedName("price")
@@ -61,7 +64,8 @@ public class OrderStatusDetailResponseData {
     private OrderStatusDetailResponseScrapType scrap_type;
     @SerializedName("scrap_type_color")
     private OrderStatusRequestScrapColor scrap_type_color;
-
+    @SerializedName("quantity_unit")
+    private QuantityUnitResponse quantity_unit;
     public int getId() {
         return id;
     }
@@ -292,5 +296,21 @@ public class OrderStatusDetailResponseData {
 
     public void setRejected_at(String rejected_at) {
         this.rejected_at = rejected_at;
+    }
+
+    public int getQuantity_unit_id() {
+        return quantity_unit_id;
+    }
+
+    public void setQuantity_unit_id(int quantity_unit_id) {
+        this.quantity_unit_id = quantity_unit_id;
+    }
+
+    public QuantityUnitResponse getQuantity_unit() {
+        return quantity_unit;
+    }
+
+    public void setQuantity_unit(QuantityUnitResponse quantity_unit) {
+        this.quantity_unit = quantity_unit;
     }
 }

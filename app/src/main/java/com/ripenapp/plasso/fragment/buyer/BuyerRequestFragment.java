@@ -17,12 +17,15 @@ import android.widget.ArrayAdapter;
 import android.widget.Toast;
 
 import com.google.android.material.tabs.TabLayout;
+import com.google.gson.Gson;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.activity.BuyerDashboardActivity;
 import com.ripenapp.plasso.activity.ScrapTypeActivity;
 import com.ripenapp.plasso.databinding.FragmentBuyerRequestBinding;
 import com.ripenapp.plasso.modelClass.purchaseRequest.request.PurchaseRequest;
 import com.ripenapp.plasso.modelClass.purchaseRequest.response.PurchaseRequestResponseWrapper;
+import com.ripenapp.plasso.modelClass.quantity.UnitResponseData;
+import com.ripenapp.plasso.modelClass.quantity.UnitResponseWrapper;
 import com.ripenapp.plasso.modelClass.scrapColor.request.ScrapColorRequest;
 import com.ripenapp.plasso.modelClass.scrapColor.response.ScrapColorResponseData;
 import com.ripenapp.plasso.modelClass.scrapColor.response.ScrapColorResponseWrapper;
@@ -42,10 +45,12 @@ public class BuyerRequestFragment extends Fragment implements View.OnClickListen
     private List<String> colorList = new ArrayList<>();
     private List<String> washedList = new ArrayList<>();
     private Context context;
-    private String scrapTypeId="",colorId="",washedId="",scrapTypeName="";
+    private String scrapTypeId="",colorId="",washedId="",scrapTypeName="",applicationId="",unitId="";
     private List<ScrapColorResponseData> colorData = new ArrayList<>();
-    private List<ScrapTypeData> data = new ArrayList<>();
     BuyerDashboardActivity activity;
+    private List<String> applicationList = new ArrayList<>();
+    private List<UnitResponseData> unitData = new ArrayList<>();
+    private List<String> unitList = new ArrayList<>();
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = DataBindingUtil.bind(inflater.inflate(R.layout.fragment_buyer_request,container,false));
@@ -56,29 +61,30 @@ public class BuyerRequestFragment extends Fragment implements View.OnClickListen
     private void setListener() {
         context = getActivity();
         activity = (BuyerDashboardActivity) getActivity();
-        setScrapType();
-//        getScrapTypeAPI();
+        getUnitAPI();
         setScrapColor();
         setWashedData();
+        setApplicationType();
+        setUnit();
         binding.shortage.setVisibility(View.GONE);
         binding.postButton.setOnClickListener(this);
         binding.scrapType.setOnClickListener(this);
     }
 
-    private void getScrapTypeAPI() {
-        new APIUtility().scrapType(getActivity(), true, new APIUtility.APIResponseListener<ScrapTypeWrapper>() {
+    private void getUnitAPI() {
+        new APIUtility().quantityUnit(context, false, new APIUtility.APIResponseListener<UnitResponseWrapper>() {
             @Override
-            public void onReceiveResponse(ScrapTypeWrapper response) {
+            public void onReceiveResponse(UnitResponseWrapper response) {
                 if (response!=null && response.getStatus()==200)
                 {
-                    data.clear();
-                    data.addAll(response.getData());
-                    setScrapType();
+                    unitData.clear();
+                    unitData.addAll(response.getData());
+                    setUnit();
                 }
             }
 
             @Override
-            public void onStatusFailed(ScrapTypeWrapper response) {
+            public void onStatusFailed(UnitResponseWrapper response) {
                 CommonUtils.alert(context,response.getMessage());
             }
 
@@ -89,23 +95,23 @@ public class BuyerRequestFragment extends Fragment implements View.OnClickListen
         });
     }
 
-    private void setScrapType(){
-        typeList.clear();
-        typeList.add(context.getString(R.string.type_of_scrap));
-        for (int i=0;i<data.size();i++)
-            typeList.add(data.get(i).getScrap_type_name());
+    private void setUnit() {
+        unitList.clear();
+        unitList.add(getString(R.string.select_unit_type));
+        for (int i=0;i<unitData.size();i++)
+            unitList.add(unitData.get(i).getUnit_name());
 
-        ArrayAdapter typeAdapter = new ArrayAdapter(context,R.layout.spinner_item,typeList);
-        typeAdapter.setDropDownViewResource(R.layout.spinner_item);
-        binding.scrapTypeSpinner.setAdapter(typeAdapter);
+        ArrayAdapter unitAdapter = new ArrayAdapter(getActivity(),R.layout.spinner_item,unitList);
+        unitAdapter.setDropDownViewResource(R.layout.spinner_item);
+        binding.unitSpinner.setAdapter(unitAdapter);
 
-        binding.scrapTypeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+        binding.unitSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                if (i!=0){
-                    scrapTypeId = String.valueOf(data.get(i-1).getId());
-                    getScrapColorAPI(scrapTypeId);
-                }
+                if (i!=0)
+                    unitId = String.valueOf(unitData.get(i-1).getId());
+                else
+                    unitId="";
             }
 
             @Override
@@ -167,6 +173,34 @@ public class BuyerRequestFragment extends Fragment implements View.OnClickListen
         });
     }
 
+    private void setApplicationType() {
+        applicationList.clear();
+        applicationList.add(getString(R.string.select_application));
+        applicationList.add("abc");
+        applicationList.add("def");
+        applicationList.add("efg");
+
+        ArrayAdapter appAdapter = new ArrayAdapter(getActivity(),R.layout.spinner_item,applicationList);
+        appAdapter.setDropDownViewResource(R.layout.spinner_item);
+        binding.applicationSpinner.setAdapter(appAdapter);
+
+        binding.applicationSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                if (i!=0) {
+                    applicationId = binding.applicationSpinner.getSelectedItem().toString();
+                }else
+                    applicationId="";
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+    }
+
+
     private void setWashedData() {
         washedList.clear();
         washedList.add(getString(R.string.select_washed_type));
@@ -224,6 +258,10 @@ public class BuyerRequestFragment extends Fragment implements View.OnClickListen
             CommonUtils.alert(context,getString(R.string.select_type_of_scrap));
         else if (colorId.equals("") || colorId==null)
             CommonUtils.alert(context,getString(R.string.select_type_of_color));
+        else if (applicationId.equals("")|| applicationId==null)
+            CommonUtils.alert(context,getString(R.string.select_application));
+        else if (unitId.equals("") || unitId==null)
+            CommonUtils.alert(context,getString(R.string.select_unit_type));
         else if (binding.requireQuantity.getText().toString().trim().isEmpty())
             CommonUtils.alert(context,getString(R.string.enter_require_quantity));
         else if (binding.requireQuantity.getText().toString().trim().equals("0"))
@@ -248,6 +286,8 @@ public class BuyerRequestFragment extends Fragment implements View.OnClickListen
         request.setQuantity(quantity);
         request.setWash_type(Integer.parseInt(washedId));
         request.setAdditional_information(binding.information.getText().toString().trim());
+        request.setQuantity_unit_id(Integer.parseInt(unitId));
+        request.setApplication(applicationId);
         if (washedId.equals("0"))
             request.setShortage(binding.shortage.getText().toString().trim());
         else if (washedId.equals("1"))

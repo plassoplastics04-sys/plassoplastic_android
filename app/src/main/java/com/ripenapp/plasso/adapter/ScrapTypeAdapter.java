@@ -6,6 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -54,6 +55,7 @@ public class ScrapTypeAdapter extends RecyclerView.Adapter<ScrapTypeAdapter.View
     public class ViewScrapTye extends RecyclerView.ViewHolder {
         CheckBox scrapCheck;
         TextView description;
+        RelativeLayout scrapCard;
         View view;
         public ViewScrapTye(@NonNull View itemView) {
             super(itemView);

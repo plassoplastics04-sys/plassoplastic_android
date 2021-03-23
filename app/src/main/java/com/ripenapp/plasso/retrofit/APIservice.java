@@ -13,6 +13,7 @@ import com.ripenapp.plasso.modelClass.buyerInbox.BuyerInboxWrapper;
 import com.ripenapp.plasso.modelClass.buyerSendMessage.BuyerSendMsgRequest;
 import com.ripenapp.plasso.modelClass.editProfile.EditProfileResponseWrapper;
 import com.ripenapp.plasso.modelClass.notification.buyer.BuyerNotificationWrapper;
+import com.ripenapp.plasso.modelClass.quantity.UnitResponseWrapper;
 import com.ripenapp.plasso.modelClass.sellerInboxList.InboxResponseWrapper;
 import com.ripenapp.plasso.modelClass.chatDetails.request.ChatDetailRequest;
 import com.ripenapp.plasso.modelClass.chatDetails.response.ChatDetailResponseWrapper;
@@ -186,4 +187,7 @@ public interface APIservice {
 
     @GET("api/help-support")
     Call<NumberResponseWrapper> adminNumber();
+
+    @GET("api/quantity-unit")
+    Call<UnitResponseWrapper> quantityUnit();
 }

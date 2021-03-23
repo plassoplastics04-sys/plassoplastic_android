@@ -1,6 +1,8 @@
 package com.ripenapp.plasso.modelClass.buyerHome.response;
 
 import com.google.gson.annotations.SerializedName;
+import com.ripenapp.plasso.modelClass.orderStatusRequest.response.QuantityUnitResponse;
+
 public class BuyerHomeResponseProduct {
     @SerializedName("id")
     private int id;
@@ -48,7 +50,8 @@ public class BuyerHomeResponseProduct {
     private BuyerHomeResponseScrab scrap_type;
     @SerializedName("scrap_type_color")
     private BuyerHomeResponseColor scrap_type_color;
-
+    @SerializedName("quantity_unit")
+    private QuantityUnitResponse quantity_unit;
     public int getId() {
         return id;
     }
@@ -231,5 +234,13 @@ public class BuyerHomeResponseProduct {
 
     public void setScrap_type_color(BuyerHomeResponseColor scrap_type_color) {
         this.scrap_type_color = scrap_type_color;
+    }
+
+    public QuantityUnitResponse getQuantity_unit() {
+        return quantity_unit;
+    }
+
+    public void setQuantity_unit(QuantityUnitResponse quantity_unit) {
+        this.quantity_unit = quantity_unit;
     }
 }

@@ -21,6 +21,7 @@ import com.ripenapp.plasso.modelClass.buyerInbox.BuyerInboxWrapper;
 import com.ripenapp.plasso.modelClass.buyerSendMessage.BuyerSendMsgRequest;
 import com.ripenapp.plasso.modelClass.editProfile.EditProfileResponseWrapper;
 import com.ripenapp.plasso.modelClass.notification.buyer.BuyerNotificationWrapper;
+import com.ripenapp.plasso.modelClass.quantity.UnitResponseWrapper;
 import com.ripenapp.plasso.modelClass.sellerInboxList.InboxResponseWrapper;
 import com.ripenapp.plasso.modelClass.chatDetails.request.ChatDetailRequest;
 import com.ripenapp.plasso.modelClass.chatDetails.response.ChatDetailResponseWrapper;
@@ -1385,6 +1386,36 @@ public class APIUtility {
 
                 @Override
                 public void onFailure(Call<NumberResponseWrapper> call, Throwable t) {
+                    apiResponseListener.onFailure();
+                    dismissDialog(isDialog);
+                }
+            });
+
+        } else {
+            dismissDialog(isDialog);
+            CommonUtils.alert(context, context.getResources().getString(R.string.no_internet));
+        }
+    }
+
+    public void quantityUnit(Context context, final boolean isDialog, final APIResponseListener<UnitResponseWrapper> apiResponseListener) {
+        if (CommonUtils.isNetworkAvailable(context)) {
+            showDialog(context, isDialog);
+
+            apIservice.quantityUnit().enqueue(new Callback<UnitResponseWrapper>() {
+                @Override
+                public void onResponse(Call<UnitResponseWrapper> call, Response<UnitResponseWrapper> response) {
+                    if (response.body() != null) {
+                        if (response.body().getStatus() == 200) {
+                            apiResponseListener.onReceiveResponse(response.body());
+                        } else {
+                            apiResponseListener.onStatusFailed(response.body());
+                        }
+                    }
+                    dismissDialog(isDialog);
+                }
+
+                @Override
+                public void onFailure(Call<UnitResponseWrapper> call, Throwable t) {
                     apiResponseListener.onFailure();
                     dismissDialog(isDialog);
                 }

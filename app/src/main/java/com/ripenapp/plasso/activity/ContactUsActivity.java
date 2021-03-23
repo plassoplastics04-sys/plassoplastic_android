@@ -22,9 +22,14 @@ import com.ripenapp.plasso.preferences.Preferences;
 import com.ripenapp.plasso.retrofit.APIUtility;
 import com.ripenapp.plasso.utils.CommonUtils;
 
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+
 public class ContactUsActivity extends BaseActivity implements View.OnClickListener {
     ActivityContactUsBinding binding;
     private int callStatus =0;
+    private String callTime="";
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
@@ -45,6 +50,9 @@ public class ContactUsActivity extends BaseActivity implements View.OnClickListe
             CommonUtils.requestMultiplePermissions(this, permission);
         }else {
             callStatus =1;
+            Calendar calendar = Calendar.getInstance();
+            SimpleDateFormat df = new SimpleDateFormat("dd MMM yyyy, hh:mm:ss a");
+            callTime = df.format(calendar.getTime());
             Intent intent = new Intent(Intent.ACTION_DIAL);
             String temp = "tel:" +"+91"+Preferences.getStringPreference(this,PrefEntity.ADMIN_NUMBER);
             intent.setData(Uri.parse(temp));

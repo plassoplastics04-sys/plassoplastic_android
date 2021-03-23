@@ -4,6 +4,7 @@ import com.google.gson.annotations.SerializedName;
 import com.ripenapp.plasso.modelClass.orderStatusRequest.response.OrderStatusRequestColor;
 import com.ripenapp.plasso.modelClass.orderStatusRequest.response.OrderStatusRequestProduct;
 import com.ripenapp.plasso.modelClass.orderStatusRequest.response.OrderStatusRequestScrapType;
+import com.ripenapp.plasso.modelClass.orderStatusRequest.response.QuantityUnitResponse;
 
 public class HistoryResponseDataList {
     @SerializedName("id")
@@ -14,6 +15,8 @@ public class HistoryResponseDataList {
     private int product_id;
     @SerializedName("quantity")
     private String quantity;
+    @SerializedName("quantity_unit_id")
+    private int quantity_unit_id;
     @SerializedName("credit_option")
     private int credit_option;
     @SerializedName("price")
@@ -60,7 +63,8 @@ public class HistoryResponseDataList {
     private OrderStatusRequestScrapType scrap_type;
     @SerializedName("scrap_type_color")
     private OrderStatusRequestColor scrap_type_color;
-
+    @SerializedName("quantity_unit")
+    private QuantityUnitResponse quantity_unit;
     public int getId() {
         return id;
     }
@@ -275,5 +279,21 @@ public class HistoryResponseDataList {
 
     public void setScrap_type_color(OrderStatusRequestColor scrap_type_color) {
         this.scrap_type_color = scrap_type_color;
+    }
+
+    public int getQuantity_unit_id() {
+        return quantity_unit_id;
+    }
+
+    public void setQuantity_unit_id(int quantity_unit_id) {
+        this.quantity_unit_id = quantity_unit_id;
+    }
+
+    public QuantityUnitResponse getQuantity_unit() {
+        return quantity_unit;
+    }
+
+    public void setQuantity_unit(QuantityUnitResponse quantity_unit) {
+        this.quantity_unit = quantity_unit;
     }
 }

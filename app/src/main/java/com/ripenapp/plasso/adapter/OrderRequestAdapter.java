@@ -42,13 +42,13 @@ public class OrderRequestAdapter extends RecyclerView.Adapter<OrderRequestAdapte
                 holder.scrapType.setText(list.get(position).getProduct().getScrap_type().getScrap_type_name());
                 holder.color.setText(list.get(position).getProduct().getScrap_type_color().getColor_name());
                 holder.requestDate.setText(list.get(position).getRequested_on());
-                holder.quantity.setText(list.get(position).getQuantity() + context.getString(R.string.kg));
+                holder.quantity.setText(list.get(position).getQuantity() +" "+ list.get(position).getQuantity_unit().getUnit_name());
                 holder.validity.setText(list.get(position).getProduct().getValidity());
             }else {
                 holder.scrapType.setText(list.get(position).getScrap_type().getScrap_type_name());
                 holder.color.setText(list.get(position).getScrap_type_color().getColor_name());
                 holder.requestDate.setText(list.get(position).getRequested_on());
-                holder.quantity.setText(list.get(position).getQuantity() + context.getString(R.string.kg));
+                holder.quantity.setText(list.get(position).getQuantity() +" "+ list.get(position).getQuantity_unit().getUnit_name());
                 holder.validity.setVisibility(View.GONE);
                 holder.validityView.setVisibility(View.GONE);
             }

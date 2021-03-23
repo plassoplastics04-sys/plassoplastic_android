@@ -9,6 +9,10 @@ public class PurchaseRequest {
     private int scrap_type_color_id;
     @SerializedName("quantity")
     private String quantity;
+    @SerializedName("quantity_unit_id")
+    private int quantity_unit_id;
+    @SerializedName("application")
+    private String application;
     @SerializedName("wash_type")
     private int wash_type;
     @SerializedName("moisture")
@@ -40,6 +44,22 @@ public class PurchaseRequest {
 
     public void setQuantity(String quantity) {
         this.quantity = quantity;
+    }
+
+    public int getQuantity_unit_id() {
+        return quantity_unit_id;
+    }
+
+    public void setQuantity_unit_id(int quantity_unit_id) {
+        this.quantity_unit_id = quantity_unit_id;
+    }
+
+    public String getApplication() {
+        return application;
+    }
+
+    public void setApplication(String application) {
+        this.application = application;
     }
 
     public int getWash_type() {

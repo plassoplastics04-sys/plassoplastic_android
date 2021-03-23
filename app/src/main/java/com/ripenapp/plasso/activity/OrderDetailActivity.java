@@ -145,13 +145,13 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
 
     private void setRequestedData(OrderStatusDetailResponseData data) {
         orderId = String.valueOf(data.getId());
-        binding.getRequestQuantity.setText(data.getQuantity());
+        binding.getRequestQuantity.setText(data.getQuantity()+" "+data.getQuantity_unit().getUnit_name());
         if (data.getProduct()!=null) {
             scrapType =data.getProduct().getScrap_type().getScrap_type_name();
             binding.scrapType.setText(data.getProduct().getScrap_type().getScrap_type_name());
             binding.validity.setText(data.getProduct().getValidity());
             binding.colorName.setText(data.getProduct().getScrap_type_color().getColor_name());
-            binding.quantity.setText(data.getProduct().getQuantity() + getString(R.string.kg));
+            binding.quantity.setText(data.getProduct().getQuantity() + " "+data.getQuantity_unit().getUnit_name());
             if (data.getProduct().getWash_type()==0) {
                 binding.washType.setText(getString(R.string.unwashed));
                 binding.shortageView.setText(getString(R.string.shortage));
@@ -177,7 +177,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
                 binding.imageLayout.setVisibility(View.GONE);
             }
 
-            binding.getRequestQuantity.setText(data.getQuantity() + getString(R.string.kg));
+            binding.getRequestQuantity.setText(data.getQuantity() +" "+data.getQuantity_unit().getUnit_name());
         }else {
             scrapType = data.getScrap_type().getScrap_type_name();
             binding.scrapType.setText(data.getScrap_type().getScrap_type_name());
@@ -185,7 +185,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
             binding.validityView.setVisibility(View.GONE);
             binding.validity.setVisibility(View.GONE);
             binding.colorName.setText(data.getScrap_type_color().getColor_name());
-            binding.quantity.setText(data.getQuantity() + getString(R.string.kg));
+            binding.quantity.setText(data.getQuantity() + " "+data.getQuantity_unit().getUnit_name());
             if (data.getWash_type().equals("0")) {
                 binding.washType.setText(getString(R.string.unwashed));
                 binding.shortageView.setText(getString(R.string.shortage));
@@ -234,7 +234,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
         binding.scrapType.setText(data.getScrap_type().getScrap_type_name());
         binding.validity.setText(data.getValidity());
         binding.colorName.setText(data.getScrap_type_color().getColor_name());
-        binding.quantity.setText(data.getAvailable_quantity()+getString(R.string.kg));
+        binding.quantity.setText(data.getAvailable_quantity()+" ");
 
         if (data.getWash_type()==0) {
             binding.washType.setText(getString(R.string.unwashed));
@@ -275,7 +275,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
                 if(binding.requredQuantity.getText().toString().trim().isEmpty())
                     CommonUtils.alert(context,getString(R.string.enter_require_quantity));
                 else if (Integer.parseInt(binding.requredQuantity.getText().toString().trim())<=0)
-                    CommonUtils.alert(context,"Required quantity must be greater than 0");
+                    CommonUtils.alert(context,getString(R.string.required_quantity_greater_than));
                 else
                     getOrderRequestAPI();
                 break;

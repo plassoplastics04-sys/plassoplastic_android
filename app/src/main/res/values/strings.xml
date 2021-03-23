@@ -71,8 +71,8 @@
     <string name="last_6_months">Last 6 Months</string>
     <string name="purchase_request">Purchase Request</string>
     <string name="sale_request">Sale Request</string>
-    <string name="enter_required_quantity_kg">Enter required quantity (kg.)</string>
-    <string name="enter_quantity_kg">Enter quantity (kg.)</string>
+    <string name="enter_required_quantity_kg">Enter required quantity </string>
+    <string name="enter_quantity_kg">Enter quantity</string>
     <string name="write_additional_information_here">Write additional information here...</string>
     <string name="post_request">Post Request</string>
     <string name="order_details">Order Details</string>
@@ -137,8 +137,8 @@
     <string name="otp_resend_success">OTP resend to your to mobile number </string>
     <string name="image_not_selected">Image not selected</string>
     <string name="scrap_types">Scrap Types</string>
-    <string name="enter_shortage">Enter shortage %</string>
-    <string name="enter_moisture">Enter moisture %</string>
+    <string name="enter_shortage">Enter shortage </string>
+    <string name="enter_moisture">Enter moisture </string>
     <string name="order_id_uppercase">ORDER ID: </string>
     <string name="order_id_lowercase">Order Id:</string>
     <string name="your_product_already_accepted">Your product is already accepted</string>
@@ -184,4 +184,6 @@
     <string name="already_requested">You have already requested</string>
     <string name="profile_will_updated">Your profile will updated after approved by admin</string>
     <string name="pincode_not_found">Pincode not found on this location</string>
+    <string name="select_unit_type">Select quantity unit type</string>
+    <string name="required_quantity_greater_than">Required quantity must be greater than 0</string>
 </resources>

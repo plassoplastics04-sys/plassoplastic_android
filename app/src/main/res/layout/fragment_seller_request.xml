@@ -119,11 +119,38 @@
                         android:src="@drawable/down" />
                 </RelativeLayout>
 
+                <RelativeLayout
+                    android:id="@+id/unitLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/applicationLayout"
+                    android:layout_marginTop="15sp"
+                    android:layout_marginHorizontal="20dp"
+                    android:background="@drawable/round_login">
+
+                    <Spinner
+                        android:id="@+id/unitSpinner"
+                        style="@style/Spinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_alignParentStart="true"
+                        android:alpha="0.64"
+                        android:overlapAnchor="false"
+                        android:background="@android:color/transparent" />
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="16dp"
+                        android:src="@drawable/down" />
+                </RelativeLayout>
 
                 <EditText
                     android:id="@+id/quantity"
                     style="@style/EditTextStyle"
-                    android:layout_below="@id/applicationLayout"
+                    android:layout_below="@id/unitLayout"
                     android:layout_marginTop="15sp"
                     android:maxLines="1"
                     android:inputType="numberDecimal"
@@ -170,6 +197,7 @@
                     android:paddingHorizontal="16dp"
                     android:inputType="number"
                     android:maxLength="3"
+                    android:drawableEnd="@mipmap/percent_icon"
                     android:textColorHint="@color/buttonGrayColor"
                     android:textColor="@color/black"
                     android:imeOptions="actionNext"
