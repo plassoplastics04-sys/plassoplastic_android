@@ -1,10 +1,12 @@
 package com.ripenapp.plasso.activity;
 
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.databinding.DataBindingUtil;
 
 import android.content.Intent;
 import android.graphics.BlurMaskFilter;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -70,4 +72,6 @@ public class LoginActivity extends BaseActivity {
             startActivity(intent);
         }
     }
+
+
 }

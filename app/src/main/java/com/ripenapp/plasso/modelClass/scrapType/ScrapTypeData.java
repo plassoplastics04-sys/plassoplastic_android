@@ -2,6 +2,8 @@ package com.ripenapp.plasso.modelClass.scrapType;
 
 import com.google.gson.annotations.SerializedName;
 
+import java.util.List;
+
 public class ScrapTypeData {
     @SerializedName("id")
     private int id;
@@ -10,6 +12,9 @@ public class ScrapTypeData {
     @SerializedName("description")
     private String description;
     private boolean isSelect;
+    @SerializedName("scrap_type_image")
+    private List<ScrapTypeImage> scrap_type_image;
+
     public int getId() {
         return id;
     }
@@ -40,5 +45,13 @@ public class ScrapTypeData {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public List<ScrapTypeImage> getScrap_type_image() {
+        return scrap_type_image;
+    }
+
+    public void setScrap_type_image(List<ScrapTypeImage> scrap_type_image) {
+        this.scrap_type_image = scrap_type_image;
     }
 }

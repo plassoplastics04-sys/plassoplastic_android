@@ -18,6 +18,7 @@ import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.activity.AboutUsActivity;
 import com.ripenapp.plasso.activity.ContactUsActivity;
 import com.ripenapp.plasso.activity.FaqActivity;
+import com.ripenapp.plasso.activity.ImagesActivity;
 import com.ripenapp.plasso.activity.InboxActivity;
 import com.ripenapp.plasso.activity.UpdateProfileActivity;
 import com.ripenapp.plasso.databinding.FragmentBuyerProfileBinding;
@@ -61,6 +62,7 @@ public class BuyerProfileFragment extends Fragment implements View.OnClickListen
         binding.aboutLayout.setOnClickListener(this);
         binding.privacyLayout.setOnClickListener(this);
         binding.termLayout.setOnClickListener(this);
+        binding.profileImage.setOnClickListener(this);
     }
 
     private void getSellerDetails() {
@@ -156,6 +158,11 @@ public class BuyerProfileFragment extends Fragment implements View.OnClickListen
                 intent = new Intent(context, AboutUsActivity.class);
                 intent.putExtra("type","3");
                 startActivity(intent);
+                break;
+            case R.id.profileImage:
+                Intent intent = new Intent(context, ImagesActivity.class);
+                intent.putExtra("image",loginResponseData.getImage());
+                context.startActivity(intent);
                 break;
         }
     }

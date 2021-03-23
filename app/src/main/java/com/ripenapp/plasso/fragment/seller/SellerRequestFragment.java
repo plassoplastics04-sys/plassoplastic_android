@@ -5,6 +5,7 @@ import android.app.DatePickerDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
 
@@ -53,6 +54,7 @@ import com.ripenapp.plasso.preferences.PrefEntity;
 import com.ripenapp.plasso.preferences.Preferences;
 import com.ripenapp.plasso.retrofit.APIUtility;
 import com.ripenapp.plasso.utils.CommonUtils;
+import com.ripenapp.plasso.utils.ImageUtils;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -500,7 +502,7 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
             if (docList.size()>0) {
                 for (int i = 0; i< docList.size(); i++)
                 {
-                    imageList.add(docList.get(i).getPath());
+                    imageList.add(createFileSmall(docList.get(i).getPath()).getPath());
                     setImageAdapter();
                 }
             } else {
@@ -508,6 +510,12 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
             }
         }
 
+    }
+
+    private File createFileSmall(String filePath) {
+        Bitmap bitmap = ImageUtils.getInstant().getCompressedBitmap(filePath);
+        String realPath = CommonUtils.getRealPathFromUri(context, CommonUtils.getImageUri(context, bitmap));
+        return new File(realPath);
     }
 
     private void setImageAdapter() {

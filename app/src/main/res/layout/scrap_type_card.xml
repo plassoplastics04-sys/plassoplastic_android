@@ -24,15 +24,25 @@
         android:layout_height="wrap_content"
         android:layout_below="@id/scrapCheck"
         android:layout_marginStart="40dp"
+        android:lineSpacingExtra="5dp"
         android:fontFamily="@font/axiforma_regular"
         android:text="@string/type_of_scrap"
         android:textSize="13sp" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/imageRecycler"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/scrapDescription"
+        android:overScrollMode="never"
+        android:layout_marginStart="35dp"
+        android:layout_marginTop="10dp" />
 
     <View
         android:layout_width="match_parent"
         android:layout_height="0.5dp"
         android:background="@color/filterViewColor"
-        android:layout_below="@id/scrapDescription"
+        android:layout_below="@id/imageRecycler"
         android:layout_marginTop="15sp"
         android:id="@+id/view"/>
 </RelativeLayout>

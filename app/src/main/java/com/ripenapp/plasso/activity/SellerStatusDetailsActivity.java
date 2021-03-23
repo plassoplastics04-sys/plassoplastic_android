@@ -139,7 +139,7 @@ public class SellerStatusDetailsActivity extends BaseActivity implements View.On
         scrapType = data.getScrap_type().getScrap_type_name();
         binding.scrapType.setText(data.getScrap_type().getScrap_type_name());
         binding.colorName.setText(data.getScrap_type_color().getColor_name());
-        binding.quantity.setText(data.getQuantity()+getString(R.string.kg));
+        binding.quantity.setText(data.getQuantity()+" "+data.getQuantity_unit().getUnit_name());
         if (data.getWash_type()==0) {
             binding.washType.setText(getString(R.string.unwashed));
             binding.shortageView.setText(getString(R.string.shortage));

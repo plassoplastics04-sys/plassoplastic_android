@@ -13,6 +13,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
 
+import com.google.gson.Gson;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.databinding.ActivityContactUsBinding;
 import com.ripenapp.plasso.modelClass.contactBuyer.request.ContactBuyerRequest;
@@ -86,6 +87,8 @@ public class ContactUsActivity extends BaseActivity implements View.OnClickListe
         ContactBuyerRequest request = new ContactBuyerRequest();
         request.setCall_opted(callStatus);
         request.setQuery(binding.information.getText().toString().trim());
+        request.setCall_opted_time(callTime);
+
         new APIUtility().contactBuyer(this, true, Preferences.getStringPreference(this, PrefEntity.TOKEN), request, new APIUtility.APIResponseListener<ContactBuyerResponseWrapper>() {
             @Override
             public void onReceiveResponse(ContactBuyerResponseWrapper response) {
@@ -111,6 +114,7 @@ public class ContactUsActivity extends BaseActivity implements View.OnClickListe
         ContactBuyerRequest request = new ContactBuyerRequest();
         request.setCall_opted(callStatus);
         request.setQuery(binding.information.getText().toString().trim());
+        request.setCall_opted_time(callTime);
 
         new APIUtility().contactSeller(this, true, Preferences.getStringPreference(this, PrefEntity.TOKEN), request, new APIUtility.APIResponseListener<ContactBuyerResponseWrapper>() {
             @Override

@@ -1,6 +1,7 @@
 package com.ripenapp.plasso.modelClass.productDetails.response;
 
 import com.google.gson.annotations.SerializedName;
+import com.ripenapp.plasso.modelClass.orderStatusRequest.response.QuantityUnitResponse;
 
 import java.util.List;
 
@@ -19,6 +20,8 @@ public class ProductDetailResponseData {
     private String application;
     @SerializedName("quantity")
     private String quantity;
+    @SerializedName("quantity_unit_id")
+    private int quantity_unit_id;
     @SerializedName("available_quantity")
     private String available_quantity;
     @SerializedName("sold_quantity")
@@ -57,7 +60,8 @@ public class ProductDetailResponseData {
     private ProductDetailScrap scrap_type;
     @SerializedName("scrap_type_color")
     private ProductDetailColor scrap_type_color;
-
+    @SerializedName("quantity_unit")
+    private QuantityUnitResponse quantity_unit;
     public int getId() {
         return id;
     }
@@ -256,5 +260,21 @@ public class ProductDetailResponseData {
 
     public void setScrap_type_color(ProductDetailColor scrap_type_color) {
         this.scrap_type_color = scrap_type_color;
+    }
+
+    public int getQuantity_unit_id() {
+        return quantity_unit_id;
+    }
+
+    public void setQuantity_unit_id(int quantity_unit_id) {
+        this.quantity_unit_id = quantity_unit_id;
+    }
+
+    public QuantityUnitResponse getQuantity_unit() {
+        return quantity_unit;
+    }
+
+    public void setQuantity_unit(QuantityUnitResponse quantity_unit) {
+        this.quantity_unit = quantity_unit;
     }
 }

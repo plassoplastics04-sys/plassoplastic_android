@@ -1415,21 +1415,27 @@ public class CommonUtils {
     }
 
     public static Uri getImageUri(Context context, Bitmap inImage) {
-        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-        inImage.compress(Bitmap.CompressFormat.JPEG, 100, bytes);
-        String path = MediaStore.Images.Media.insertImage(context.getContentResolver(), inImage, "IMG" + Calendar.getInstance().getTime(), null);
+        String path;
+        try {
+            path = MediaStore.Images.Media.insertImage(context.getContentResolver(), inImage, "ListItt"+System.currentTimeMillis(), null);
+        } catch (Exception e) {
+            return null;
+        }
         return Uri.parse(path);
     }
 
-    public static String getRealPathFromURI(Uri contentURI, Context context) {
-        Cursor cursor = context.getContentResolver().query(contentURI, null, null, null, null);
-        if (cursor == null) { // Source is Dropbox or other similar local file path
-            return contentURI.getPath();
-        } else {
+    public static String getRealPathFromUri(Context context, Uri contentUri) {
+        Cursor cursor = null;
+        try {
+            String[] proj = {MediaStore.Images.Media.DATA};
+            cursor = context.getContentResolver().query(contentUri, proj, null, null, null);
+            int column_index = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATA);
             cursor.moveToFirst();
-            //   int idx = cursor.getColumnIndex(MediaStore.Images.ImageColumns.DATA);
-            int idx = cursor.getColumnIndex(MediaStore.Images.ImageColumns.DATA);
-            return cursor.getString(idx);
+            return cursor.getString(column_index);
+        } finally {
+            if (cursor != null) {
+                cursor.close();
+            }
         }
     }
 

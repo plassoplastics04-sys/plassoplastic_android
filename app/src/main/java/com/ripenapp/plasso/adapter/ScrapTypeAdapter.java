@@ -5,15 +5,14 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
-import android.widget.CompoundButton;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ripenapp.plasso.R;
-import com.ripenapp.plasso.activity.ScrapTypeActivity;
 import com.ripenapp.plasso.modelClass.scrapType.ScrapTypeData;
 
 import java.util.List;
@@ -22,6 +21,7 @@ public class ScrapTypeAdapter extends RecyclerView.Adapter<ScrapTypeAdapter.View
     private List<ScrapTypeData> list;
     private Context context;
     private SelectProduct selectProduct;
+    private ScrapImageAdapter adapter;
 
     public ScrapTypeAdapter(Context context, List<ScrapTypeData> data, SelectProduct selectProduct) {
         this.context = context;
@@ -40,11 +40,16 @@ public class ScrapTypeAdapter extends RecyclerView.Adapter<ScrapTypeAdapter.View
     public void onBindViewHolder(@NonNull ViewScrapTye holder, int position) {
         holder.scrapCheck.setText(list.get(position).getScrap_type_name());
         holder.description.setText(list.get(position).getDescription());
+        if (list.get(position).getScrap_type_image().size()>0){
+            adapter = new ScrapImageAdapter(context,list.get(position).getScrap_type_image());
+            holder.imageRecycler.setLayoutManager(new LinearLayoutManager(context,RecyclerView.HORIZONTAL,false));
+            holder.imageRecycler.setAdapter(adapter);
+        }
 
         if (position==list.size()-1)
-            holder.view.setVisibility(View.GONE);
+            holder.line.setVisibility(View.GONE);
         else
-            holder.view.setVisibility(View.VISIBLE);
+            holder.line.setVisibility(View.VISIBLE);
     }
 
     @Override
@@ -55,20 +60,18 @@ public class ScrapTypeAdapter extends RecyclerView.Adapter<ScrapTypeAdapter.View
     public class ViewScrapTye extends RecyclerView.ViewHolder {
         CheckBox scrapCheck;
         TextView description;
+        View line;
+        RecyclerView imageRecycler;
         RelativeLayout scrapCard;
-        View view;
         public ViewScrapTye(@NonNull View itemView) {
             super(itemView);
             scrapCheck = itemView.findViewById(R.id.scrapCheck);
             description = itemView.findViewById(R.id.scrapDescription);
-            view = itemView.findViewById(R.id.view);
+            line = itemView.findViewById(R.id.view);
+            imageRecycler = itemView.findViewById(R.id.imageRecycler);
+            scrapCard = itemView.findViewById(R.id.scrapCard);
 
-            scrapCheck.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-                @Override
-                public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
-                    selectProduct.onProductSelected(String.valueOf(list.get(getAdapterPosition()).getId()),list.get(getAdapterPosition()).getScrap_type_name());
-                }
-            });
+            scrapCheck.setOnCheckedChangeListener((compoundButton, b) -> selectProduct.onProductSelected(String.valueOf(list.get(getAdapterPosition()).getId()),list.get(getAdapterPosition()).getScrap_type_name()));
         }
     }
 
