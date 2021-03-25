@@ -123,7 +123,7 @@ public class SellerDashboardActivity extends BaseActivity {
             title.setText(R.string.app_name);
 
             TextView message = dialog.findViewById(R.id.message);
-            message.setText("Do you want to cancel the request");
+            message.setText(R.string.do_you_want_cancle_request);
 
             TextView dialogButton = dialog.findViewById(R.id.okRight);
             dialogButton.setVisibility(View.VISIBLE);

@@ -1,7 +1,6 @@
 package com.ripenapp.plasso.fragment.buyer;
 
 import android.Manifest;
-import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -15,7 +14,6 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import android.os.Handler;
-import android.preference.Preference;
 import android.provider.Settings;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -38,15 +36,14 @@ import com.ripenapp.plasso.adapter.AvailableScrapAdapter;
 import com.ripenapp.plasso.adapter.RatingAdapter;
 import com.ripenapp.plasso.adapter.ViewPagerAdapter;
 import com.ripenapp.plasso.databinding.FragmentBuyerHomeBinding;
-import com.ripenapp.plasso.fragment.updateToken.request.UpdateTokenRequest;
-import com.ripenapp.plasso.fragment.updateToken.response.UpdateTokenResponseWrapper;
+import com.ripenapp.plasso.modelClass.updateToken.request.UpdateTokenRequest;
+import com.ripenapp.plasso.modelClass.updateToken.response.UpdateTokenResponseWrapper;
 import com.ripenapp.plasso.modelClass.accountStatus.StatusResponseWrapper;
 import com.ripenapp.plasso.modelClass.adminNumber.NumberResponseWrapper;
 import com.ripenapp.plasso.modelClass.buyerHome.request.BuyerHomeRequest;
 import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseBanner;
 import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseProduct;
 import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseWrapper;
-import com.ripenapp.plasso.modelClass.gstVerify.request.GSTRequest;
 import com.ripenapp.plasso.modelClass.login.response.LoginResponseData;
 import com.ripenapp.plasso.modelClass.tryAgain.TryAgainResponseWrapper;
 import com.ripenapp.plasso.preferences.PrefEntity;

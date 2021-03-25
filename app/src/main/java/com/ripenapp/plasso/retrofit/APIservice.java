@@ -1,7 +1,7 @@
 package com.ripenapp.plasso.retrofit;
 
-import com.ripenapp.plasso.fragment.updateToken.request.UpdateTokenRequest;
-import com.ripenapp.plasso.fragment.updateToken.response.UpdateTokenResponseWrapper;
+import com.ripenapp.plasso.modelClass.updateToken.request.UpdateTokenRequest;
+import com.ripenapp.plasso.modelClass.updateToken.response.UpdateTokenResponseWrapper;
 import com.ripenapp.plasso.modelClass.accountStatus.StatusResponseWrapper;
 import com.ripenapp.plasso.modelClass.adminNumber.NumberResponseWrapper;
 import com.ripenapp.plasso.modelClass.buyerChatDetails.request.BuyerChatRequest;

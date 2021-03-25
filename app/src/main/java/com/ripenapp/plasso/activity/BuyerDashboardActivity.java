@@ -24,12 +24,6 @@ import com.ripenapp.plasso.fragment.buyer.BuyerHomeFragment;
 import com.ripenapp.plasso.fragment.buyer.BuyerProfileFragment;
 import com.ripenapp.plasso.fragment.buyer.BuyerRequestFragment;
 import com.ripenapp.plasso.fragment.buyer.BuyerStatusFragment;
-import com.ripenapp.plasso.fragment.seller.SellerHistoryFragment;
-import com.ripenapp.plasso.fragment.seller.SellerHomeFragment;
-import com.ripenapp.plasso.fragment.seller.SellerRequestFragment;
-import com.ripenapp.plasso.fragment.seller.SellerStatusFragment;
-import com.ripenapp.plasso.preferences.PrefEntity;
-import com.ripenapp.plasso.preferences.Preferences;
 
 public class BuyerDashboardActivity extends BaseActivity {
     ActivityBuyerDashboardBinding binding;
@@ -128,7 +122,7 @@ public class BuyerDashboardActivity extends BaseActivity {
             title.setText(R.string.app_name);
 
             TextView message = dialog.findViewById(R.id.message);
-            message.setText("Do you want to cancel the request");
+            message.setText(R.string.do_you_want_cancle_request);
 
             TextView dialogButton = dialog.findViewById(R.id.okRight);
             dialogButton.setVisibility(View.VISIBLE);

@@ -71,7 +71,6 @@ import static android.app.Activity.RESULT_OK;
 public class SellerRequestFragment extends Fragment implements View.OnClickListener {
     FragmentSellerRequestBinding binding;
     private static final int CUSTOM_REQUEST_CODE = 1;
-    private List<String> typeList = new ArrayList<>();
     private List<String> colorList = new ArrayList<>();
     private List<String> washedList = new ArrayList<>();
     private List<String> applicationList = new ArrayList<>();
@@ -81,7 +80,7 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
     private List<ScrapTypeData> data = new ArrayList<>();
     private ArrayList<MediaFile> docList = new ArrayList<>();
     private List<String> imageList = new ArrayList<>();
-    private String path="",lat="0.0",lon="0.0",address="";
+    private String path="",lat="0.0",lon="0.0";
     private DatePickerDialog picker;
     private String dateValue="";
     SellerDashboardActivity activity;
@@ -118,9 +117,11 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
             public void onReceiveResponse(UnitResponseWrapper response) {
                 if (response!=null && response.getStatus()==200)
                 {
-                    unitData.clear();
-                    unitData.addAll(response.getData());
-                    setUnit();
+                    if (isAdded()) {
+                        unitData.clear();
+                        unitData.addAll(response.getData());
+                        setUnit();
+                    }
                 }
             }
 

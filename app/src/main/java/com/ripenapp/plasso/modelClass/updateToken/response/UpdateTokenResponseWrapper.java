@@ -1,4 +1,4 @@
-package com.ripenapp.plasso.fragment.updateToken.response;
+package com.ripenapp.plasso.modelClass.updateToken.response;
 
 import com.google.gson.annotations.SerializedName;
 

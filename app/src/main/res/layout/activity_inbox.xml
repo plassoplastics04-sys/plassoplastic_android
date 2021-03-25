@@ -62,7 +62,7 @@
             android:imeOptions="actionSearch"
             android:maxLines="1"
             android:fontFamily="@font/axiforma_medium"
-            android:hint="Search by order id or scrap type"
+            android:hint="@string/search_by_scrap_type"
             android:paddingHorizontal="17sp"
             android:paddingVertical="13sp"
             android:textColor="@color/black"

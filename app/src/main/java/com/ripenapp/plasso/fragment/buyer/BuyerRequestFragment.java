@@ -41,7 +41,6 @@ import java.util.List;
 
 public class BuyerRequestFragment extends Fragment implements View.OnClickListener {
     FragmentBuyerRequestBinding binding;
-    private List<String> typeList = new ArrayList<>();
     private List<String> colorList = new ArrayList<>();
     private List<String> washedList = new ArrayList<>();
     private Context context;
@@ -77,9 +76,11 @@ public class BuyerRequestFragment extends Fragment implements View.OnClickListen
             public void onReceiveResponse(UnitResponseWrapper response) {
                 if (response!=null && response.getStatus()==200)
                 {
-                    unitData.clear();
-                    unitData.addAll(response.getData());
-                    setUnit();
+                    if (isAdded()) {
+                        unitData.clear();
+                        unitData.addAll(response.getData());
+                        setUnit();
+                    }
                 }
             }
 
