@@ -63,6 +63,7 @@ import com.ripenapp.plasso.modelClass.signUp.response.SignUpResponseWrapper;
 import com.ripenapp.plasso.modelClass.tryAgain.TryAgainResponseWrapper;
 import com.ripenapp.plasso.modelClass.viewAll.request.ViewAllRequest;
 import com.ripenapp.plasso.modelClass.viewAll.response.ViewAllResponseWrapper;
+import com.ripenapp.plasso.preferences.PrefEntity;
 import com.ripenapp.plasso.preferences.Preferences;
 import com.ripenapp.plasso.utils.CommonUtils;
 import com.ripenapp.plasso.utils.Constant;
@@ -175,9 +176,14 @@ public class APIUtility {
             apIservice.accountStatus(token).enqueue(new Callback<StatusResponseWrapper>() {
                 @Override
                 public void onResponse(Call<StatusResponseWrapper> call, Response<StatusResponseWrapper> response) {
+                    String deviceToken = Preferences.getStringPreference(context, PrefEntity.DEVICE_TOKEN);
                     if (response.raw().code() == Constant.TOKEN_EXPIRE) {                 // if token get expired
                         CommonUtils.showToast(context, response.raw().message());
-                        logout(context,response.raw().message());
+                        Preferences.removeAllPreference(context);
+                        Preferences.setStringPreference(context,PrefEntity.DEVICE_TOKEN,deviceToken);
+                        Intent intent = new Intent(context, SelectUserActivity.class);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        context.startActivity(intent);
                     }
 
                     if (response.body() != null) {
@@ -556,9 +562,14 @@ public class APIUtility {
             apIservice.sellerAccountStatus(token).enqueue(new Callback<StatusResponseWrapper>() {
                 @Override
                 public void onResponse(Call<StatusResponseWrapper> call, Response<StatusResponseWrapper> response) {
+                    String deviceToken = Preferences.getStringPreference(context, PrefEntity.DEVICE_TOKEN);
                     if (response.raw().code() == Constant.TOKEN_EXPIRE) {                 // if token get expired
                         CommonUtils.showToast(context, response.raw().message());
-                        logout(context,response.raw().message());
+                        Preferences.removeAllPreference(context);
+                        Preferences.setStringPreference(context,PrefEntity.DEVICE_TOKEN,deviceToken);
+                        Intent intent = new Intent(context, SelectUserActivity.class);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        context.startActivity(intent);
                     }
 
                     if (response.body() != null) {

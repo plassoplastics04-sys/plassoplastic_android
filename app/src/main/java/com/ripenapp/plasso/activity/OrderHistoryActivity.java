@@ -63,7 +63,7 @@ public class OrderHistoryActivity extends BaseActivity implements View.OnClickLi
         request.setOrder_id(productId);
         request.setOrder_status_type(3);
 
-        new APIUtility().orderStatusDetails(context, false, Preferences.getStringPreference(context, PrefEntity.TOKEN), request, new APIUtility.APIResponseListener<OrderStatusDetailResponseWrapper>() {
+        new APIUtility().orderStatusDetails(context, true, Preferences.getStringPreference(context, PrefEntity.TOKEN), request, new APIUtility.APIResponseListener<OrderStatusDetailResponseWrapper>() {
             @Override
             public void onReceiveResponse(OrderStatusDetailResponseWrapper response) {
                 if(response!=null && response.getStatus()==200){
