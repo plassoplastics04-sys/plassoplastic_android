@@ -147,7 +147,7 @@ public class BuyerHomeFragment extends Fragment implements View.OnClickListener,
             public void onReceiveResponse(UpdateTokenResponseWrapper response) {
                 if (response!=null && response.getStatus()==200){
 
-                }else Log.i("TAG", "onReceiveResponse: "+response.getMessage());
+                }
             }
 
             @Override
@@ -371,10 +371,13 @@ public class BuyerHomeFragment extends Fragment implements View.OnClickListener,
         new APIUtility().buyerTryAgain(context, false, Preferences.getStringPreference(context, PrefEntity.TOKEN), new APIUtility.APIResponseListener<TryAgainResponseWrapper>() {
             @Override
             public void onReceiveResponse(TryAgainResponseWrapper response) {
+                String deviceToken = Preferences.getStringPreference(context, PrefEntity.DEVICE_TOKEN);
+
                 if (response!=null && response.getStatus()==200) {
                     Toast.makeText(context, response.getMessage(), Toast.LENGTH_SHORT).show();
                     Preferences.removeAllPreference(context);
                     Preferences.removePreference(context, PrefEntity.IS_LOGIN);
+                    Preferences.setStringPreference(context,PrefEntity.DEVICE_TOKEN,deviceToken);
                     Intent intent = new Intent(context, SelectUserActivity.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     context.startActivity(intent);

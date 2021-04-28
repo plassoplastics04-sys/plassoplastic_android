@@ -25,8 +25,8 @@ public class SellerStatusResponseDataList {
     private String requested_at;
     @SerializedName("scrap_type")
     private SellerDetailsResponseScrapType scrap_type;
-    @SerializedName("scrap_type_color")
-    private SellerStatusColorResponse scrap_type_color;
+    @SerializedName("scrap_color")
+    private String scrap_type_color;
     @SerializedName("quantity_unit")
     private QuantityUnitResponse quantity_unit;
     public int getId() {
@@ -93,11 +93,11 @@ public class SellerStatusResponseDataList {
         this.scrap_type = scrap_type;
     }
 
-    public SellerStatusColorResponse getScrap_type_color() {
+    public String getScrap_type_color() {
         return scrap_type_color;
     }
 
-    public void setScrap_type_color(SellerStatusColorResponse scrap_type_color) {
+    public void setScrap_type_color(String scrap_type_color) {
         this.scrap_type_color = scrap_type_color;
     }
 

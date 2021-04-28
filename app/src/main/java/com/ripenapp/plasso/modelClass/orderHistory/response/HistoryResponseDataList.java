@@ -61,8 +61,8 @@ public class HistoryResponseDataList {
     private OrderStatusRequestProduct product;
     @SerializedName("scrap_type")
     private OrderStatusRequestScrapType scrap_type;
-    @SerializedName("scrap_type_color")
-    private OrderStatusRequestColor scrap_type_color;
+    @SerializedName("scrap_color")
+    private String scrap_type_color;
     @SerializedName("quantity_unit")
     private QuantityUnitResponse quantity_unit;
     public int getId() {
@@ -273,11 +273,11 @@ public class HistoryResponseDataList {
         this.scrap_type = scrap_type;
     }
 
-    public OrderStatusRequestColor getScrap_type_color() {
+    public String getScrap_type_color() {
         return scrap_type_color;
     }
 
-    public void setScrap_type_color(OrderStatusRequestColor scrap_type_color) {
+    public void setScrap_type_color(String scrap_type_color) {
         this.scrap_type_color = scrap_type_color;
     }
 

@@ -1,5 +1,7 @@
 package com.ripenapp.plasso.retrofit;
 
+import com.ripenapp.plasso.modelClass.appVersion.VersionResponseWrapper;
+import com.ripenapp.plasso.modelClass.application.ApplicationResponseWrapper;
 import com.ripenapp.plasso.modelClass.updateToken.request.UpdateTokenRequest;
 import com.ripenapp.plasso.modelClass.updateToken.response.UpdateTokenResponseWrapper;
 import com.ripenapp.plasso.modelClass.accountStatus.StatusResponseWrapper;
@@ -83,8 +85,8 @@ public interface APIservice {
     @GET("api/scrap-type")
     Call<ScrapTypeWrapper> scrapType();
 
-    @POST("api/scrap-type-color")
-    Call<ScrapColorResponseWrapper> scrapColor(@Body ScrapColorRequest request);
+    @GET("api/scrap-type-color")
+    Call<ScrapColorResponseWrapper> scrapColor();
 
     @POST("api/user/view-all-product")
     Call<ViewAllResponseWrapper> viewAllScrap(@Header("Authorization") String token, @Body ViewAllRequest request,@Query("page") int page);
@@ -99,7 +101,7 @@ public interface APIservice {
     Call<OrderStatusDetailResponseWrapper> orderStatusDetail(@Header("Authorization") String token, @Body OrderStatusDetailRequest request);
 
     @POST("api/user/custom-order-request")
-    Call<PurchaseRequestResponseWrapper> purchaseRequest(@Header("Authorization") String token, @Body PurchaseRequest request);
+    Call<PurchaseRequestResponseWrapper> purchaseRequest(@Header("Authorization") String token, @Body MultipartBody requestBody);
 
     @POST("api/user/rating-review")
     Call<OrderRatingResponseWrapper> orderRating(@Header("Authorization") String token, @Body OrderRatingRequest request);
@@ -190,4 +192,10 @@ public interface APIservice {
 
     @GET("api/quantity-unit")
     Call<UnitResponseWrapper> quantityUnit();
+
+    @GET("api/app-version")
+    Call<VersionResponseWrapper> appVersion();
+
+    @GET("api/application")
+    Call<ApplicationResponseWrapper> applicationType();
 }

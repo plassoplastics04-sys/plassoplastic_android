@@ -28,6 +28,7 @@
     <string name="enter_valid_mob_number">Enter valid mobile number</string>
     <string name="select_your_business_type">Select your business type</string>
     <string name="select_address">Select your address</string>
+    <string name="delivery_address">Select your delivery address</string>
     <string name="please_select_n_your_preference">Please select your preference</string>
     <string name="i_am_a">I am a</string>
     <string name="buyer">Buyer</string>
@@ -71,7 +72,7 @@
     <string name="last_6_months">Last 6 Months</string>
     <string name="purchase_request">Purchase Request</string>
     <string name="sale_request">Sale Request</string>
-    <string name="enter_required_quantity_kg">Enter required quantity </string>
+    <string name="enter_required_quantity_kg">Enter quantity </string>
     <string name="enter_quantity_kg">Enter quantity</string>
     <string name="write_additional_information_here">Write additional information here...</string>
     <string name="post_request">Post Request</string>
@@ -184,8 +185,21 @@
     <string name="already_requested">You have already requested</string>
     <string name="profile_will_updated">Your profile will updated after approved by admin</string>
     <string name="pincode_not_found">Pincode not found on this location</string>
-    <string name="select_unit_type">Select quantity unit type</string>
+    <string name="select_unit_type">Select unit</string>
     <string name="required_quantity_greater_than">Required quantity must be greater than 0</string>
     <string name="search_by_scrap_type">Search by scrap type</string>
     <string name="do_you_want_cancle_request">Do you want to cancel the request</string>
+    <string name="update_application">You have to update the application</string>
+    <string name="delivered_at">Delivered at</string>
+    <string name="enter_scrap_type_color">Enter scrap type color</string>
+    <string name="type_of_supply">Type of supply</string>
+    <string name="ongoing">Ongoing</string>
+    <string name="one_time">One time</string>
+    <string name="condition_of_scrap">Condition of Scrap</string>
+    <string name="good">Good</string>
+    <string name="very_good">Very good</string>
+    <string name="average">Average</string>
+    <string name="select_supply_type">Please select supply type</string>
+    <string name="please_select_condition">Please select condition</string>
+    <string name="select_delivery_location">Select delivery location</string>
 </resources>

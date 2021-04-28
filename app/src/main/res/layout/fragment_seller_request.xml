@@ -38,7 +38,7 @@
                         android:layout_alignParentStart="true"
                         android:alpha="0.64"
                         android:overlapAnchor="false"
-                        android:visibility="gone"
+                        android:visibility="visible"
                         android:background="@android:color/transparent" />
 
                     <TextView
@@ -50,6 +50,7 @@
                         android:fontFamily="@font/axiforma_medium"
                         android:textSize="15sp"
                         android:alpha="0.64"
+                        android:visibility="gone"
                         android:textColorHint="@color/black"
                         android:textColor="@color/black"
                         android:id="@+id/scrapType"/>
@@ -79,6 +80,7 @@
                         android:layout_height="match_parent"
                         android:layout_alignParentStart="true"
                         android:alpha="0.64"
+                        android:visibility="gone"
                         android:overlapAnchor="false"
                         android:background="@android:color/transparent" />
 
@@ -87,8 +89,25 @@
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
+                        android:visibility="gone"
                         android:layout_marginEnd="16dp"
                         android:src="@drawable/down" />
+
+                    <EditText
+                        android:id="@+id/scrapTypeColor"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.64"
+                        android:fontFamily="@font/axiforma_medium"
+                        android:gravity="center_vertical"
+                        android:hint="@string/color_of_scrap"
+                        android:inputType="textCapWords"
+                        android:imeOptions="actionNext"
+                        android:background="@android:color/transparent"
+                        android:paddingHorizontal="16dp"
+                        android:textColor="@color/black"
+                        android:textColorHint="@color/black"
+                        android:textSize="15sp"/>
                 </RelativeLayout>
 
                 <RelativeLayout
@@ -119,52 +138,73 @@
                         android:src="@drawable/down" />
                 </RelativeLayout>
 
-                <RelativeLayout
-                    android:id="@+id/unitLayout"
+                <LinearLayout
+                    android:id="@+id/quantityAndUnitLayout"
                     android:layout_width="match_parent"
                     android:layout_height="50dp"
                     android:layout_below="@id/applicationLayout"
-                    android:layout_marginTop="15sp"
+                    android:layout_marginTop="15dp"
                     android:layout_marginHorizontal="20dp"
-                    android:background="@drawable/round_login">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-                    <Spinner
-                        android:id="@+id/unitSpinner"
-                        style="@style/Spinner"
-                        android:layout_width="match_parent"
+                    <RelativeLayout
+                        android:layout_width="0dp"
                         android:layout_height="match_parent"
-                        android:layout_alignParentStart="true"
-                        android:alpha="0.64"
-                        android:overlapAnchor="false"
-                        android:background="@android:color/transparent" />
+                        android:layout_weight="1"
+                        android:background="@drawable/round_login">
 
-                    <ImageView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:layout_marginEnd="16dp"
-                        android:src="@drawable/down" />
-                </RelativeLayout>
+                        <EditText
+                            android:id="@+id/quantity"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:alpha="0.64"
+                            android:fontFamily="@font/axiforma_medium"
+                            android:gravity="center_vertical"
+                            android:hint="@string/enter_required_quantity_kg"
+                            android:background="@android:color/transparent"
+                            android:paddingHorizontal="16dp"
+                            android:inputType="number"
+                            android:imeOptions="actionNext"
+                            android:singleLine="true"
+                            android:textColor="@color/black"
+                            android:textColorHint="@color/black"
+                            android:textSize="15sp"/>
+                    </RelativeLayout>
 
-                <EditText
-                    android:id="@+id/quantity"
-                    style="@style/EditTextStyle"
-                    android:layout_below="@id/unitLayout"
-                    android:layout_marginTop="15sp"
-                    android:maxLines="1"
-                    android:inputType="numberDecimal"
-                    android:maxLength="5"
-                    android:paddingHorizontal="16dp"
-                    android:imeOptions="actionNext"
-                    android:textColorHint="@color/buttonGrayColor"
-                    android:hint="@string/enter_quantity_kg" />
+                    <RelativeLayout
+                        android:id="@+id/unitLayout"
+                        android:layout_width="0dp"
+                        android:layout_height="50dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="15dp"
+                        android:background="@drawable/round_login">
+
+                        <Spinner
+                            android:id="@+id/unitSpinner"
+                            style="@style/Spinner"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_alignParentStart="true"
+                            android:alpha="0.64"
+                            android:overlapAnchor="false"
+                            android:background="@android:color/transparent" />
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginEnd="16dp"
+                            android:src="@drawable/down" />
+                    </RelativeLayout>
+                </LinearLayout>
 
                 <RelativeLayout
                     android:id="@+id/washedLayout"
                     android:layout_width="match_parent"
                     android:layout_height="50dp"
-                    android:layout_below="@id/quantity"
+                    android:layout_below="@id/quantityAndUnitLayout"
                     android:layout_marginTop="15sp"
                     android:layout_marginHorizontal="20dp"
                     android:background="@drawable/round_login">
@@ -217,10 +257,38 @@
                     android:imeOptions="actionNext"
                     android:hint="@string/price" />
 
+                <RelativeLayout
+                    android:id="@+id/supplyLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/price"
+                    android:layout_marginTop="15sp"
+                    android:layout_marginHorizontal="20dp"
+                    android:background="@drawable/round_login">
+
+                    <Spinner
+                        android:id="@+id/supplyTypeSpinner"
+                        style="@style/Spinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_alignParentStart="true"
+                        android:alpha="0.64"
+                        android:overlapAnchor="false"
+                        android:background="@android:color/transparent" />
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="16dp"
+                        android:src="@drawable/down" />
+                </RelativeLayout>
+
                 <TextView
                     android:id="@+id/locationView"
                     style="@style/EditTextStyle"
-                    android:layout_below="@id/price"
+                    android:layout_below="@id/supplyLayout"
                     android:layout_marginTop="15dp"
                     android:drawablePadding="20sp"
                     android:gravity="center_vertical"
@@ -262,10 +330,38 @@
                 </RelativeLayout>
 
                 <RelativeLayout
+                    android:id="@+id/conditionLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/locationView"
+                    android:layout_marginTop="15sp"
+                    android:layout_marginHorizontal="20dp"
+                    android:background="@drawable/round_login">
+
+                    <Spinner
+                        android:id="@+id/conditionSpinner"
+                        style="@style/Spinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_alignParentStart="true"
+                        android:alpha="0.64"
+                        android:overlapAnchor="false"
+                        android:background="@android:color/transparent" />
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="16dp"
+                        android:src="@drawable/down" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/imageLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:id="@+id/imageLayout"
-                    android:layout_below="@id/validity"
+                    android:layout_below="@id/conditionLayout"
                     android:layout_marginHorizontal="20dp"
                     android:layout_marginTop="15sp">
 

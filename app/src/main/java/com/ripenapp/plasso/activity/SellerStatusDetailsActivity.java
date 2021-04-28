@@ -138,7 +138,7 @@ public class SellerStatusDetailsActivity extends BaseActivity implements View.On
     private void setData(SellerDetailResponseData data) {
         scrapType = data.getScrap_type().getScrap_type_name();
         binding.scrapType.setText(data.getScrap_type().getScrap_type_name());
-        binding.colorName.setText(data.getScrap_type_color().getColor_name());
+        binding.colorName.setText(data.getScrap_type_color());
         binding.quantity.setText(data.getQuantity()+" "+data.getQuantity_unit().getUnit_name());
         if (data.getWash_type()==0) {
             binding.washType.setText(getString(R.string.unwashed));

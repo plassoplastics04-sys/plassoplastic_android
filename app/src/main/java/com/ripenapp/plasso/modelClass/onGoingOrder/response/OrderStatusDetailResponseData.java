@@ -2,6 +2,9 @@ package com.ripenapp.plasso.modelClass.onGoingOrder.response;
 
 import com.google.gson.annotations.SerializedName;
 import com.ripenapp.plasso.modelClass.orderStatusRequest.response.QuantityUnitResponse;
+import com.ripenapp.plasso.modelClass.productDetails.response.ProductDetailResponseImage;
+
+import java.util.List;
 
 public class OrderStatusDetailResponseData {
     @SerializedName("id")
@@ -60,10 +63,12 @@ public class OrderStatusDetailResponseData {
     private OrderStatusDetailResponseRating ratingAndReview;
     @SerializedName("product")
     private OrderStatusDetailResponseProduct product;
+    @SerializedName("order_image")
+    private List<ProductDetailResponseImage> order_image;
     @SerializedName("scrap_type")
     private OrderStatusDetailResponseScrapType scrap_type;
-    @SerializedName("scrap_type_color")
-    private OrderStatusRequestScrapColor scrap_type_color;
+    @SerializedName("scrap_color")
+    private String scrap_type_color;
     @SerializedName("quantity_unit")
     private QuantityUnitResponse quantity_unit;
     public int getId() {
@@ -266,11 +271,11 @@ public class OrderStatusDetailResponseData {
         this.scrap_type = scrap_type;
     }
 
-    public OrderStatusRequestScrapColor getScrap_type_color() {
+    public String getScrap_type_color() {
         return scrap_type_color;
     }
 
-    public void setScrap_type_color(OrderStatusRequestScrapColor scrap_type_color) {
+    public void setScrap_type_color(String scrap_type_color) {
         this.scrap_type_color = scrap_type_color;
     }
 
@@ -312,5 +317,13 @@ public class OrderStatusDetailResponseData {
 
     public void setQuantity_unit(QuantityUnitResponse quantity_unit) {
         this.quantity_unit = quantity_unit;
+    }
+
+    public List<ProductDetailResponseImage> getOrder_image() {
+        return order_image;
+    }
+
+    public void setOrder_image(List<ProductDetailResponseImage> order_image) {
+        this.order_image = order_image;
     }
 }

@@ -75,7 +75,6 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@id/colorView"
                     android:fontFamily="@font/axiforma_semibold"
-                    android:text="Black"
                     android:layout_marginEnd="10dp"
                     android:layout_marginTop="5dp"
                     android:textColor="@color/black" />
@@ -103,7 +102,6 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@id/quantityView"
                     android:fontFamily="@font/axiforma_semibold"
-                    android:text="20Kg."
                     android:layout_marginTop="5dp"
                     android:textColor="@color/black" />
             </RelativeLayout>
@@ -130,7 +128,6 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@id/validityView"
                     android:fontFamily="@font/axiforma_semibold"
-                    android:text="20 Mar 2021"
                     android:layout_marginTop="5dp"
                     android:textColor="@color/black" />
             </RelativeLayout>

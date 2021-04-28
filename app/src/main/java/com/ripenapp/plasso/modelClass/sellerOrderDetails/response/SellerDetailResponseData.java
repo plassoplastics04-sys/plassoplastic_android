@@ -60,8 +60,8 @@ public class SellerDetailResponseData {
     private List<SellerDetailsResponseImage> seller_product_images;
     @SerializedName("scrap_type")
     private SellerDetailsResponseScrapType scrap_type;
-    @SerializedName("scrap_type_color")
-    private SellerDetailsResponseColor scrap_type_color;
+    @SerializedName("scrap_color")
+    private String scrap_type_color;
     @SerializedName("ratingAndReview")
     private SellerDetailsResponseRating ratingAndReview;
     @SerializedName("quantity_unit")
@@ -275,11 +275,11 @@ public class SellerDetailResponseData {
         this.scrap_type = scrap_type;
     }
 
-    public SellerDetailsResponseColor getScrap_type_color() {
+    public String getScrap_type_color() {
         return scrap_type_color;
     }
 
-    public void setScrap_type_color(SellerDetailsResponseColor scrap_type_color) {
+    public void setScrap_type_color(String scrap_type_color) {
         this.scrap_type_color = scrap_type_color;
     }
 

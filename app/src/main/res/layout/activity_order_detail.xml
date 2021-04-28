@@ -50,6 +50,7 @@
                     android:paddingBottom="20dp"
                     android:background="@drawable/round_white16"
                     android:elevation="5dp"
+                    android:layout_below="@id/imageLayout"
                     android:paddingHorizontal="5dp"
                     android:paddingTop="5dp">
 
@@ -237,10 +238,9 @@
                     android:id="@+id/imageLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@id/itemDetailLayout"
                     android:layout_marginHorizontal="20dp"
+                    android:layout_marginTop="20dp"
                     android:elevation="5dp"
-                    android:layout_marginBottom="20dp"
                     android:background="@drawable/round_selected">
 
                     <TextView
@@ -271,11 +271,11 @@
                         android:id="@+id/imageRecycler"/>
                 </RelativeLayout>
 
-            <RelativeLayout
+                <RelativeLayout
                 android:id="@+id/requestDetails"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_below="@+id/imageLayout"
+                android:layout_below="@+id/itemDetailLayout"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginVertical="10dp"
                 android:background="@drawable/round_selected"
@@ -307,7 +307,7 @@
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/imageLayout"
+                    android:layout_below="@+id/itemDetailLayout"
                     android:id="@+id/homeDetails">
 
                     <EditText
@@ -318,6 +318,18 @@
                         android:paddingHorizontal="16dp"
                         android:hint="@string/enter_required_quantity_kg" />
 
+                    <TextView
+                        android:id="@+id/locationView"
+                        style="@style/EditTextStyle"
+                        android:layout_below="@id/requredQuantity"
+                        android:layout_marginTop="15dp"
+                        android:drawablePadding="20sp"
+                        android:gravity="center_vertical"
+                        android:hint="@string/delivered_at"
+                        android:maxLines="1"
+                        android:paddingHorizontal="16dp"
+                        app:drawableEndCompat="@mipmap/location_pin" />
+
                     <CheckBox
                         android:id="@+id/creditCheck"
                         android:layout_width="wrap_content"
@@ -326,7 +338,8 @@
                         android:text="@string/want_to_buy_credit"
                         android:textColor="@color/buttonGrayColor"
                         android:textSize="13sp"
-                        android:layout_below="@id/requredQuantity"
+                        android:layout_marginTop="10dp"
+                        android:layout_below="@id/locationView"
                         android:layout_marginHorizontal="20dp"
                         android:fontFamily="@font/axiforma_medium"
                         android:paddingStart="10dp"

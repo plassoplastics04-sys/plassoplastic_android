@@ -14,8 +14,8 @@ public class ProductDetailResponseData {
     private int seller_id;
     @SerializedName("scrap_type_id")
     private int scrap_type_id;
-    @SerializedName("scrap_type_color_id")
-    private int scrap_type_color_id;
+    @SerializedName("scrap_color")
+    private String scrap_color;
     @SerializedName("application")
     private String application;
     @SerializedName("quantity")
@@ -58,10 +58,9 @@ public class ProductDetailResponseData {
     private List<ProductDetailResponseImage> product_images;
     @SerializedName("scrap_type")
     private ProductDetailScrap scrap_type;
-    @SerializedName("scrap_type_color")
-    private ProductDetailColor scrap_type_color;
     @SerializedName("quantity_unit")
     private QuantityUnitResponse quantity_unit;
+
     public int getId() {
         return id;
     }
@@ -86,12 +85,12 @@ public class ProductDetailResponseData {
         this.scrap_type_id = scrap_type_id;
     }
 
-    public int getScrap_type_color_id() {
-        return scrap_type_color_id;
+    public String getScrap_color() {
+        return scrap_color;
     }
 
-    public void setScrap_type_color_id(int scrap_type_color_id) {
-        this.scrap_type_color_id = scrap_type_color_id;
+    public void setScrap_color(String scrap_color) {
+        this.scrap_color = scrap_color;
     }
 
     public String getApplication() {
@@ -108,6 +107,14 @@ public class ProductDetailResponseData {
 
     public void setQuantity(String quantity) {
         this.quantity = quantity;
+    }
+
+    public int getQuantity_unit_id() {
+        return quantity_unit_id;
+    }
+
+    public void setQuantity_unit_id(int quantity_unit_id) {
+        this.quantity_unit_id = quantity_unit_id;
     }
 
     public String getAvailable_quantity() {
@@ -252,22 +259,6 @@ public class ProductDetailResponseData {
 
     public void setScrap_type(ProductDetailScrap scrap_type) {
         this.scrap_type = scrap_type;
-    }
-
-    public ProductDetailColor getScrap_type_color() {
-        return scrap_type_color;
-    }
-
-    public void setScrap_type_color(ProductDetailColor scrap_type_color) {
-        this.scrap_type_color = scrap_type_color;
-    }
-
-    public int getQuantity_unit_id() {
-        return quantity_unit_id;
-    }
-
-    public void setQuantity_unit_id(int quantity_unit_id) {
-        this.quantity_unit_id = quantity_unit_id;
     }
 
     public QuantityUnitResponse getQuantity_unit() {

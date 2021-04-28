@@ -9,6 +9,18 @@ public class OrderRequest {
     private int required_quantity;
     @SerializedName("credit")
     private String credit;
+    @SerializedName("latitude")
+    private String latitude;
+    @SerializedName("longitude")
+    private String longitude;
+    @SerializedName("city")
+    private String city;
+    @SerializedName("state")
+    private String state;
+    @SerializedName("address")
+    private String address;
+    @SerializedName("pincode")
+    private String pincode;
 
     public String getProduct_id() {
         return product_id;
@@ -32,5 +44,53 @@ public class OrderRequest {
 
     public void setCredit(String credit) {
         this.credit = credit;
+    }
+
+    public String getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(String latitude) {
+        this.latitude = latitude;
+    }
+
+    public String getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(String longitude) {
+        this.longitude = longitude;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
+    public String getState() {
+        return state;
+    }
+
+    public void setState(String state) {
+        this.state = state;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public String getPincode() {
+        return pincode;
+    }
+
+    public void setPincode(String pincode) {
+        this.pincode = pincode;
     }
 }

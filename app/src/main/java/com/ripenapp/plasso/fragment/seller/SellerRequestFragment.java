@@ -4,7 +4,6 @@ import android.Manifest;
 import android.app.DatePickerDialog;
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.ActivityInfo;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
@@ -16,7 +15,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.provider.Settings;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -35,13 +33,13 @@ import com.karumi.dexter.PermissionToken;
 import com.karumi.dexter.listener.PermissionRequest;
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener;
 import com.ripenapp.plasso.R;
-import com.ripenapp.plasso.activity.BuyerDashboardActivity;
 import com.ripenapp.plasso.activity.MapActivity;
 import com.ripenapp.plasso.activity.ScrapTypeActivity;
 import com.ripenapp.plasso.activity.SellerDashboardActivity;
-import com.ripenapp.plasso.activity.SignUpActivity;
 import com.ripenapp.plasso.adapter.ImageAdapter;
 import com.ripenapp.plasso.databinding.FragmentSellerRequestBinding;
+import com.ripenapp.plasso.modelClass.application.ApplicationResponseData;
+import com.ripenapp.plasso.modelClass.application.ApplicationResponseWrapper;
 import com.ripenapp.plasso.modelClass.quantity.UnitResponseData;
 import com.ripenapp.plasso.modelClass.quantity.UnitResponseWrapper;
 import com.ripenapp.plasso.modelClass.saleProduct.SaleProductResponseWrapper;
@@ -73,11 +71,11 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
     private static final int CUSTOM_REQUEST_CODE = 1;
     private List<String> colorList = new ArrayList<>();
     private List<String> washedList = new ArrayList<>();
-    private List<String> applicationList = new ArrayList<>();
+    private List<String> application = new ArrayList<>();
+    private List<ApplicationResponseData> applicationList = new ArrayList<>();
     private Context context;
-    private String scrapTypeId="",scrapTypeName="",colorId="",washedId="",applicationId="",unitId="";
+    private String scrapTypeId="",scrapTypeName="",colorId="",washedId="",applicationId="",unitId="",supplyType="",condition="";
     private List<ScrapColorResponseData> colorData = new ArrayList<>();
-    private List<ScrapTypeData> data = new ArrayList<>();
     private ArrayList<MediaFile> docList = new ArrayList<>();
     private List<String> imageList = new ArrayList<>();
     private String path="",lat="0.0",lon="0.0";
@@ -86,6 +84,10 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
     SellerDashboardActivity activity;
     private List<String> unitList = new ArrayList<>();
     private List<UnitResponseData> unitData = new ArrayList<>();
+    private List<ScrapTypeData> scrapTypeList= new ArrayList<>();
+    private List<String> scrapList = new ArrayList<>();
+    private List<String> supplyList = new ArrayList<>();
+    private List<String> conditionList = new ArrayList<>();
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -98,11 +100,15 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
     private void setListener() {
         context = getActivity();
         checkPermission();
-        setScrapColor();
+        getScrapType();
+//        setScrapColor();
+        getApplication();
         setApplicationType();
         setWashedData();
         setUnit();
         getUnitAPI();
+        setSupplyType();
+        setCondition();
         binding.shortage.setVisibility(View.GONE);
         binding.postButton.setOnClickListener(this);
         binding.addImageButton.setOnClickListener(this);
@@ -111,6 +117,57 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
         binding.locationView.setOnClickListener(this);
     }
 
+    private void getScrapType() {
+        new APIUtility().scrapType(context, true, new APIUtility.APIResponseListener<ScrapTypeWrapper>() {
+            @Override
+            public void onReceiveResponse(ScrapTypeWrapper response) {
+                if (response!=null && response.getStatus()==200)
+                {
+                    if (isAdded()) {
+                        scrapTypeList.clear();
+                        scrapTypeList.addAll(response.getData());
+                        setScrapSpinner();
+                    }
+                }
+            }
+
+            @Override
+            public void onStatusFailed(ScrapTypeWrapper response) {
+                CommonUtils.alert(context,response.getMessage());
+            }
+
+            @Override
+            public void onFailure() {
+                CommonUtils.alert(context,getString(R.string.somethingwentwrong));
+            }
+        });
+    }
+
+    private void setScrapSpinner() {
+        scrapList.clear();
+        scrapList.add(getString(R.string.type_of_scrap));
+        for (int i=0;i<scrapTypeList.size();i++)
+            scrapList.add(scrapTypeList.get(i).getScrap_type_name());
+
+        ArrayAdapter scrapAdapter = new ArrayAdapter(getActivity(),R.layout.spinner_item,scrapList);
+        scrapAdapter.setDropDownViewResource(R.layout.spinner_item);
+        binding.scrapTypeSpinner.setAdapter(scrapAdapter);
+
+        binding.scrapTypeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                if (i!=0)
+                    scrapTypeId = String.valueOf(scrapTypeList.get(i-1).getId());
+                else
+                    scrapTypeId="";
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+    }
     private void getUnitAPI() {
         new APIUtility().quantityUnit(context, false, new APIUtility.APIResponseListener<UnitResponseWrapper>() {
             @Override
@@ -167,7 +224,7 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
         ScrapColorRequest colorRequest= new ScrapColorRequest();
         colorRequest.setScrap_type(Integer.parseInt(scrapTypeId));
 
-        new APIUtility().scrapColor(context, true, colorRequest, new APIUtility.APIResponseListener<ScrapColorResponseWrapper>() {
+        new APIUtility().scrapColor(context, true, new APIUtility.APIResponseListener<ScrapColorResponseWrapper>() {
             @Override
             public void onReceiveResponse(ScrapColorResponseWrapper response) {
                 if (response!=null && response.getStatus()==200) {
@@ -215,14 +272,38 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
         });
     }
 
-    private void setApplicationType() {
-        applicationList.clear();
-        applicationList.add(getString(R.string.select_application));
-        applicationList.add("abc");
-        applicationList.add("def");
-        applicationList.add("efg");
+    private void getApplication(){
+        new APIUtility().applicationType(context, false, new APIUtility.APIResponseListener<ApplicationResponseWrapper>() {
+            @Override
+            public void onReceiveResponse(ApplicationResponseWrapper response) {
+                if (response!=null && response.getStatus()==200){
+                    if (isAdded()) {
+                        applicationList.clear();
+                        applicationList.addAll(response.getData());
+                        setApplicationType();
+                    }
+                }
+            }
 
-        ArrayAdapter appAdapter = new ArrayAdapter(getActivity(),R.layout.spinner_item,applicationList);
+            @Override
+            public void onStatusFailed(ApplicationResponseWrapper response) {
+
+            }
+
+            @Override
+            public void onFailure() {
+
+            }
+        });
+    }
+
+    private void setApplicationType() {
+        application.clear();
+        application.add(getString(R.string.select_application));
+        for(int i=0;i<applicationList.size();i++)
+            application.add(applicationList.get(i).getApplication_name());
+
+        ArrayAdapter appAdapter = new ArrayAdapter(getActivity(),R.layout.spinner_item, application);
         appAdapter.setDropDownViewResource(R.layout.spinner_item);
         binding.applicationSpinner.setAdapter(appAdapter);
 
@@ -241,7 +322,6 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
             }
         });
     }
-
     private void setWashedData() {
         washedList.clear();
         washedList.add(getString(R.string.select_washed_type));
@@ -339,23 +419,20 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
         int year = calendar.get(Calendar.YEAR);
 
         picker = new DatePickerDialog(context,
-                new DatePickerDialog.OnDateSetListener() {
-                    @Override
-                    public void onDateSet(DatePicker view, int year1, int monthOfYear, int dayOfMonth) {
-                        int month1 = monthOfYear + 1;
-                        String formattedMonth = "" + month1;
-                        String formattedDayOfMonth = "" + dayOfMonth;
-                        if (month1 < 10) {
-                            formattedMonth = "0" + month1;
-                        }
-                        if (dayOfMonth < 10) {
-                            formattedDayOfMonth = "0" + dayOfMonth;
-                        }
-                        dateValue = year1 + "-" + formattedMonth + "-" + formattedDayOfMonth;
-                        binding.validityText.setText(dateValue);
+                (view, year1, monthOfYear, dayOfMonth) -> {
+                    int month1 = monthOfYear + 1;
+                    String formattedMonth = "" + month1;
+                    String formattedDayOfMonth = "" + dayOfMonth;
+                    if (month1 < 10) {
+                        formattedMonth = "0" + month1;
                     }
+                    if (dayOfMonth < 10) {
+                        formattedDayOfMonth = "0" + dayOfMonth;
+                    }
+                    dateValue = year1 + "-" + formattedMonth + "-" + formattedDayOfMonth;
+                    binding.validityText.setText(dateValue);
                 }, year, month, day);
-        picker.getDatePicker().setMinDate(calendar.getTimeInMillis());// TODO: used to hide past date,month and year
+        picker.getDatePicker().setMinDate(calendar.getTimeInMillis());
 
         picker.show();
     }
@@ -391,8 +468,10 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
     private void validate() {
         if (scrapTypeId.equals("") || scrapTypeId==null)
             CommonUtils.alert(context,getString(R.string.select_type_of_scrap));
-        else if (colorId.equals("") || colorId==null)
-            CommonUtils.alert(context,getString(R.string.select_type_of_color));
+//        else if (colorId.equals("") || colorId==null)
+//            CommonUtils.alert(context,getString(R.string.select_type_of_color));
+        else if (binding.scrapTypeColor.getText().toString().trim().isEmpty())
+            CommonUtils.alert(context,getString(R.string.enter_scrap_type_color));
         else if (applicationId.equals("") || applicationId==null)
             CommonUtils.alert(context,getString(R.string.select_application));
         else if (unitId.equals("") || unitId==null)
@@ -412,8 +491,12 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
             CommonUtils.alert(context,getString(R.string.enter_price));
         else if (binding.price.getText().toString().trim().equals("0"))
             CommonUtils.alert(context,getString(R.string.price_geater_than_zero));
+        else if (supplyType.equals("") || supplyType==null)
+            CommonUtils.alert(context,getString(R.string.select_supply_type));
         else if (binding.locationView.getText().toString().trim().equals(""))
             CommonUtils.alert(context,getString(R.string.select_scrap_location));
+        else if (condition.equals("") || condition==null)
+            CommonUtils.alert(context,getString(R.string.please_select_condition));
         else if (imageList.size()<=0)
             CommonUtils.alert(context,getString(R.string.please_add_scrap_photos));
         else {
@@ -426,7 +509,8 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
         builder.setType(MultipartBody.FORM);
 
         builder.addFormDataPart("scrap_type_id",scrapTypeId);
-        builder.addFormDataPart("scrap_type_color_id",colorId);
+//        builder.addFormDataPart("scrap_type_color_id",colorId);
+        builder.addFormDataPart("scrap_color",binding.scrapTypeColor.getText().toString().trim());
         builder.addFormDataPart("application",applicationId);
         builder.addFormDataPart("quantity",quantity);
         builder.addFormDataPart("quantity_unit_id",unitId);
@@ -439,6 +523,8 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
         builder.addFormDataPart("additional_information",binding.information.getText().toString().trim());
         builder.addFormDataPart("latitude",lat);
         builder.addFormDataPart("longitude",lon);
+        builder.addFormDataPart("condition_of_scrap",condition);
+        builder.addFormDataPart("supply_type",supplyType);
         if (dateValue!=null || dateValue.length()>0)
             builder.addFormDataPart("validity",dateValue);
 
@@ -493,7 +579,7 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
                 scrapTypeId = data.getStringExtra("id");
                 scrapTypeName = data.getStringExtra("name");
                 binding.scrapType.setText(scrapTypeName);
-                getScrapColorAPI(scrapTypeId);
+//                getScrapColorAPI(scrapTypeId);
             }
         }
 
@@ -525,4 +611,56 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
         binding.imageRecycler.setAdapter(imageAdapter);
     }
 
+    private void setSupplyType(){
+        supplyList.clear();
+        supplyList.add(getString(R.string.type_of_supply));
+        supplyList.add(getString(R.string.ongoing));
+        supplyList.add(getString(R.string.one_time));
+
+        ArrayAdapter supAdapter = new ArrayAdapter(getActivity(),R.layout.spinner_item,supplyList);
+        supAdapter.setDropDownViewResource(R.layout.spinner_item);
+        binding.supplyTypeSpinner.setAdapter(supAdapter);
+
+        binding.supplyTypeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                if (i!=0) {
+                    supplyType = binding.supplyTypeSpinner.getSelectedItem().toString();
+                }else
+                    supplyType="";
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+    }
+
+    private void setCondition(){
+        conditionList.clear();
+        conditionList.add(getString(R.string.condition_of_scrap));
+        conditionList.add(getString(R.string.good));
+        conditionList.add(getString(R.string.very_good));
+        conditionList.add(getString(R.string.average));
+
+        ArrayAdapter supAdapter = new ArrayAdapter(getActivity(),R.layout.spinner_item, conditionList);
+        supAdapter.setDropDownViewResource(R.layout.spinner_item);
+        binding.conditionSpinner.setAdapter(supAdapter);
+
+        binding.conditionSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                if (i!=0) {
+                    condition = binding.conditionSpinner.getSelectedItem().toString();
+                }else
+                    condition="";
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+    }
 }

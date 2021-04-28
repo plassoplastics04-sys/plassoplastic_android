@@ -49,9 +49,8 @@ public class OrderStatusRequestProduct {
    private String updated_at;
    @SerializedName("scrap_type")
    private OrderStatusRequestScrapType scrap_type;
-   @SerializedName("scrap_type_color")
-   private OrderStatusRequestColor scrap_type_color;
-
+   @SerializedName("scrap_color")
+   private String scrap_type_color;
 
     public int getId() {
         return id;
@@ -237,11 +236,11 @@ public class OrderStatusRequestProduct {
         this.scrap_type = scrap_type;
     }
 
-    public OrderStatusRequestColor getScrap_type_color() {
+    public String getScrap_type_color() {
         return scrap_type_color;
     }
 
-    public void setScrap_type_color(OrderStatusRequestColor scrap_type_color) {
+    public void setScrap_type_color(String scrap_type_color) {
         this.scrap_type_color = scrap_type_color;
     }
 }

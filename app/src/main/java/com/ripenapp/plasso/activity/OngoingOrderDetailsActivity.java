@@ -116,7 +116,7 @@ public class OngoingOrderDetailsActivity extends BaseActivity implements View.On
             productType = data.getProduct().getScrap_type().getScrap_type_name();
             binding.scrapType.setText(data.getProduct().getScrap_type().getScrap_type_name());
             binding.validity.setText(data.getRequested_at());
-            binding.colorName.setText(data.getProduct().getScrap_type_color().getColor_name());
+            binding.colorName.setText(data.getProduct().getScrap_type_color());
             binding.quantity.setText(data.getQuantity()+" "+data.getQuantity_unit().getUnit_name());
             if (data.getProduct().getWash_type()==0) {
                 binding.washType.setText(getString(R.string.unwashed));
@@ -133,7 +133,7 @@ public class OngoingOrderDetailsActivity extends BaseActivity implements View.On
         }else {
             productType = data.getScrap_type().getScrap_type_name();
             binding.scrapType.setText(data.getScrap_type().getScrap_type_name());
-            binding.colorName.setText(data.getScrap_type_color().getColor_name());
+            binding.colorName.setText(data.getScrap_type_color());
             binding.quantity.setText(data.getQuantity()+" "+data.getQuantity_unit().getUnit_name());
             if (data.getWash_type().equals("0")) {
                 binding.washType.setText(getString(R.string.unwashed));

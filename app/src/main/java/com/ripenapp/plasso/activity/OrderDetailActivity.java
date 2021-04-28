@@ -1,5 +1,8 @@
 package com.ripenapp.plasso.activity;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.databinding.DataBindingUtil;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -9,8 +12,15 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.location.Address;
+import android.location.Geocoder;
+import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -21,8 +31,17 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.android.gms.maps.CameraUpdateFactory;
+import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.gson.Gson;
+import com.karumi.dexter.Dexter;
+import com.karumi.dexter.MultiplePermissionsReport;
+import com.karumi.dexter.PermissionToken;
+import com.karumi.dexter.listener.PermissionRequest;
+import com.karumi.dexter.listener.multi.MultiplePermissionsListener;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.adapter.ImageAdapter;
 import com.ripenapp.plasso.databinding.ActivityOrderDetailBinding;
@@ -38,29 +57,43 @@ import com.ripenapp.plasso.preferences.PrefEntity;
 import com.ripenapp.plasso.preferences.Preferences;
 import com.ripenapp.plasso.retrofit.APIUtility;
 import com.ripenapp.plasso.utils.CommonUtils;
+import com.ripenapp.plasso.utils.GPSTracker;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
-public class OrderDetailActivity extends BaseActivity implements View.OnClickListener {
+import static android.Manifest.permission.ACCESS_FINE_LOCATION;
+
+public class OrderDetailActivity extends BaseActivity implements View.OnClickListener, LocationListener {
     ActivityOrderDetailBinding binding;
     private List<String> imageList = new ArrayList<>();
-    private String productId= "",type ="",credit ="0",orderId="",scrapType="";
+    private String productId = "", type = "", credit = "0", orderId = "", scrapType = "";
     private Context context;
     private ImageAdapter imageAdapter;
-    private String creditStatus ="";
+    private String creditStatus = "", address = "", city = "", state = "", pinCode = "";
     private BottomSheetDialog bottomSheetDialog;
+    private boolean isInitial;
+    private double lat = 0, lon = 0;
+    private LocationManager locationManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
         super.onCreate(savedInstanceState);
-        binding = DataBindingUtil.setContentView(this,R.layout.activity_order_detail);
+        binding = DataBindingUtil.setContentView(this, R.layout.activity_order_detail);
         context = OrderDetailActivity.this;
         setListener();
     }
 
     private void setListener() {
+        locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 0, this);
+
         bottomSheetDialog = new BottomSheetDialog(context,R.style.SheetDialog);
         if (getIntent().getStringExtra("id")!=null && !getIntent().getStringExtra("id").equals(""))
             productId = getIntent().getStringExtra("id");
@@ -75,6 +108,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
             binding.requestDetails.setVisibility(View.GONE);
             binding.supportButton.setVisibility(View.GONE);
             getProductDetails(productId);
+            requestPermission();
         }else {
             binding.homeDetails.setVisibility(View.GONE);
             binding.requestDetails.setVisibility(View.VISIBLE);
@@ -85,6 +119,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
         binding.requestButton.setOnClickListener(this);
         binding.creditCheck.setOnClickListener(this);
         binding.supportButton.setOnClickListener(this);
+        binding.locationView.setOnClickListener(this);
     }
 
     private void getRequestedOrderDetails(String productId) {
@@ -96,6 +131,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
             @Override
             public void onReceiveResponse(OrderStatusDetailResponseWrapper response) {
                 if (response!=null && response.getStatus()==200) {
+                    Log.i("TAG", "onReceiveResponse: "+new Gson().toJson(response));
                     if (response.getData()!=null && response.getData().getQuantity()!=null)
                         setRequestedData(response.getData());
                     else {
@@ -150,7 +186,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
             scrapType =data.getProduct().getScrap_type().getScrap_type_name();
             binding.scrapType.setText(data.getProduct().getScrap_type().getScrap_type_name());
             binding.validity.setText(data.getProduct().getValidity());
-            binding.colorName.setText(data.getProduct().getScrap_type_color().getColor_name());
+            binding.colorName.setText(data.getProduct().getScrap_type_color());
             binding.quantity.setText(data.getProduct().getQuantity() + " "+data.getQuantity_unit().getUnit_name());
             if (data.getProduct().getWash_type()==0) {
                 binding.washType.setText(getString(R.string.unwashed));
@@ -166,6 +202,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
 
             for (int i =0;i<data.getProduct().getProduct_images().size();i++)
                 imageList.add(data.getProduct().getProduct_images().get(i).getImage());
+
 
             if (data.getProduct().getProduct_images().size()>0)
             {
@@ -184,7 +221,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
 //            binding.validity.setText(data.getRequested_at());
             binding.validityView.setVisibility(View.GONE);
             binding.validity.setVisibility(View.GONE);
-            binding.colorName.setText(data.getScrap_type_color().getColor_name());
+            binding.colorName.setText(data.getScrap_type_color());
             binding.quantity.setText(data.getQuantity() + " "+data.getQuantity_unit().getUnit_name());
             if (data.getWash_type().equals("0")) {
                 binding.washType.setText(getString(R.string.unwashed));
@@ -196,9 +233,21 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
                 binding.shortageView.setText(getString(R.string.moisture));
                 binding.shortagePercent.setText(data.getMoisture()+"%");
             }
+
+            if (data.getOrder_image().size()>0)
+            {
+                for (int i =0;i<data.getOrder_image().size();i++)
+                    imageList.add(data.getOrder_image().get(i).getImage());
+
+                binding.imageLayout.setVisibility(View.VISIBLE);
+                imageAdapter = new ImageAdapter(context,imageList);
+                binding.imageRecycler.setLayoutManager(new GridLayoutManager(context, 2));
+                binding.imageRecycler.setAdapter(imageAdapter);
+            }else {
+                binding.imageLayout.setVisibility(View.GONE);
+            }
             binding.application.setVisibility(View.GONE);
             binding.applicationView.setVisibility(View.GONE);
-            binding.imageLayout.setVisibility(View.GONE);
         }
     }
 
@@ -233,7 +282,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
         orderId = String.valueOf(data.getId());
         binding.scrapType.setText(data.getScrap_type().getScrap_type_name());
         binding.validity.setText(data.getValidity());
-        binding.colorName.setText(data.getScrap_type_color().getColor_name());
+        binding.colorName.setText(data.getScrap_color());
         if(data.getQuantity_unit()!=null)
         binding.quantity.setText(data.getAvailable_quantity()+" "+data.getQuantity_unit().getUnit_name());
 
@@ -277,6 +326,8 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
                     CommonUtils.alert(context,getString(R.string.enter_require_quantity));
                 else if (Integer.parseInt(binding.requredQuantity.getText().toString().trim())<=0)
                     CommonUtils.alert(context,getString(R.string.required_quantity_greater_than));
+                else if (address.equals(""))
+                    CommonUtils.alert(context,getString(R.string.delivery_address));
                 else
                     getOrderRequestAPI();
                 break;
@@ -293,6 +344,10 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
             case R.id.supportButton:
                 filterBottom();
                 break;
+            case R.id.locationView:
+                Intent intent = new Intent(context, MapActivity.class);
+                startActivityForResult(intent, 200);                break;
+
         }
     }
 
@@ -329,11 +384,16 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
     private void getOrderRequestAPI() {
         OrderRequest request = new OrderRequest();
         request.setProduct_id(productId);
+        request.setCredit(credit);
+        request.setLatitude(String.valueOf(lat));
+        request.setLongitude(String.valueOf(lon));
+        request.setAddress(address);
+        request.setCity(city);
+        request.setState(state);
+        request.setPincode(pinCode);
         if (!binding.requredQuantity.getText().toString().isEmpty()) {
             request.setRequired_quantity(Integer.parseInt(binding.requredQuantity.getText().toString()));
         }
-        request.setCredit(credit);
-
         new APIUtility().orderRequest(context, true, Preferences.getStringPreference(context, PrefEntity.TOKEN), request, new APIUtility.APIResponseListener<OrderRequestResponseWrapper>() {
             @Override
             public void onReceiveResponse(OrderRequestResponseWrapper response) {
@@ -354,5 +414,123 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
                 CommonUtils.alert(context,getString(R.string.somethingwentwrong));
             }
         });
+    }
+
+    public void requestPermission() {
+        Dexter.withContext(context)
+                .withPermissions(ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+                .withListener(new MultiplePermissionsListener() {
+                    @Override
+                    public void onPermissionsChecked(MultiplePermissionsReport report) {
+                        if (report.areAllPermissionsGranted()) {
+                            setCurrentLocation();
+                        } else {
+                            Intent intent = new Intent();
+                            intent.setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                            Uri uri = Uri.fromParts("package", context.getPackageName(), null);
+                            intent.setData(uri);
+                            CommonUtils.showDialog(context, getString(R.string.you_have_to_turn_location), intent);
+                        }
+                    }
+
+                    @Override
+                    public void onPermissionRationaleShouldBeShown(List<PermissionRequest> permissions, PermissionToken token) {
+                        token.continuePermissionRequest();
+                    }
+                }).withErrorListener(error -> CommonUtils.alert(context, getString(R.string.somethingwentwrong)))
+                .onSameThread()
+                .check();
+    }
+
+    private void setCurrentLocation() {
+        GPSTracker gpsTracker = new GPSTracker(context);
+        lat = gpsTracker.getLatitude();
+        lon = gpsTracker.getLongitude();
+        if (lat == 0 && lon == 0) {
+            gpsTracker.getLocation();
+            lat = gpsTracker.getLatitude();
+            lon = gpsTracker.getLongitude();
+        }
+        getAddress(lat, lon);
+    }
+
+    public void getAddress(double latitude, double lng) {
+        Geocoder geocoder = new Geocoder(context);
+        try {
+            List<Address> addresses = geocoder.getFromLocation(latitude, lng, 1);
+            Address obj = addresses.get(0);
+            address = obj.getAddressLine(0);
+            lat = obj.getLatitude();
+            lon = obj.getLongitude();
+            city = obj.getLocality();
+            state = obj.getAdminArea();
+            pinCode = obj.getPostalCode();
+            binding.locationView.setText(address);
+
+        } catch (IndexOutOfBoundsException e) {
+            e.printStackTrace();
+
+        }
+        catch (Exception e) {
+            Toast.makeText(this, e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 200) {
+            if (resultCode == RESULT_OK) {
+                if (data != null || data.getStringExtra("address") != null || data.getStringExtra("address").length() > 0) {
+                    binding.locationView.setText(data.getStringExtra("address"));
+                    lat = data.getDoubleExtra("lat", 0);
+                    lon = data.getDoubleExtra("lon", 0);
+                    city = data.getStringExtra("city");
+                    state = data.getStringExtra("state");
+                    pinCode = data.getStringExtra("pincode");
+                    address = data.getStringExtra("address");
+                }
+            }
+        }
+    }
+
+    @Override
+    public void onLocationChanged(@NonNull Location location) {
+        if (isInitial) {
+            lat = location.getLatitude();
+            lon = location.getLongitude();
+            Log.d("MY_Location3", new Gson().toJson(lat) + "--->" + lon);
+
+            Geocoder geocoder = new Geocoder(context);//gooole class can access google libarry
+            try {
+                List<Address> adr = geocoder.getFromLocation(location.getLatitude(), location.getLongitude(), 1);
+                isInitial = false;
+                address = adr.get(0).getAddressLine(0);
+                lat = adr.get(0).getLatitude();
+                lon = adr.get(0).getLongitude();
+                city = adr.get(0).getLocality();
+                state = adr.get(0).getAdminArea();
+                pinCode = adr.get(0).getPostalCode();
+                binding.locationView.setText(address);
+                LatLng latLng = new LatLng(lat, lon);
+
+            } catch (Exception e) {
+            }
+        }
+    }
+
+    @Override
+    public void onStatusChanged(String provider, int status, Bundle extras) {
+
+    }
+
+    @Override
+    public void onProviderEnabled(@NonNull String provider) {
+
+    }
+
+    @Override
+    public void onProviderDisabled(@NonNull String provider) {
+
     }
 }

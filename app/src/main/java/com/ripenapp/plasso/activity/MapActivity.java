@@ -247,9 +247,8 @@ public class MapActivity extends BaseActivity implements OnMapReadyCallback, Vie
             }
         } else
             CommonUtils.showToast(MapActivity.this, "Please enable Location");
-
-
     }
+
     private void moveCamera() {
         LatLng latLng = new LatLng(lat, lon);
         mMap.animateCamera(CameraUpdateFactory.newLatLng(latLng));

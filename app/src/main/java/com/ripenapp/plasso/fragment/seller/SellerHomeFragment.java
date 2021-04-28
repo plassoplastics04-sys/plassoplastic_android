@@ -198,34 +198,35 @@ public class SellerHomeFragment extends Fragment implements View.OnClickListener
             public void onReceiveResponse(SellerHomeResponseWrapper response) {
                 if (response!=null && response.getStatus()==200)
                 {
-                    binding.shimmerViewContainer.stopShimmer();
-                    binding.shimmerViewContainer.setVisibility(View.GONE);
-                    getAdminNumber();
-                    if (response.getData().getBanner().size()>0) {
-                        binding.bannerViewpager.setVisibility(View.VISIBLE);
-                        binding.indicatorBanner.setVisibility(View.VISIBLE);
-                        setBanner(response.getData().getBanner(), "banner");
-                    }else {
-                        binding.bannerViewpager.setVisibility(View.GONE);
-                        binding.indicatorBanner.setVisibility(View.GONE);
-                    }
+                    if (isAdded()) {
+                        binding.shimmerViewContainer.stopShimmer();
+                        binding.shimmerViewContainer.setVisibility(View.GONE);
+                        getAdminNumber();
+                        if (response.getData().getBanner().size() > 0) {
+                            binding.bannerViewpager.setVisibility(View.VISIBLE);
+                            binding.indicatorBanner.setVisibility(View.VISIBLE);
+                            setBanner(response.getData().getBanner(), "banner");
+                        } else {
+                            binding.bannerViewpager.setVisibility(View.GONE);
+                            binding.indicatorBanner.setVisibility(View.GONE);
+                        }
 
-                    if (response.getData().getAdvertisement().size()>0) {
-                        binding.addViewPager.setVisibility(View.VISIBLE);
-                        binding.indicatorAdd.setVisibility(View.VISIBLE);
-                        setBanner(response.getData().getAdvertisement(), "add");
-                    }else {
-                        binding.addViewPager.setVisibility(View.GONE);
-                        binding.indicatorAdd.setVisibility(View.GONE);
+                        if (response.getData().getAdvertisement().size() > 0) {
+                            binding.addViewPager.setVisibility(View.VISIBLE);
+                            binding.indicatorAdd.setVisibility(View.VISIBLE);
+                            setBanner(response.getData().getAdvertisement(), "add");
+                        } else {
+                            binding.addViewPager.setVisibility(View.GONE);
+                            binding.indicatorAdd.setVisibility(View.GONE);
+                        }
+                        if (response.getData().getRating().size() > 0) {
+                            binding.ratingLayout.setVisibility(View.VISIBLE);
+                            ratingAdapter = new RatingSellerAdapter(context, response.getData().getRating());
+                            binding.ratingRecycler.setLayoutManager(new LinearLayoutManager(context));
+                            binding.ratingRecycler.setAdapter(ratingAdapter);
+                        } else
+                            binding.ratingLayout.setVisibility(View.GONE);
                     }
-                    if (response.getData().getRating().size()>0)
-                    {
-                        binding.ratingLayout.setVisibility(View.VISIBLE);
-                        ratingAdapter = new RatingSellerAdapter(context,response.getData().getRating());
-                        binding.ratingRecycler.setLayoutManager(new LinearLayoutManager(context));
-                        binding.ratingRecycler.setAdapter(ratingAdapter);
-                    }else
-                        binding.ratingLayout.setVisibility(View.GONE);
                 }
             }
 
@@ -304,10 +305,14 @@ public class SellerHomeFragment extends Fragment implements View.OnClickListener
         new APIUtility().sellerTryAgain(context, false, Preferences.getStringPreference(context, PrefEntity.TOKEN), new APIUtility.APIResponseListener<TryAgainResponseWrapper>() {
             @Override
             public void onReceiveResponse(TryAgainResponseWrapper response) {
+                String deviceToken = Preferences.getStringPreference(context, PrefEntity.DEVICE_TOKEN);
+
                 if (response!=null && response.getStatus()==200) {
                     Toast.makeText(context, response.getMessage(), Toast.LENGTH_SHORT).show();
                     Preferences.removeAllPreference(context);
                     Preferences.removePreference(context, PrefEntity.IS_LOGIN);
+                    Preferences.setStringPreference(context,PrefEntity.DEVICE_TOKEN,deviceToken);
+
                     Intent intent = new Intent(context, SelectUserActivity.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     context.startActivity(intent);

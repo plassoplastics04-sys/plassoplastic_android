@@ -6,7 +6,7 @@ public class PurchaseRequest {
     @SerializedName("scrap_type_id")
     private int scrap_type_id;
     @SerializedName("scrap_type_color_id")
-    private int scrap_type_color_id;
+    private String scrap_type_color_id;
     @SerializedName("quantity")
     private String quantity;
     @SerializedName("quantity_unit_id")
@@ -19,6 +19,17 @@ public class PurchaseRequest {
     private String moisture;
     @SerializedName("shortage")
     private String shortage;
+    private String latitude;
+    @SerializedName("longitude")
+    private String longitude;
+    @SerializedName("city")
+    private String city;
+    @SerializedName("state")
+    private String state;
+    @SerializedName("address")
+    private String address;
+    @SerializedName("pincode")
+    private String pincode;
     @SerializedName("additional_information")
     private String additional_information;
 
@@ -30,11 +41,11 @@ public class PurchaseRequest {
         this.scrap_type_id = scrap_type_id;
     }
 
-    public int getScrap_type_color_id() {
+    public String getScrap_type_color_id() {
         return scrap_type_color_id;
     }
 
-    public void setScrap_type_color_id(int scrap_type_color_id) {
+    public void setScrap_type_color_id(String scrap_type_color_id) {
         this.scrap_type_color_id = scrap_type_color_id;
     }
 
@@ -92,5 +103,53 @@ public class PurchaseRequest {
 
     public void setAdditional_information(String additional_information) {
         this.additional_information = additional_information;
+    }
+
+    public String getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(String latitude) {
+        this.latitude = latitude;
+    }
+
+    public String getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(String longitude) {
+        this.longitude = longitude;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
+    public String getState() {
+        return state;
+    }
+
+    public void setState(String state) {
+        this.state = state;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public String getPincode() {
+        return pincode;
+    }
+
+    public void setPincode(String pincode) {
+        this.pincode = pincode;
     }
 }

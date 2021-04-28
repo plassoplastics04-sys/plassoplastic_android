@@ -87,7 +87,7 @@ public class OrderHistoryActivity extends BaseActivity implements View.OnClickLi
             productType = data.getProduct().getScrap_type().getScrap_type_name();
             binding.scrapType.setText(data.getProduct().getScrap_type().getScrap_type_name());
             binding.validity.setText(data.getRequested_at());
-            binding.colorName.setText(data.getProduct().getScrap_type_color().getColor_name());
+            binding.colorName.setText(data.getProduct().getScrap_type_color());
             binding.quantity.setText(data.getQuantity()+" "+data.getQuantity_unit().getUnit_name());
             if (data.getProduct().getWash_type()==0) {
                 binding.washType.setText(getString(R.string.unwashed));
@@ -104,7 +104,7 @@ public class OrderHistoryActivity extends BaseActivity implements View.OnClickLi
         }else {
             productType = data.getScrap_type().getScrap_type_name();
             binding.scrapType.setText(data.getScrap_type().getScrap_type_name());
-            binding.colorName.setText(data.getScrap_type_color().getColor_name());
+            binding.colorName.setText(data.getScrap_type_color());
             binding.quantity.setText(data.getQuantity()+" "+data.getQuantity_unit().getUnit_name());
             if (data.getWash_type().equals("0")) {
                 binding.washType.setText(getString(R.string.unwashed));
@@ -222,7 +222,10 @@ public class OrderHistoryActivity extends BaseActivity implements View.OnClickLi
         switch (view.getId())
         {
             case R.id.submitButton:
-                submitOrder();
+                if (binding.transactionRating.getRating()!=0||binding.qualityRating.getRating()!=0||binding.deliveryRating.getRating()!=0||binding.otherRating.getRating()!=0)
+                    submitOrder();
+                else
+                    Toast.makeText(context, "Please give any rating", Toast.LENGTH_SHORT).show();
                 break;
             case R.id.supportButton:
                 filterBottom();

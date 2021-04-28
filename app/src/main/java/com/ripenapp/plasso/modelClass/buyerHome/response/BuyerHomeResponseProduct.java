@@ -48,10 +48,11 @@ public class BuyerHomeResponseProduct {
     private String updated_at;
     @SerializedName("scrap_type")
     private BuyerHomeResponseScrab scrap_type;
-    @SerializedName("scrap_type_color")
-    private BuyerHomeResponseColor scrap_type_color;
+    @SerializedName("scrap_color")
+    private String scrap_color;
     @SerializedName("quantity_unit")
     private QuantityUnitResponse quantity_unit;
+
     public int getId() {
         return id;
     }
@@ -228,12 +229,12 @@ public class BuyerHomeResponseProduct {
         this.scrap_type = scrap_type;
     }
 
-    public BuyerHomeResponseColor getScrap_type_color() {
-        return scrap_type_color;
+    public String getScrap_color() {
+        return scrap_color;
     }
 
-    public void setScrap_type_color(BuyerHomeResponseColor scrap_type_color) {
-        this.scrap_type_color = scrap_type_color;
+    public void setScrap_color(String scrap_color) {
+        this.scrap_color = scrap_color;
     }
 
     public QuantityUnitResponse getQuantity_unit() {

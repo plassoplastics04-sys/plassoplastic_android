@@ -300,16 +300,18 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
             CommonUtils.alert(this, getString(R.string.enter_company_name));
         else if (businessType.equals("") || businessType.equals(getString(R.string.select_type_of_business)))
             CommonUtils.alert(this, getString(R.string.select_your_business_type));
-        else if (binding.panNumber.getText().toString().trim().isEmpty())
-            CommonUtils.alert(this, getString(R.string.enter_company_pan_no));
-        else if (binding.panNumber.getText().toString().length() != 10)
-            CommonUtils.alert(this, getString(R.string.pan_digit));
-        else if (!isPanValid)
-            CommonUtils.alert(this, getString(R.string.valid_pan));
-        else if (binding.gstNumber.getText().toString().trim().isEmpty())
-            CommonUtils.alert(this, getString(R.string.enter_gst_no));
-        else if (binding.gstNumber.getText().toString().length() != 15)
-            CommonUtils.alert(this, getString(R.string.gst_digit));
+        else if (!binding.panNumber.getText().toString().trim().isEmpty())
+        {
+            if (binding.panNumber.getText().toString().length() != 10)
+                CommonUtils.alert(this, getString(R.string.pan_digit));
+            else if (!isPanValid)
+                CommonUtils.alert(this, getString(R.string.valid_pan));
+        }
+        else if (!binding.gstNumber.getText().toString().trim().isEmpty())
+        {
+            if (binding.gstNumber.getText().toString().length() != 15)
+                CommonUtils.alert(this, getString(R.string.gst_digit));
+        }
         /*else if (!isGSTValid)
             CommonUtils.alert(this, getString(R.string.valid_gst));
         else if (!binding.companyName.getText().toString().equals(Preferences.getStringPreference(context,PrefEntity.COMPANY_NAME))) {
