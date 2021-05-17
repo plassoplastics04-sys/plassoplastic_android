@@ -200,11 +200,25 @@
                     </RelativeLayout>
                 </LinearLayout>
 
+                <EditText
+                    android:id="@+id/expectedPrice"
+                    style="@style/EditTextStyle"
+                    android:layout_below="@id/quantityAndUnitLayout"
+                    android:layout_marginTop="15sp"
+                    android:alpha="0.64"
+                    android:maxLines="1"
+                    android:textColorHint="@color/black"
+                    android:inputType="number"
+                    android:paddingHorizontal="16dp"
+                    android:maxLength="10"
+                    android:imeOptions="actionNext"
+                    android:hint="@string/expected_price" />
+
                 <RelativeLayout
                     android:id="@+id/washedLayout"
                     android:layout_width="match_parent"
                     android:layout_height="50dp"
-                    android:layout_below="@id/quantityAndUnitLayout"
+                    android:layout_below="@id/expectedPrice"
                     android:layout_marginTop="15sp"
                     android:layout_marginHorizontal="20dp"
                     android:background="@drawable/round_login">

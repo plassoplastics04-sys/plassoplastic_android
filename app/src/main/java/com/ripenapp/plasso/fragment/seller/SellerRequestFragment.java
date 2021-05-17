@@ -20,7 +20,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
-import android.widget.DatePicker;
 import android.widget.Toast;
 
 import com.google.android.material.tabs.TabLayout;
@@ -55,6 +54,7 @@ import com.ripenapp.plasso.utils.CommonUtils;
 import com.ripenapp.plasso.utils.ImageUtils;
 
 import java.io.File;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
@@ -514,6 +514,7 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
         builder.addFormDataPart("application",applicationId);
         builder.addFormDataPart("quantity",quantity);
         builder.addFormDataPart("quantity_unit_id",unitId);
+        builder.addFormDataPart("expected_price",binding.expectedPrice.getText().toString().trim());
         builder.addFormDataPart("wash_type",washedId);
         if (washedId.equals("0"))
             builder.addFormDataPart("shortage",shortage);
@@ -640,9 +641,10 @@ public class SellerRequestFragment extends Fragment implements View.OnClickListe
     private void setCondition(){
         conditionList.clear();
         conditionList.add(getString(R.string.condition_of_scrap));
-        conditionList.add(getString(R.string.good));
-        conditionList.add(getString(R.string.very_good));
-        conditionList.add(getString(R.string.average));
+        conditionList.add(getString(R.string.baled));
+        conditionList.add(getString(R.string.baled_from));
+        conditionList.add(getString(R.string.grinding_from));
+        conditionList.add(getString(R.string.granule));
 
         ArrayAdapter supAdapter = new ArrayAdapter(getActivity(),R.layout.spinner_item, conditionList);
         supAdapter.setDropDownViewResource(R.layout.spinner_item);

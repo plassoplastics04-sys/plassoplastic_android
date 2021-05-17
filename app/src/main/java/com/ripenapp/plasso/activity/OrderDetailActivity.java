@@ -95,7 +95,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
         locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 0, this);
 
         bottomSheetDialog = new BottomSheetDialog(context,R.style.SheetDialog);
-        if (getIntent().getStringExtra("id")!=null && !getIntent().getStringExtra("id").equals(""))
+       /* if (getIntent().getStringExtra("id")!=null && !getIntent().getStringExtra("id").equals(""))
             productId = getIntent().getStringExtra("id");
         type = getIntent().getStringExtra("type");
         creditStatus = Preferences.getStringPreference(context,PrefEntity.CREDIT_OPTTION);
@@ -114,12 +114,38 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
             binding.requestDetails.setVisibility(View.VISIBLE);
             binding.supportButton.setVisibility(View.VISIBLE);
             getRequestedOrderDetails(productId);
-        }
+        }*/
         binding.backButton.setOnClickListener(this);
         binding.requestButton.setOnClickListener(this);
         binding.creditCheck.setOnClickListener(this);
         binding.supportButton.setOnClickListener(this);
         binding.locationView.setOnClickListener(this);
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (getIntent().getStringExtra("id")!=null && !getIntent().getStringExtra("id").equals(""))
+            productId = getIntent().getStringExtra("id");
+
+        type = getIntent().getStringExtra("type");
+        creditStatus = Preferences.getStringPreference(context,PrefEntity.CREDIT_OPTTION);
+        if (type.equals("home")) {
+            if (creditStatus.equals("0"))
+                binding.creditCheck.setVisibility(View.GONE);
+            else
+                binding.creditCheck.setVisibility(View.VISIBLE);
+            binding.homeDetails.setVisibility(View.VISIBLE);
+            binding.requestDetails.setVisibility(View.GONE);
+            binding.supportButton.setVisibility(View.GONE);
+            getProductDetails(productId);
+            requestPermission();
+        }else {
+            binding.homeDetails.setVisibility(View.GONE);
+            binding.requestDetails.setVisibility(View.VISIBLE);
+            binding.supportButton.setVisibility(View.VISIBLE);
+            getRequestedOrderDetails(productId);
+        }
     }
 
     private void getRequestedOrderDetails(String productId) {
@@ -131,7 +157,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
             @Override
             public void onReceiveResponse(OrderStatusDetailResponseWrapper response) {
                 if (response!=null && response.getStatus()==200) {
-                    Log.i("TAG", "onReceiveResponse: "+new Gson().toJson(response));
+                    imageList.clear();
                     if (response.getData()!=null && response.getData().getQuantity()!=null)
                         setRequestedData(response.getData());
                     else {
@@ -199,7 +225,6 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
                 binding.shortagePercent.setText(data.getProduct().getMoisture()+"%");
             }
             binding.application.setText(data.getProduct().getApplication());
-
             for (int i =0;i<data.getProduct().getProduct_images().size();i++)
                 imageList.add(data.getProduct().getProduct_images().get(i).getImage());
 
@@ -258,6 +283,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
         new APIUtility().productDetails(context, true, Preferences.getStringPreference(context, PrefEntity.TOKEN), request, new APIUtility.APIResponseListener<ProductDetailResponseWrapper>() {
             @Override
             public void onReceiveResponse(ProductDetailResponseWrapper response) {
+                imageList.clear();
                 if (response!=null && response.getStatus()==200)
                     if (response.getData()!=null)
                         setData(response.getData());

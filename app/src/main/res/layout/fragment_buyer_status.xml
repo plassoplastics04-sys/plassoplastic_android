@@ -16,13 +16,13 @@
             android:layout_margin="20dp"/>
 
         <RelativeLayout
+            android:id="@+id/tabLayout"
             android:layout_width="match_parent"
             android:layout_height="45dp"
             android:layout_below="@id/heading"
-            android:background="@drawable/tab_round"
             android:layout_marginHorizontal="20dp"
-            android:padding="3dp"
-            android:id="@+id/tabLayout">
+            android:background="@drawable/tab_round"
+            android:padding="3dp">
 
             <com.google.android.material.tabs.TabLayout
                 android:id="@+id/tabs"

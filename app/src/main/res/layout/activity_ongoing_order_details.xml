@@ -71,6 +71,7 @@
                         android:background="@drawable/half_rectangle">
 
                         <TextView
+                            android:id="@+id/scrapTypeView"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_centerVertical="true"
@@ -88,6 +89,8 @@
                             android:layout_alignParentEnd="true"
                             android:layout_centerVertical="true"
                             android:layout_marginEnd="16dp"
+                            android:layout_toEndOf="@id/scrapTypeView"
+                            android:gravity="end"
                             android:fontFamily="@font/axiforma_semibold"
                             android:textColor="@color/black"
                             android:textSize="13sp" />
@@ -239,6 +242,8 @@
                         android:fontFamily="@font/axiforma_semibold"
                         android:layout_alignParentEnd="true"
                         android:layout_marginHorizontal="20dp"
+                        android:layout_toEndOf="@id/applicationView"
+                        android:gravity="end"
                         android:layout_marginTop="15sp"
                         android:textColor="@color/black"
                         android:textSize="13sp"/>

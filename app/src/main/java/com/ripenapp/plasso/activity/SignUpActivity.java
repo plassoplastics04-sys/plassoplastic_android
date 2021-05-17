@@ -69,8 +69,8 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
     private boolean isPanValid = false;
     private boolean isGSTValid = false;
     private ArrayList<MediaFile> doclist = new ArrayList<>();
-    public static String CLIENT_SECRET_KEY_FOR_GST_VERIFICATION = "ya4f66FrR0QoBmZ3YwQVhksepy52";
-    private String path = "";
+    public static String CLIENT_SECRET_KEY_FOR_GST_VERIFICATION = "Wyw3af2fKHUtbfFBziOyv4XZIVR2";
+    private String path = "",verifiedPan="",verifiedCompany="";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -155,9 +155,10 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
             public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
                 if (charSequence.toString().trim().length() == 15) {
                     if (CommonUtils.verifyGSTN(binding.gstNumber.getText().toString())) {
-//                        verifyGST(charSequence.toString());
+                        verifyGST(charSequence.toString());
                         binding.gstCheck.setImageResource(R.drawable.check);
-//                        binding.gstCheck.setImageResource(0);
+                        binding.gstCheck.setImageResource(0);
+                        new APIUtility().showDialog(context,true);
                     } else {
                         isGSTValid = false;
                         binding.gstNumber.setError("Invalid GST number. Ex: 12ABCDE1234F6Z7");
@@ -177,7 +178,7 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
     private void verifyGST(String gst) {
         GSTRequest gstRequest = new GSTRequest();
         gstRequest.setGstNo(gst);
-        gstRequest.setKey_secret(CLIENT_SECRET_KEY_FOR_GST_VERIFICATION);
+        gstRequest.setKey_secret(getString(R.string.gst_key));
         try {
             jsonObject = new JSONObject(new Gson().toJson(gstRequest));
         } catch (JSONException e) {
@@ -187,6 +188,7 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.POST, Constant.GST_URL, jsonObject, new Response.Listener<JSONObject>() {
             @Override
             public void onResponse(JSONObject response) {
+                new APIUtility().dismissDialog(true);
                 GSTResponseWrapper gstWrapper = new Gson().fromJson(response.toString(), GSTResponseWrapper.class);
                 if (gstWrapper.getError() != null) {
                     isGSTValid = false;
@@ -194,10 +196,10 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
                     binding.gstCheck.setImageResource(0);
                 } else {
                     isGSTValid = true;
-                    Log.i("TAG", "onResponse: " + new Gson().toJson(gstWrapper));
+//                    Log.i("TAG", "onResponse: " + new Gson().toJson(gstWrapper));
+                    verifiedCompany = gstWrapper.getTaxpayerInfo().getLgnm();
+                    verifiedPan = gstWrapper.getTaxpayerInfo().getPanNo();
                     binding.gstCheck.setImageResource(R.drawable.check);
-                    Preferences.setStringPreference(context, PrefEntity.PAN_NUMBER, gstWrapper.getTaxpayerInfo().getPanNo());
-                    Preferences.setStringPreference(context, PrefEntity.COMPANY_NAME, gstWrapper.getTaxpayerInfo().getLgnm());
                 }
             }
         }, error -> Log.i("TAG", "onErrorResponse: " + new Gson().toJson(error))) {
@@ -300,28 +302,27 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
             CommonUtils.alert(this, getString(R.string.enter_company_name));
         else if (businessType.equals("") || businessType.equals(getString(R.string.select_type_of_business)))
             CommonUtils.alert(this, getString(R.string.select_your_business_type));
-        else if (!binding.panNumber.getText().toString().trim().isEmpty())
-        {
-            if (binding.panNumber.getText().toString().length() != 10)
-                CommonUtils.alert(this, getString(R.string.pan_digit));
-            else if (!isPanValid)
-                CommonUtils.alert(this, getString(R.string.valid_pan));
-        }
-        else if (!binding.gstNumber.getText().toString().trim().isEmpty())
-        {
+
+        else if (!binding.gstNumber.getText().toString().trim().isEmpty()) {
             if (binding.gstNumber.getText().toString().length() != 15)
                 CommonUtils.alert(this, getString(R.string.gst_digit));
+            else if (!companyName.equals(verifiedCompany)) {
+                CommonUtils.alert(this, "This company name is not matching to your GSTN detail");
+                binding.companyName.requestFocus();
+            }
+            else if (!panNumber.equals(verifiedPan)) {
+                CommonUtils.alert(this, "This PAN number is not matching to your GSTN detail");
+                binding.panNumber.requestFocus();
+            }
+            else if (binding.emailAddress.getText().toString().trim().isEmpty())
+                CommonUtils.alert(this, getString(R.string.enter_email_address));
+            else if (!CommonUtils.isEmailValid(binding.emailAddress.getText().toString()))
+                CommonUtils.alert(this, getString(R.string.enter_valid_email_address));
+            else if (location.equals(""))
+                CommonUtils.alert(this, getString(R.string.select_address));
+            else
+                getSignUpAPI();
         }
-        /*else if (!isGSTValid)
-            CommonUtils.alert(this, getString(R.string.valid_gst));
-        else if (!binding.companyName.getText().toString().equals(Preferences.getStringPreference(context,PrefEntity.COMPANY_NAME))) {
-            CommonUtils.alert(this, "this company name is not matching to your GSTN detail");
-            binding.companyName.requestFocus();
-        }
-        else if (!binding.panNumber.getText().toString().equals(Preferences.getStringPreference(context,PrefEntity.PAN_NUMBER))) {
-            CommonUtils.alert(this, "this PAN number is not matching to your GSTN detail");
-            binding.panNumber.requestFocus();
-        }*/
         else if (binding.emailAddress.getText().toString().trim().isEmpty())
             CommonUtils.alert(this, getString(R.string.enter_email_address));
         else if (!CommonUtils.isEmailValid(binding.emailAddress.getText().toString()))

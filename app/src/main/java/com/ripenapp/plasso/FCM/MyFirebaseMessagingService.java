@@ -107,6 +107,7 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
         }*/
 
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        intent.putExtra("not","true");
         PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, intent,
                 PendingIntent.FLAG_ONE_SHOT);
         int notifyID = 1;

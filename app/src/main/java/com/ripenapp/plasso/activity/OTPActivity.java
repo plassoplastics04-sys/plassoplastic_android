@@ -28,7 +28,7 @@ import com.ripenapp.plasso.preferences.Preferences;
 import com.ripenapp.plasso.retrofit.APIUtility;
 import com.ripenapp.plasso.utils.CommonUtils;
 
-public class OTPActivity extends BaseActivity implements View.OnClickListener {
+public class OTPActivity extends BaseActivity implements View.OnClickListener, VerificationListener {
     ActivityOTPBinding binding;
     private String code = "", number = "";
     private Context context;
@@ -48,8 +48,8 @@ public class OTPActivity extends BaseActivity implements View.OnClickListener {
         Toast.makeText(this,getString(R.string.otp_sent_to), Toast.LENGTH_SHORT).show();
         code = getIntent().getStringExtra("code");
         number = getIntent().getStringExtra("number");
-//        sendOTPapi(number);
-//        SendOTP.getInstance().getTrigger().initiate();
+        sendOTPapi(number);
+        SendOTP.getInstance().getTrigger().initiate();
         timerResend();
         binding.mobNumber.setText("+" + code + " " + number);
         binding.backButton.setOnClickListener(this);
@@ -78,7 +78,7 @@ public class OTPActivity extends BaseActivity implements View.OnClickListener {
         });
     }
 
-    /*private void sendOTPapi(String number) {
+    private void sendOTPapi(String number) {
         new SendOTPConfigBuilder()
                 .setCountryCode(Integer.parseInt("+91"))
                 .setMobileNumber(number)
@@ -89,9 +89,9 @@ public class OTPActivity extends BaseActivity implements View.OnClickListener {
                 .setMessage("##OTP## is your new plasso verification code.")
                 .setOtpLength(4)
                 .setVerificationCallBack(this).build();
-    }*/
+    }
 
-    /*@Override
+    @Override
     public void onSendOtpResponse(SendOTPResponseCode sendOTPResponseCode, String s) {
         runOnUiThread(() -> {
             if (sendOTPResponseCode == SendOTPResponseCode.DIRECT_VERIFICATION_SUCCESSFUL_FOR_NUMBER || sendOTPResponseCode == SendOTPResponseCode.OTP_VERIFIED) {
@@ -106,7 +106,7 @@ public class OTPActivity extends BaseActivity implements View.OnClickListener {
                 CommonUtils.alert(context,getString(R.string.invalid_otp));
             }
         });
-    }*/
+    }
 
     private void getLoginAPI(String number) {
         LoginRequest request = new LoginRequest();
@@ -179,17 +179,17 @@ public class OTPActivity extends BaseActivity implements View.OnClickListener {
             case R.id.verifyButton:
                 if (binding.pinview.getText().toString().equals("") || binding.pinview.getText() == null)
                     CommonUtils.alert(context, getString(R.string.enter_otp));
-                else if (!binding.pinview.getText().toString().trim().equals("1234"))
-                    CommonUtils.alert(context,getString(R.string.enter_valid_otp));
+//                else if (!binding.pinview.getText().toString().trim().equals("1234"))
+//                    CommonUtils.alert(context,getString(R.string.enter_valid_otp));
                 else {
-                    /*SendOTP.getInstance().getTrigger().verify(binding.pinview.getText().toString());
-                    new APIUtility().showDialog(context,true);*/
-                    getLoginAPI(number);
+                    SendOTP.getInstance().getTrigger().verify(binding.pinview.getText().toString());
+                    new APIUtility().showDialog(context,true);
+//                    getLoginAPI(number);
                 }
                 break;
             case R.id.resend:
-//                SendOTP.getInstance().getTrigger().initiate();
-                getLoginAPI(number);
+                SendOTP.getInstance().getTrigger().initiate();
+//                getLoginAPI(number);
                 timerResend();
                 Toast.makeText(context, getString(R.string.otp_resend_success), Toast.LENGTH_SHORT).show();
                 break;
@@ -198,5 +198,10 @@ public class OTPActivity extends BaseActivity implements View.OnClickListener {
                 finish();
                 break;
         }
+    }
+
+    @Override
+    public void onPointerCaptureChanged(boolean hasCapture) {
+
     }
 }

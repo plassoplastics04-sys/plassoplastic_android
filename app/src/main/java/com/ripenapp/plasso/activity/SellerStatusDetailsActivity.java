@@ -291,7 +291,11 @@ public class SellerStatusDetailsActivity extends BaseActivity implements View.On
                 filterBottom();
                 break;
             case R.id.submitButton:
-                rateProduct();
+//                rateProduct();
+                if (binding.transactionRating.getRating()!=0||binding.qualityRating.getRating()!=0||binding.deliveryRating.getRating()!=0||binding.otherRating.getRating()!=0)
+                    rateProduct();
+                else
+                    Toast.makeText(context, "Please give any rating", Toast.LENGTH_SHORT).show();
                 break;
         }
     }
