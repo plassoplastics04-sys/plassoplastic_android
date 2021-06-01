@@ -37,8 +37,12 @@
         <activity
             android:name=".activity.InboxActivity"
             android:screenOrientation="portrait" />
-        <activity android:name=".activity.SellerStatusDetailsActivity" />
-        <activity android:name=".activity.OrderHistoryActivity" />
+        <activity
+            android:name=".activity.SellerStatusDetailsActivity"
+            android:screenOrientation="portrait"/>
+        <activity
+            android:name=".activity.OrderHistoryActivity"
+            android:screenOrientation="portrait"/>
         <activity
             android:name=".activity.VideoActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"

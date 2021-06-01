@@ -360,6 +360,7 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
         new APIUtility().signUp(context, true, requestBody, new APIUtility.APIResponseListener<SignUpResponseWrapper>() {
             @Override
             public void onReceiveResponse(SignUpResponseWrapper response) {
+                Log.i("TAG", "onReceiveResponse: "+new Gson().toJson(response));
                 if (response != null && response.getStatus() == 200) {
                     Preferences.setStringPreference(context, PrefEntity.TOKEN, "Bearer " + response.getData().getAccess_token());
                     Preferences.setStringPreference(context, PrefEntity.IS_LOGIN, "true");

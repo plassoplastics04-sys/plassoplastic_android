@@ -13,6 +13,8 @@ public class BuyerInboxData {
     private String scrap_type;
     @SerializedName("product_image")
     private BuyerInboxImage product_image;
+    @SerializedName("order_image")
+    private BuyerInboxImage order_image;
     @SerializedName("message")
     private String message;
     @SerializedName("message_date")
@@ -58,6 +60,14 @@ public class BuyerInboxData {
 
     public void setProduct_image(BuyerInboxImage product_image) {
         this.product_image = product_image;
+    }
+
+    public BuyerInboxImage getOrder_image() {
+        return order_image;
+    }
+
+    public void setOrder_image(BuyerInboxImage order_image) {
+        this.order_image = order_image;
     }
 
     public String getMessage() {

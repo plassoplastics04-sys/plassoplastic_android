@@ -62,7 +62,9 @@ public class AboutUsActivity extends AppCompatActivity {
                 {
                     if (response.getData().getContent()!=null) {
                         binding.updatedOn.setText(getString(R.string.last_updated_on) + " " + response.getData().getUpdated_on());
-                        binding.cmsText.setText(Html.fromHtml(Html.fromHtml(response.getData().getContent()).toString()));
+//                        binding.cmsText.setText(Html.fromHtml(Html.fromHtml(response.getData().getContent()).toString()));
+                        binding.webview.loadData(response.getData().getContent(),"text/html","UTF-8");
+
                     }
                 }
             }

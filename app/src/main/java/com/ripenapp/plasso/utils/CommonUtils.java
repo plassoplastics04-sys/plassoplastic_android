@@ -67,7 +67,6 @@ import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.activity.SelectUserActivity;
 import com.ripenapp.plasso.preferences.PrefEntity;
 import com.ripenapp.plasso.preferences.Preferences;
-import com.varunjohn1990.iosdialogs4android.IOSDialog;
 
 import org.joda.time.DateTime;
 import org.joda.time.format.DateTimeFormat;

@@ -4,7 +4,7 @@ import java.util.HashMap;
 
 
 public class APIServiceGenerator {
-    private static String BASE_URL = "http://13.235.176.85/plasso-plastic/";
+    private static String BASE_URL = "http://plasso.in";
     private static HashMap<String, String> headers = new HashMap<>();
 
     public static <S> S createService(Class<S> serviceClass) {

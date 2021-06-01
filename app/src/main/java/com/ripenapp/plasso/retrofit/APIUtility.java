@@ -79,7 +79,7 @@ import retrofit2.Response;
 
 public class APIUtility {
 
-    public static final String BASE_URL = "http://13.235.176.85/plasso-plastic/";
+    public static final String BASE_URL = "http://plasso.in/";
     private APIservice apIservice = null;
 
     private static final String TAG = "APIUtility";

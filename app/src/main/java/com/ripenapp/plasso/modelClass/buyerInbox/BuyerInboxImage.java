@@ -9,6 +9,8 @@ public class BuyerInboxImage {
     private String product_id;
     @SerializedName("image")
     private String image;
+    @SerializedName("order_id")
+    private String order_id;
     @SerializedName("created_at")
     private String created_at;
     @SerializedName("updated_at")
@@ -36,6 +38,14 @@ public class BuyerInboxImage {
 
     public void setImage(String image) {
         this.image = image;
+    }
+
+    public String getOrder_id() {
+        return order_id;
+    }
+
+    public void setOrder_id(String order_id) {
+        this.order_id = order_id;
     }
 
     public String getCreated_at() {

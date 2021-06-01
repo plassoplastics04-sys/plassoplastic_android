@@ -60,7 +60,9 @@ public class InboxAdapter extends RecyclerView.Adapter<InboxAdapter.ViewHolderCh
             holder.orderId.setText(context.getString(R.string.order_id_lowercase) + " " + buyerList.get(position).getOrder_id());
             holder.scrapType.setText(buyerList.get(position).getScrap_type());
             if (buyerList.get(position).getProduct_image()!= null && !buyerList.get(position).getProduct_image().getImage().equals(""))
-                Glide.with(context).load(buyerList.get(position).getProduct_image().getImage()).into(holder.image);
+                Glide.with(context).load(buyerList.get(position).getProduct_image().getImage()).placeholder(R.mipmap.placeholder).into(holder.image);
+            else if (buyerList.get(position).getOrder_image()!=null && !buyerList.get(position).getOrder_image().getImage().equals(""))
+                Glide.with(context).load(buyerList.get(position).getOrder_image().getImage()).placeholder(R.mipmap.placeholder).into(holder.image);
             else
                 Glide.with(context).load(R.mipmap.placeholder).into(holder.image);
             holder.date.setText(CommonUtils.formatDateToTodayYesterday(context, buyerList.get(position).getMessage_date()));
