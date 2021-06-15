@@ -45,7 +45,6 @@ public class SplashActivity extends BaseActivity implements InternetConnected.Ne
 
     private void startTimer() {
         loginAs = Preferences.getStringPreference(this,PrefEntity.LOGIN_AS);
-        Bundle extras = getIntent().getExtras();
 
         new Handler().postDelayed(() -> {
             if (Preferences.getStringPreference(SplashActivity.this, PrefEntity.IS_LOGIN).equals("true")) {

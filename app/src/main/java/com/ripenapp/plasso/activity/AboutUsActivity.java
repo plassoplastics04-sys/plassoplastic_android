@@ -5,8 +5,11 @@ import androidx.databinding.DataBindingUtil;
 
 import android.os.Bundle;
 import android.text.Html;
+import android.util.Base64;
 import android.util.Log;
 import android.view.View;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
 
 import com.google.gson.Gson;
 import com.ripenapp.plasso.R;
@@ -61,10 +64,8 @@ public class AboutUsActivity extends AppCompatActivity {
                 if (response!=null && response.getStatus()==200)
                 {
                     if (response.getData().getContent()!=null) {
-                        binding.updatedOn.setText(getString(R.string.last_updated_on) + " " + response.getData().getUpdated_on());
-//                        binding.cmsText.setText(Html.fromHtml(Html.fromHtml(response.getData().getContent()).toString()));
-                        binding.webview.loadData(response.getData().getContent(),"text/html","UTF-8");
-
+                        String base64version = Base64.encodeToString(response.getData().getContent().getBytes(), Base64.DEFAULT);
+                        binding.webview.loadData(base64version, "text/html; charset=UTF-8", "base64");
                     }
                 }
             }

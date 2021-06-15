@@ -1153,26 +1153,6 @@ public class CommonUtils {
     }
 
     public static void alert(Context context, String msg) {
-
-
-/*        new AlertDialog.Builder(context)
-                .setTitle(context.getResources().getString(R.string.app_name))
-                .setMessage(msg)
-                .setPositiveButton(context.getString(R.string.ok), new DialogInterface.OnClickListener() {
-                    public void onClick(DialogInterface dialog, int id) {
-
-                        dialog.cancel();
-                    }
-                }).show();*/
-
-       /* new IOSDialog.Builder(context)
-                .title(context.getString(R.string.app_name))
-                .message(msg)
-                .positiveButtonText(context.getString(R.string.ok))
-                .positiveClickListener(iosDialog -> iosDialog.dismiss())
-                .build()
-                .show();*/
-
         Dialog dialog = new Dialog(context);
         ((ViewGroup)dialog.getWindow().getDecorView()).getChildAt(0).startAnimation(AnimationUtils.loadAnimation(context,android.R.anim.fade_in));
         dialog.setCancelable(true);

@@ -25,11 +25,16 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Plasso"
         android:usesCleartextTraffic="true">
-        <activity android:name=".activity.UpdateProfileActivity" />
-        <activity android:name=".activity.ContactUsActivity" />
-        <activity android:name=".activity.ScrapTypeActivity" />
-        <activity android:name=".activity.FaqActivity" />
-        <activity android:name=".activity.AboutUsActivity" />
+        <activity android:name=".activity.UpdateProfileActivity"
+            android:screenOrientation="portrait"/>
+        <activity android:name=".activity.ContactUsActivity"
+            android:screenOrientation="portrait"/>
+        <activity android:name=".activity.ScrapTypeActivity"
+            android:screenOrientation="portrait"/>
+        <activity android:name=".activity.FaqActivity"
+            android:screenOrientation="portrait"/>
+        <activity android:name=".activity.AboutUsActivity"
+            android:screenOrientation="portrait"/>
         <activity
             android:name=".activity.ChatActivity"
             android:screenOrientation="portrait"

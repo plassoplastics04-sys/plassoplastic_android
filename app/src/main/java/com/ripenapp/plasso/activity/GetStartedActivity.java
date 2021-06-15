@@ -22,8 +22,6 @@ import java.util.List;
 public class GetStartedActivity extends BaseActivity implements View.OnClickListener {
     ActivityGetStartedBinding binding;
     private List<String> imageList = new ArrayList();
-    private Handler handler;
-    private int count;
     private GetStartedAdapter adapter;
 
     @Override
@@ -41,34 +39,6 @@ public class GetStartedActivity extends BaseActivity implements View.OnClickList
 
         adapter = new GetStartedAdapter(this, imageList);
         binding.viewPager.setAdapter(adapter);
-
-       /* handler = new Handler();
-        count = 0;
-        handler.postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                if (count == imageList.size() - 1) {
-                    count = 0;
-                    Glide.with(getApplicationContext()).load(getDrawable(R.drawable.half_red)).into(binding.red);
-                    Glide.with(getApplicationContext()).load(getDrawable(R.drawable.half_light_blue)).into(binding.blue);
-                }
-                else {
-                    count++;
-                    if (count==0) {
-                        Glide.with(getApplicationContext()).load(getDrawable(R.drawable.half_red)).into(binding.red);
-                        Glide.with(getApplicationContext()).load(getDrawable(R.drawable.half_light_blue)).into(binding.blue);
-                    }else if (count==1) {
-                        Glide.with(getApplicationContext()).load(getDrawable(R.drawable.half_light_blue)).into(binding.red);
-                        Glide.with(getApplicationContext()).load(getDrawable(R.drawable.half_red)).into(binding.blue);
-                    }else {
-                        Glide.with(getApplicationContext()).load(getDrawable(R.drawable.round_blue)).into(binding.red);
-                        Glide.with(getApplicationContext()).load(getDrawable(R.drawable.half_light_blue)).into(binding.blue);
-                    }
-                }
-                binding.viewPager.setCurrentItem(count, true);
-                handler.postDelayed(this, 3000);
-            }
-        }, 3000);*/
 
         binding.viewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
             @Override

@@ -22,6 +22,7 @@
             android:layout_below="@id/backButton"
             android:layout_centerHorizontal="true"
             android:fontFamily="@font/axiforma_bold"
+            android:visibility="gone"
             android:textColor="@color/black"
             android:textSize="24sp" />
 
@@ -32,12 +33,32 @@
             android:layout_below="@id/aboutUs"
             android:layout_centerHorizontal="true"
             android:alpha="0.69"
+            android:visibility="gone"
             android:layout_marginTop="5dp"
             android:fontFamily="@font/axiforma_regular"
             android:textColor="@color/black"
             android:textSize="13sp" />
 
-        <RelativeLayout
+        <ImageView
+            android:id="@+id/logo"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_centerHorizontal="true"
+            android:layout_marginBottom="10dp"
+            android:layout_below="@id/updatedOn"
+            android:visibility="gone"
+            android:src="@mipmap/logo_new" />
+
+        <WebView
+            android:id="@+id/webview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/logo"
+            android:overScrollMode="never"
+            android:layout_marginHorizontal="20sp"
+            android:scrollbars="none"/>
+
+       <!-- <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/updatedOn"
@@ -52,36 +73,16 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
 
-                <ImageView
-                    android:id="@+id/logo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="36dp"
-                    android:layout_centerHorizontal="true"
-                    android:layout_marginBottom="10dp"
-                    android:visibility="gone"
-                    android:src="@mipmap/logo_new" />
 
-                <TextView
-                    android:id="@+id/cmsText"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/logo"
-                    android:alpha="0.74"
-                    android:fontFamily="@font/axiforma_regular"
-                    android:letterSpacing="0.01"
-                    android:lineSpacingExtra="10dp"
-                    android:textAlignment="textStart"
-                    android:textColor="@color/black"
-                    android:textSize="13sp" />
 
-                <WebView
+                &lt;!&ndash;<WebView
                     android:id="@+id/webview"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/logo"
                     android:overScrollMode="never"
-                    android:scrollbars="none"/>
+                    android:scrollbars="none"/>&ndash;&gt;
             </RelativeLayout>
-        </RelativeLayout>
+        </RelativeLayout>-->
     </RelativeLayout>
 </layout>

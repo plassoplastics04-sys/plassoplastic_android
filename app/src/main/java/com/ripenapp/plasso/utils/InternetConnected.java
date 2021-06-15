@@ -1,5 +1,6 @@
 package com.ripenapp.plasso.utils;
 
+import android.app.Activity;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -18,7 +19,11 @@ public class InternetConnected extends BroadcastReceiver {
         boolean status = isNetworkAvailable(context);
         showLog("" + status);
         if (callback != null) {
-            callback.onNetworkChanged(status);
+            try {
+                callback.onNetworkChanged(status);
+            }catch (Exception ignored){
+
+            }
         }
     }
 
@@ -32,9 +37,10 @@ public class InternetConnected extends BroadcastReceiver {
 
     private boolean isNetworkAvailable(Context context) {
         try {
-            ConnectivityManager cm = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
-            NetworkInfo activeNetworkInfo = cm.getActiveNetworkInfo();
-            return (activeNetworkInfo != null && activeNetworkInfo.isConnectedOrConnecting());
+            ConnectivityManager cm =
+                    (ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE);
+            NetworkInfo networkInfo = cm.getActiveNetworkInfo();
+            return (networkInfo != null && networkInfo.isConnectedOrConnecting());
         } catch (NullPointerException e) {
             showLog(e.getLocalizedMessage());
             return false;

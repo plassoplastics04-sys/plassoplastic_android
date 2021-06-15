@@ -200,7 +200,10 @@ public class UpdateProfileActivity extends BaseActivity {
         builder.addFormDataPart("email",binding.emailAddress.getText().toString());
         builder.addFormDataPart("mobile_no",loginResponseData.getMobile_no());
         builder.addFormDataPart("company_name",binding.companyName.getText().toString());
-        builder.addFormDataPart("pan_no",loginResponseData.getPan_no());
+        if (loginResponseData.getPan_no()!=null)
+            builder.addFormDataPart("pan_no",loginResponseData.getPan_no());
+        else
+            builder.addFormDataPart("pan_no","");
         builder.addFormDataPart("gst_no",binding.gstNumber.getText().toString());
 
         if (path != null && !path.equals("")) {

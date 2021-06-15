@@ -293,8 +293,8 @@
                     android:drawablePadding="20sp"
                     android:gravity="center_vertical"
                     android:hint="@string/delivered_at"
-                    android:maxLines="1"
                     android:alpha="0.64"
+                    android:singleLine="true"
                     android:textColorHint="@color/black"
                     android:paddingHorizontal="16dp"
                     app:drawableEndCompat="@mipmap/location_pin" />
