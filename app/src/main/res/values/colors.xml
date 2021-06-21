@@ -23,4 +23,7 @@
     <color name="splashDarkBlue">#56ACE5</color>
     <color name="userTypeColor">#66D4BB</color>
     <color name="numberColorGray">#EEEEEE</color>
+    <color name="onboardingScreenColor">#EFEFEF</color>
+    <color name="onboardingTextColor">#9E9E9E</color>
+    <color name="indicator_color">#C8C8C8</color>
 </resources>

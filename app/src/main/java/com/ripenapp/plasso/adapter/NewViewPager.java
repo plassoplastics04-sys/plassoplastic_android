@@ -9,6 +9,7 @@ import androidx.annotation.Nullable;
 import androidx.viewpager.widget.ViewPager;
 
 public class NewViewPager extends ViewPager {
+    private Boolean disable = true;
     public NewViewPager(@NonNull Context context) {
         super(context);
     }
@@ -26,4 +27,9 @@ public class NewViewPager extends ViewPager {
             return false;
         }
     }
+
+   /* @Override
+    public boolean onTouchEvent(MotionEvent ev) {
+        return !disable && super.onTouchEvent(ev);
+    }*/
 }

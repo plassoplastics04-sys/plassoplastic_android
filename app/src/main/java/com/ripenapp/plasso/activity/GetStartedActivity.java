@@ -1,28 +1,27 @@
 package com.ripenapp.plasso.activity;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.databinding.DataBindingUtil;
-import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.Handler;
 import android.view.View;
 
 import com.bumptech.glide.Glide;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.adapter.GetStartedAdapter;
 import com.ripenapp.plasso.databinding.ActivityGetStartedBinding;
+import com.ripenapp.plasso.modelClass.OnboardingClass;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class GetStartedActivity extends BaseActivity implements View.OnClickListener {
     ActivityGetStartedBinding binding;
-    private List<String> imageList = new ArrayList();
+    private List<OnboardingClass> list = new ArrayList();
     private GetStartedAdapter adapter;
+    private Intent intent;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,12 +32,16 @@ public class GetStartedActivity extends BaseActivity implements View.OnClickList
     }
 
     private void setListener() {
-        imageList.add("https://i1.wp.com/biofriendlyplanet.com/wp-content/uploads/2019/08/Why-you-should-recycle-scrap-metal.jpg?fit=680%2C377&ssl=1");
-        imageList.add("https://c8.alamy.com/comp/2BTFMM3/scrap-metal-pile-junk-yard-waste-for-recycling-environment-2BTFMM3.jpg");
-        imageList.add("https://thumbs.dreamstime.com/z/metal-scrap-recycle-ecological-factory-environment-13974123.jpg");
+        list.add(new OnboardingClass(getString(R.string.create_account),getString(R.string.create_account_message),R.mipmap.create));
+        list.add(new OnboardingClass(getString(R.string.place_request),getString(R.string.request_message),R.mipmap.place_request));
+        list.add(new OnboardingClass(getString(R.string.get_support),getString(R.string.get_support_message),R.mipmap.get_support));
+        list.add(new OnboardingClass(getString(R.string.get_update),getString(R.string.update_message),R.mipmap.get_updates));
+        list.add(new OnboardingClass(getString(R.string.earn_reward),getString(R.string.earn_reward_message),R.mipmap.earn_rewards));
 
-        adapter = new GetStartedAdapter(this, imageList);
+        binding.viewPager.setPageMargin(50);
+        adapter = new GetStartedAdapter(this, list);
         binding.viewPager.setAdapter(adapter);
+        binding.pageIndicator.setViewPager(binding.viewPager);
 
         binding.viewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
             @Override
@@ -47,16 +50,7 @@ public class GetStartedActivity extends BaseActivity implements View.OnClickList
 
             @Override
             public void onPageSelected(int position) {
-                if (position==0) {
-                    Glide.with(getApplicationContext()).load(getDrawable(R.drawable.half_red)).into(binding.red);
-                    Glide.with(getApplicationContext()).load(getDrawable(R.drawable.half_light_blue)).into(binding.blue);
-                }else if (position==1) {
-                    Glide.with(getApplicationContext()).load(getDrawable(R.drawable.half_light_blue)).into(binding.red);
-                    Glide.with(getApplicationContext()).load(getDrawable(R.drawable.half_red)).into(binding.blue);
-                }else {
-                    Glide.with(getApplicationContext()).load(getDrawable(R.drawable.round_blue)).into(binding.red);
-                    Glide.with(getApplicationContext()).load(getDrawable(R.drawable.half_light_blue)).into(binding.blue);
-                }
+
             }
 
             @Override
@@ -64,22 +58,24 @@ public class GetStartedActivity extends BaseActivity implements View.OnClickList
 
             }
         });
-        binding.viewPager.setPageTransformer(false, new ViewPager.PageTransformer() {
-            @Override
-            public void transformPage(@NonNull View page, float position) {
-                page.setRotationY(position * -90);
-            }
-        });
-
-        binding.getStartedButton.setOnClickListener(this);
+        binding.skip.setOnClickListener(this);
+        binding.next.setOnClickListener(this);
     }
 
     @Override
     public void onClick(View view) {
         switch (view.getId()) {
-            case R.id.getStartedButton:
-                Intent intent = new Intent(this, SelectUserActivity.class);
+            case R.id.skip:
+                intent = new Intent(this, SelectUserActivity.class);
                 startActivity(intent);
+                break;
+            case R.id.next:
+                if (binding.viewPager.getCurrentItem() < list.size() - 1) {
+                    binding.viewPager.setCurrentItem(binding.viewPager.getCurrentItem() + 1, true);
+                } else {
+                    intent = new Intent(GetStartedActivity.this, SelectUserActivity.class);
+                    startActivity(intent);
+                }
                 break;
         }
     }
