@@ -213,9 +213,10 @@
     <string name="earn_reward">Earn Rewards</string>
     <string name="learn_more">Learn more</string>
     <string name="skip">Skip</string>
-    <string name="create_account_message">if you company requires plastic scrap, create a buyer account. If your company wants to sell plastic scrap to Plasso, create a seller account</string>
-    <string name="request_message">As a Seller, make Sale Requests. As a Buyer, select Scrap from the Marketplace or create a Custom Request.</string>
+    <string name="create_account_message">if your company requires plastic scrap, create a buyer account. If your company wants to sell plastic scrap to Plasso, create a seller account</string>
+    <string name="request_message">As a Seller, make Sale Requests. As a Buyer, select Scrap from the Marketplace or create Custom Requests.</string>
     <string name="get_support_message">Plasso will contact you to support your Request. From understanding to fulfilling your Request, Plasso will constantly be with you to get you the best price on the market.</string>
     <string name="update_message">From placement to completion, the App will continuously update you on the status of your Request.</string>
     <string name="earn_reward_message">Find great offers and incentives on the Plasso App. Build your rating and open exclusive rewards.</string>
+    <string name="gst_number_not_found">GST number not found</string>
 </resources>

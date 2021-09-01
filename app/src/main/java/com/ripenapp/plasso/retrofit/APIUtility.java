@@ -79,7 +79,8 @@ import retrofit2.Response;
 
 public class APIUtility {
 
-    public static final String BASE_URL = "https://plassobe.com/";
+    public static final String BASE_URL = "http://13.235.176.85/plasso-plastic/"; //Development
+//    public static final String BASE_URL = "https://plassobe.com/"; //LIVE
     private APIservice apIservice = null;
 
     private static final String TAG = "APIUtility";

@@ -32,13 +32,13 @@
         android:layout_height="wrap_content"
         android:layout_below="@id/heading"
         android:layout_marginHorizontal="12sp"
+        android:layout_marginTop="23dp"
         android:fontFamily="@font/axiforma_medium"
         android:lineSpacingExtra="12sp"
         android:text="@string/create_account_message"
-        android:layout_marginTop="23dp"
         android:textAlignment="center"
         android:textColor="@color/black"
-        android:alpha="0.7"
+        android:alpha="0.74"
         android:textSize="15sp" />
 
     <TextView

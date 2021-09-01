@@ -18,9 +18,10 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -30,11 +31,7 @@ import android.view.animation.AnimationUtils;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
-
-import com.google.android.gms.maps.CameraUpdateFactory;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
-import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.gson.Gson;
 import com.karumi.dexter.Dexter;
@@ -59,10 +56,8 @@ import com.ripenapp.plasso.retrofit.APIUtility;
 import com.ripenapp.plasso.utils.CommonUtils;
 import com.ripenapp.plasso.utils.GPSTracker;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 import static android.Manifest.permission.ACCESS_FINE_LOCATION;
 
@@ -72,7 +67,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
     private String productId = "", type = "", credit = "0", orderId = "", scrapType = "";
     private Context context;
     private ImageAdapter imageAdapter;
-    private String creditStatus = "", address = "", city = "", state = "", pinCode = "";
+    private String creditStatus = "", address = "", city = "", state = "", pinCode = "",unit ="";
     private BottomSheetDialog bottomSheetDialog;
     private boolean isInitial;
     private double lat = 0, lon = 0;
@@ -95,31 +90,13 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
         locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 0, 0, this);
 
         bottomSheetDialog = new BottomSheetDialog(context,R.style.SheetDialog);
-       /* if (getIntent().getStringExtra("id")!=null && !getIntent().getStringExtra("id").equals(""))
-            productId = getIntent().getStringExtra("id");
-        type = getIntent().getStringExtra("type");
-        creditStatus = Preferences.getStringPreference(context,PrefEntity.CREDIT_OPTTION);
-        if (type.equals("home")) {
-            if (creditStatus.equals("0"))
-                binding.creditCheck.setVisibility(View.GONE);
-            else
-                binding.creditCheck.setVisibility(View.VISIBLE);
-            binding.homeDetails.setVisibility(View.VISIBLE);
-            binding.requestDetails.setVisibility(View.GONE);
-            binding.supportButton.setVisibility(View.GONE);
-            getProductDetails(productId);
-            requestPermission();
-        }else {
-            binding.homeDetails.setVisibility(View.GONE);
-            binding.requestDetails.setVisibility(View.VISIBLE);
-            binding.supportButton.setVisibility(View.VISIBLE);
-            getRequestedOrderDetails(productId);
-        }*/
         binding.backButton.setOnClickListener(this);
         binding.requestButton.setOnClickListener(this);
         binding.creditCheck.setOnClickListener(this);
         binding.supportButton.setOnClickListener(this);
         binding.locationView.setOnClickListener(this);
+        requestPermission();
+
     }
 
     @Override
@@ -139,7 +116,6 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
             binding.requestDetails.setVisibility(View.GONE);
             binding.supportButton.setVisibility(View.GONE);
             getProductDetails(productId);
-            requestPermission();
         }else {
             binding.homeDetails.setVisibility(View.GONE);
             binding.requestDetails.setVisibility(View.VISIBLE);
@@ -243,7 +219,6 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
         }else {
             scrapType = data.getScrap_type().getScrap_type_name();
             binding.scrapType.setText(data.getScrap_type().getScrap_type_name());
-//            binding.validity.setText(data.getRequested_at());
             binding.validityView.setVisibility(View.GONE);
             binding.validity.setVisibility(View.GONE);
             binding.colorName.setText(data.getScrap_type_color());
@@ -288,8 +263,7 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
                     if (response.getData()!=null)
                         setData(response.getData());
                     else
-                        CommonUtils.alert(context,"Your product is already accepted");
-
+                        CommonUtils.alert(context,getString(R.string.your_product_already_accepted));
             }
 
             @Override
@@ -345,7 +319,6 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
         {
             case R.id.backButton:
                 onBackPressed();
-                finish();
                 break;
             case R.id.requestButton:
                 if(binding.requredQuantity.getText().toString().trim().isEmpty())
@@ -372,7 +345,8 @@ public class OrderDetailActivity extends BaseActivity implements View.OnClickLis
                 break;
             case R.id.locationView:
                 Intent intent = new Intent(context, MapActivity.class);
-                startActivityForResult(intent, 200);                break;
+                startActivityForResult(intent, 200);
+                break;
 
         }
     }

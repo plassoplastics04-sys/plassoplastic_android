@@ -1,14 +1,11 @@
 package com.ripenapp.plasso.activity;
 
-import androidx.annotation.NonNull;
 import androidx.databinding.DataBindingUtil;
 import androidx.viewpager.widget.ViewPager;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-
-import com.bumptech.glide.Glide;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.adapter.GetStartedAdapter;
 import com.ripenapp.plasso.databinding.ActivityGetStartedBinding;

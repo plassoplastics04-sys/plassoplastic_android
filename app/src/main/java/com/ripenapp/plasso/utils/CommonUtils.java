@@ -102,7 +102,7 @@ import java.util.regex.Pattern;
 
 public class CommonUtils {
 
-    public static int IMAGE_ADAPTER_REQUEST_CODE = 1, IMAGE_ADAPTER_REQUEST_CODE_CAMERA = 2;
+    public static int IMAGE_ADAPTER_REQUEST_CODE_CAMERA = 2;
     public static String cameraPhotoPath;
 
     /**
@@ -1126,7 +1126,7 @@ public class CommonUtils {
 
     public static String formatToYesterdayOrToday(String date) throws ParseException, java.text.ParseException {
         // Date dateTime = new SimpleDateFormat("EEE hh:mma MMM d, yyyy").parse(date);
-        DateFormat utcFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSX");
+        DateFormat utcFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SASS");
         utcFormat.setTimeZone(TimeZone.getTimeZone("IST"));
         DateFormat indianFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         utcFormat.setTimeZone(TimeZone.getTimeZone("Asia/Delhi"));
@@ -1281,7 +1281,7 @@ public class CommonUtils {
     }
 
     public static String convertTimeStampToDate(String date) {
-        SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSX");
+        SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SASS");
         SimpleDateFormat outputFormat = new SimpleDateFormat("dd MMM yyyy");
         Date dateTimeStamp = null;
         try {
@@ -1290,7 +1290,7 @@ public class CommonUtils {
             e.printStackTrace();
         }
         String formattedDate = outputFormat.format(dateTimeStamp);
-        System.out.println(formattedDate); // prints 10-04-2018
+        System.out.println(formattedDate); // prints 10 Aug 2018
 
         return formattedDate;
     }
@@ -1298,7 +1298,7 @@ public class CommonUtils {
     public static String convertTimeStampToTime(String date) {
 
 
-        SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSX");
+        SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SASS");
         SimpleDateFormat outputFormat = new SimpleDateFormat("hh:mm a");
         Date dateTimeStamp = null;
 

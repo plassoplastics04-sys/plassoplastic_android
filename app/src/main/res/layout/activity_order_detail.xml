@@ -319,10 +319,11 @@
                     <EditText
                         android:id="@+id/requredQuantity"
                         style="@style/EditTextStyle"
-                        android:inputType="number"
+                        android:hint="@string/enter_required_quantity_kg"
                         android:imeOptions="actionDone"
-                        android:paddingHorizontal="16dp"
-                        android:hint="@string/enter_required_quantity_kg" />
+                        android:inputType="number"
+                        android:maxLength="10"
+                        android:paddingHorizontal="16dp" />
 
                     <TextView
                         android:id="@+id/locationView"
@@ -332,7 +333,9 @@
                         android:drawablePadding="20sp"
                         android:gravity="center_vertical"
                         android:hint="@string/delivered_at"
+                        android:singleLine="true"
                         android:maxLines="1"
+                        android:ellipsize="end"
                         android:paddingHorizontal="16dp"
                         app:drawableEndCompat="@mipmap/location_pin" />
 

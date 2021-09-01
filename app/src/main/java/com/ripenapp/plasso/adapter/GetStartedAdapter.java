@@ -11,11 +11,8 @@ import androidx.annotation.NonNull;
 import androidx.viewpager.widget.PagerAdapter;
 
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.ripenapp.plasso.R;
-import com.ripenapp.plasso.databinding.ActivityGetStartedBinding;
 import com.ripenapp.plasso.modelClass.OnboardingClass;
-import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseBanner;
 import com.ripenapp.plasso.utils.CommonUtils;
 
 import java.util.List;

@@ -63,8 +63,8 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
     ActivitySignUpBinding binding;
     private List<String> businessList = new ArrayList<>();
     private Context context;
-    private String businessType = "", name = "", companyName = "", panNumber = "", gstNumber = "", email = "", location = "", lat = "", lon = "",
-            city = "", state = "", pincode = "", number = "";
+    private String businessType = "", name = "", companyName = "", panNumber = "", gstNumber = "", email = "",
+            location = "", lat = "", lon = "", city = "", state = "", pincode = "", number = "";
     private JSONObject jsonObject;
     private boolean isPanValid = false;
     private boolean isGSTValid = false;
@@ -97,7 +97,6 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
         ArrayAdapter typeAdapter = new ArrayAdapter(this, R.layout.spinner_item, businessList);
         typeAdapter.setDropDownViewResource(R.layout.spinner_item);
         binding.businessType.setAdapter(typeAdapter);
-
         binding.businessType.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
@@ -117,7 +116,6 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
 
             }
         });
-
         binding.panNumber.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
@@ -144,7 +142,6 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
             public void afterTextChanged(Editable editable) {
             }
         });
-
         binding.gstNumber.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
@@ -192,11 +189,10 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
                 GSTResponseWrapper gstWrapper = new Gson().fromJson(response.toString(), GSTResponseWrapper.class);
                 if (gstWrapper.getError() != null) {
                     isGSTValid = false;
-                    binding.gstNumber.setError("GST number not found");
+                    binding.gstNumber.setError(getString(R.string.gst_number_not_found));
                     binding.gstCheck.setImageResource(0);
                 } else {
                     isGSTValid = true;
-//                    Log.i("TAG", "onResponse: " + new Gson().toJson(gstWrapper));
                     verifiedCompany = gstWrapper.getTaxpayerInfo().getLgnm();
                     verifiedPan = gstWrapper.getTaxpayerInfo().getPanNo();
                     binding.gstCheck.setImageResource(R.drawable.check);
@@ -360,7 +356,6 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
         new APIUtility().signUp(context, true, requestBody, new APIUtility.APIResponseListener<SignUpResponseWrapper>() {
             @Override
             public void onReceiveResponse(SignUpResponseWrapper response) {
-                Log.i("TAG", "onReceiveResponse: "+new Gson().toJson(response));
                 if (response != null && response.getStatus() == 200) {
                     Preferences.setStringPreference(context, PrefEntity.TOKEN, "Bearer " + response.getData().getAccess_token());
                     Preferences.setStringPreference(context, PrefEntity.IS_LOGIN, "true");
@@ -399,16 +394,14 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == 200) {
-            if (resultCode == RESULT_OK) {
-                if (data != null || data.getStringExtra("address") != null || data.getStringExtra("address").length() > 0) {
-                    binding.locationView.setText(data.getStringExtra("address"));
-                    lat = String.valueOf(data.getDoubleExtra("lat", 0));
-                    lon = String.valueOf(data.getDoubleExtra("lon", 0));
-                    city = data.getStringExtra("city");
-                    state = data.getStringExtra("state");
-                    pincode = data.getStringExtra("pincode");
-                }
+        if (requestCode == 200 && resultCode == RESULT_OK) {
+            if (data != null || data.getStringExtra("address") != null || data.getStringExtra("address").length() > 0) {
+                binding.locationView.setText(data.getStringExtra("address"));
+                lat = String.valueOf(data.getDoubleExtra("lat", 0));
+                lon = String.valueOf(data.getDoubleExtra("lon", 0));
+                city = data.getStringExtra("city");
+                state = data.getStringExtra("state");
+                pincode = data.getStringExtra("pincode");
             }
         }
         if (requestCode == CUSTOM_REQUEST_CODE && resultCode == RESULT_OK && data != null) {

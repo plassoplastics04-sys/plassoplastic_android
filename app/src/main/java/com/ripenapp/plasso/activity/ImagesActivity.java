@@ -1,7 +1,6 @@
 package com.ripenapp.plasso.activity;
 
 import android.os.Bundle;
-import android.view.View;
 import android.view.WindowManager;
 
 import androidx.databinding.DataBindingUtil;
@@ -19,25 +18,19 @@ public class ImagesActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
-        getWindow().getDecorView().setSystemUiVisibility(View.GONE);
+        getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
         binding = DataBindingUtil.setContentView(this, R.layout.activity_images);
-        getid();
+        getId();
     }
 
-    private void getid() {
+    private void getId() {
         if (getIntent().getStringExtra("image") != null) {
             list.add(getIntent().getStringExtra("image"));
         } else {
             list = getIntent().getStringArrayListExtra("list");
         }
         setAdapter();
-        binding.imageback.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                onBackPressed();
-            }
-        });
+        binding.imageback.setOnClickListener(view -> onBackPressed());
     }
 
     private void setAdapter() {

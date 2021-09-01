@@ -7,14 +7,6 @@ import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
-import android.util.Log;
-import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
-import android.view.animation.Animation;
-import android.widget.EditText;
-import android.widget.Toast;
-
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.modelClass.appVersion.VersionResponseWrapper;
 import com.ripenapp.plasso.preferences.PrefEntity;
@@ -24,15 +16,10 @@ import com.ripenapp.plasso.utils.CommonUtils;
 import com.ripenapp.plasso.utils.Constant;
 import com.ripenapp.plasso.utils.InternetConnected;
 
-import java.text.DecimalFormat;
-import java.util.Map;
-
-import static android.view.animation.Animation.ABSOLUTE;
-
 public class SplashActivity extends BaseActivity implements InternetConnected.NetworkChangeCallback{
     private String loginAs="";
     private InternetConnected internetConnected;
-    private String packageName="com.ripenapp.plasso";
+    private final String packageName="com.ripenapp.plasso";
     private Context context;
 
     @Override
