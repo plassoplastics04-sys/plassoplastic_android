@@ -43,11 +43,6 @@ public class FilterHistoryAdapter extends RecyclerView.Adapter<FilterHistoryAdap
     public void onBindViewHolder(@NonNull ViewFilter holder, int position) {
         holder.filterItem.setText(filterList.get(position).getScrap_type_name());
 
-//        if (!isClicked&&categoryId.size()>0) {
-//            setAutoSelect(position);
-//        }
-
-
         if (filterList.get(position).isSelect()) {
             holder.filterItem.setBackgroundResource(R.drawable.round_8_green);
             holder.filterItem.setTextColor(ContextCompat.getColor(context,R.color.colorPrimary));
@@ -60,7 +55,6 @@ public class FilterHistoryAdapter extends RecyclerView.Adapter<FilterHistoryAdap
 
 
         holder.filterItem.setOnClickListener(v -> {
-
             clickListener.onItemCLickListener(String.valueOf(filterList.get(position).getId()));
             if (filterList.get(position).isSelect()) {
                 filterList.get(position).setSelect(false);
@@ -72,14 +66,6 @@ public class FilterHistoryAdapter extends RecyclerView.Adapter<FilterHistoryAdap
         });
     }
 
-   /* private void setAutoSelect(int position) {
-        for (int i=0;i<categoryId.size();i++){
-            if (categoryId.get(i).equals(String.valueOf(list.get(position).getId()))) {
-                list.get(position).setSelected(true);
-                //   holder.filterLayout.performClick();
-            }
-        }
-    }*/
     @Override
     public int getItemCount() {
         return filterList.size();

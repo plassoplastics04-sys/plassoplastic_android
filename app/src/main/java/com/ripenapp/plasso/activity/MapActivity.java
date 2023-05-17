@@ -312,4 +312,5 @@ public class MapActivity extends BaseActivity implements OnMapReadyCallback, Vie
                 break;
         }
     }
+    
 }

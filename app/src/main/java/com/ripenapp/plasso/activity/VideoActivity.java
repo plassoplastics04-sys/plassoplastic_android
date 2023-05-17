@@ -1,11 +1,10 @@
 package com.ripenapp.plasso.activity;
 
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.databinding.DataBindingUtil;
-
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
+
+import androidx.databinding.DataBindingUtil;
 
 import com.potyvideo.library.AndExoPlayerView;
 import com.ripenapp.plasso.R;
@@ -27,11 +26,6 @@ public class VideoActivity extends BaseActivity {
         AndExoPlayerView andExoPlayerView = findViewById(R.id.andExoPlayerView);
         andExoPlayerView.setSource(getIntent().getStringExtra("video"));
 
-        andExoPlayerView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                andExoPlayerView.pausePlayer();
-            }
-        });
+        andExoPlayerView.setOnClickListener(view -> andExoPlayerView.pausePlayer());
     }
 }

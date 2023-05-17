@@ -200,7 +200,7 @@ public class SignUpActivity extends BaseActivity implements View.OnClickListener
             }
         }, error -> Log.i("TAG", "onErrorResponse: " + new Gson().toJson(error))) {
             @Override
-            public Map<String, String> getHeaders() throws AuthFailureError {
+            public Map<String, String> getHeaders() {
                 Map<String, String> map = new HashMap<>();
                 map.put("Content-Type", "application/json");
                 return map;

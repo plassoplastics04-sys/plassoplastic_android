@@ -100,6 +100,7 @@
                         android:inputType="number"
                         android:maxLength="10"
                         android:maxLines="1"
+                        android:ellipsize="end"
                         android:layout_weight="1"
                         android:paddingHorizontal="20sp"
                         android:paddingVertical="15sp"

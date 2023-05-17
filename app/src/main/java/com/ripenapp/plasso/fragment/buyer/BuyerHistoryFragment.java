@@ -174,25 +174,19 @@ public class BuyerHistoryFragment extends Fragment {
         fromDate.setOnClickListener(view12 -> selectFromDate());
         toDate.setOnClickListener(view13 -> selectToDate());
 
-        FilterHistoryAdapter filterAdapter = new FilterHistoryAdapter(getActivity(), scrapData, new FilterHistoryAdapter.onItemClickListener() {
-            @Override
-            public void onItemCLickListener(String id) {
-                if (idList.contains(id)){
-                    idList.remove(id);
-                }else {
-                    idList.add(id);
-                }
+        FilterHistoryAdapter filterAdapter = new FilterHistoryAdapter(getActivity(), scrapData, id -> {
+            if (idList.contains(id)){
+                idList.remove(id);
+            }else {
+                idList.add(id);
             }
         });
         filterRecycler.setLayoutManager(new FlexboxLayoutManager(context));
         filterRecycler.setAdapter(filterAdapter);
-        apply.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view1) {
-                currentPage =1;
-                getRequestData();
-                bottomSheetDialog.dismiss();
-            }
+        apply.setOnClickListener(view1 -> {
+            currentPage =1;
+            getRequestData();
+            bottomSheetDialog.dismiss();
         });
     }
 

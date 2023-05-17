@@ -1109,10 +1109,10 @@ public class CommonUtils {
     }
 
     public static String formatDateToTodayYesterday(Context context,String date) {
-        org.joda.time.DateTime dateTime = DateTimeFormat.forPattern("dd MMM yyyy").parseDateTime(date);
-        org.joda.time.DateTime today = new org.joda.time.DateTime();
-        org.joda.time.DateTime yesterday = today.minusDays(1);
-        org.joda.time.DateTime twodaysago = today.minusDays(2);
+        DateTime dateTime = DateTimeFormat.forPattern("dd MMM yyyy").parseDateTime(date);
+        DateTime today = new DateTime();
+        DateTime yesterday = today.minusDays(1);
+        DateTime twodaysago = today.minusDays(2);
         DateTime tomorrow= today.minusDays(-1);
 
         if (dateTime.toLocalDate().equals(today.toLocalDate())) {
