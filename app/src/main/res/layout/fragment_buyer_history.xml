@@ -1,8 +1,19 @@
-<layout>
-    <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+        <import type="android.view.View"/>
+        <variable
+            name="data"
+            type="com.ripenapp.plasso.modelClass.orderStatusRequest.response.OrderStatusRequestDataList"/>
+
+
+    </data>
+
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@color/white"
         tools:context=".fragment.buyer.BuyerHistoryFragment">
 
         <RelativeLayout
@@ -15,10 +26,10 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/order_history"
-                android:textSize="24sp"
                 android:fontFamily="@font/axiforma_semibold"
-                android:textColor="@color/black"/>
+                android:text="@string/order_history"
+                android:textColor="@color/black"
+                android:textSize="24sp" />
 
             <ImageButton
                 android:id="@+id/filterButton"
@@ -38,7 +49,7 @@
             android:fontFamily="@font/axiforma_semibold"
             android:layout_below="@id/topLayout"
             android:layout_marginHorizontal="20dp"
-            android:id="@+id/lastSixMonth"/>
+            android:id="@+id/lastSixMonth" />
 
 
         <LinearLayout
@@ -47,24 +58,25 @@
             android:layout_below="@id/topLayout"
             android:orientation="vertical">
 
-        <com.facebook.shimmer.ShimmerFrameLayout
-            android:id="@+id/shimmer_view_container"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:orientation="vertical"
-            android:visibility="visible">
+            <com.facebook.shimmer.ShimmerFrameLayout
+                android:id="@+id/shimmer_view_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:orientation="vertical"
+                android:visibility="visible">
 
-            <include layout="@layout/shimmer_recylerview" />
+                <include layout="@layout/shimmer_recylerview" />
 
-        </com.facebook.shimmer.ShimmerFrameLayout>
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/historyRecycler"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:visibility="gone"
-            android:layoutAnimation="@anim/layout_animation_from_bottom"
-            android:layout_marginTop="10dp" />
+            </com.facebook.shimmer.ShimmerFrameLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/historyRecycler"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone"
+                android:layoutAnimation="@anim/layout_animation_from_bottom"
+                android:layout_marginTop="10dp" />
 
         </LinearLayout>
 
@@ -79,7 +91,7 @@
             <ImageView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@mipmap/nodata"/>
+                android:src="@mipmap/nodata" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -93,3 +105,4 @@
         </LinearLayout>
     </RelativeLayout>
 </layout>
+

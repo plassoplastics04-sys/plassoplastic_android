@@ -1,0 +1,711 @@
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white"
+        tools:context=".activity.sellerActivity.SellerItemDetailsActivity">
+
+        <RelativeLayout
+            android:id="@+id/idToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="10dp"
+            android:layout_marginTop="10dp">
+
+            <ImageButton
+                android:id="@+id/backButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:padding="10dp"
+                android:src="@mipmap/back" />
+
+            <TextView
+                android:id="@+id/idToolText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:fontFamily="@font/axiforma_semibold"
+                android:text="@string/item_details"
+                android:textColor="@color/black"
+                android:textSize="19dp" />
+        </RelativeLayout>
+
+        <ScrollView
+            android:id="@+id/idIsScrollView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@id/idRequestButton"
+            android:layout_below="@id/idToolbar">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:id="@+id/idItemDetailLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="20dp"
+                    android:background="@drawable/round_white16"
+                    android:elevation="5dp"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="5dp"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="20dp">
+
+                    <RelativeLayout
+                        android:id="@+id/idProductCodeLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/idProductCodeView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_marginVertical="10dp"
+                            android:layout_marginStart="16dp"
+                            android:alpha="0.64"
+                            android:fontFamily="@font/axiforma_medium"
+                            android:text="@string/product_code"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/idProductCode"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:layout_toEndOf="@id/idProductCodeView"
+                            android:fontFamily="@font/axiforma_semibold"
+                            android:gravity="end"
+                            android:text="@string/scrap_types"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+                    </RelativeLayout>
+
+
+                    <RelativeLayout
+                        android:id="@+id/idTopLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/idScrapTypeView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_marginVertical="10dp"
+                            android:layout_marginStart="16dp"
+                            android:alpha="0.64"
+                            android:fontFamily="@font/axiforma_medium"
+                            android:text="@string/type_of_scrap"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/idScrapType"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:layout_toEndOf="@id/idScrapTypeView"
+                            android:fontFamily="@font/axiforma_semibold"
+                            android:gravity="end"
+                            android:text="@string/scrap_types"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/idColorLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/idColorView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="10sp"
+                            android:alpha="0.64"
+                            android:fontFamily="@font/axiforma_medium"
+                            android:text="@string/colour_of_scrap"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/idColorName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:fontFamily="@font/axiforma_semibold"
+                            android:text="Red"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/idApplicationLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/idApplicationView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:alpha="0.64"
+                            android:fontFamily="@font/axiforma_medium"
+                            android:text="@string/application"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/idApplication"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:layout_toEndOf="@id/idApplicationView"
+                            android:fontFamily="@font/axiforma_semibold"
+                            android:gravity="end"
+                            android:text="Industrial"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/idFromLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="visible">
+
+                        <TextView
+                            android:id="@+id/idFrom"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:alpha="0.64"
+                            android:fontFamily="@font/axiforma_medium"
+                            android:text="@string/scrap_from"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/idScrapFrom"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:layout_toEndOf="@id/idFrom"
+                            android:fontFamily="@font/axiforma_semibold"
+                            android:gravity="end"
+                            android:text="Grinding"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/idWashedLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/idWashTypeView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:alpha="0.64"
+                            android:fontFamily="@font/axiforma_medium"
+                            android:text="@string/wash_status"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/idWashType"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:fontFamily="@font/axiforma_semibold"
+                            android:text="@string/washed"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/idShortageLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/idShortageView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:alpha="0.64"
+                            android:fontFamily="@font/axiforma_medium"
+                            android:text="@string/shortage"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/idShortage_percent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:fontFamily="@font/axiforma_semibold"
+                            android:text="50%"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/idSupplyLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="visible">
+
+                        <TextView
+                            android:id="@+id/idSupplyView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:alpha="0.64"
+                            android:fontFamily="@font/axiforma_medium"
+                            android:text="@string/supply"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/idSupply"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:fontFamily="@font/axiforma_semibold"
+                            android:text="One Time"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/idQuantityRequiredLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/idQuantityRequiredText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:alpha="0.64"
+                            android:fontFamily="@font/axiforma_medium"
+                            android:text="@string/quantity_required"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/idQuantity"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:fontFamily="@font/axiforma_semibold"
+                            android:text="1000 ton"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+                    </RelativeLayout>
+                    <RelativeLayout
+                        android:id="@+id/idReservedQuantityContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/idReservedQuantityText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:alpha="0.64"
+                            android:fontFamily="@font/axiforma_medium"
+                            android:text="@string/reserved_quantity"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/idReservedQuantity"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:fontFamily="@font/axiforma_semibold"
+                            android:text="1000"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+                    </RelativeLayout>
+
+
+                    <RelativeLayout
+                        android:id="@+id/idExpectedPriceLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/idExpectedPriceText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:alpha="0.64"
+                            android:fontFamily="@font/axiforma_medium"
+                            android:text="@string/expected_price"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/idExpectedPrice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:fontFamily="@font/axiforma_semibold"
+                            android:text="1000"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/idPriceLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/idPriceView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:alpha="0.64"
+                            android:fontFamily="@font/axiforma_medium"
+                            android:text="@string/your_price"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/idYourPrice"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginHorizontal="20dp"
+                            android:layout_marginTop="15sp"
+                            android:fontFamily="@font/axiforma_semibold"
+                            android:text="₹ 760.00"
+                            android:textColor="@color/black"
+                            android:textSize="13sp" />
+                    </RelativeLayout>
+                </LinearLayout>
+
+
+                <RelativeLayout
+                    android:id="@+id/idImageLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/idItemDetailLayout"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/round_selected"
+                    android:elevation="5dp">
+
+                    <TextView
+                        android:id="@+id/idSrapImage"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="15sp"
+                        android:fontFamily="@font/axiforma_semibold"
+                        android:text="@string/scrap_images"
+                        android:textColor="@color/black"
+                        android:textSize="15sp" />
+
+                    <View
+                        android:id="@+id/idView"
+                        android:layout_width="match_parent"
+                        android:layout_height="0.1dp"
+                        android:layout_below="@id/idSrapImage"
+                        android:layout_marginBottom="10dp"
+                        android:background="@color/textColor" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/idImageRecycler"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/idView"
+                        android:layout_marginVertical="5dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_marginTop="15sp"
+                        android:overScrollMode="never"
+                        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                        app:spanCount="2" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/idRequestDetails"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_below="@+id/idItemDetailLayout"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginVertical="10dp"
+                    android:background="@drawable/round_selected"
+                    android:elevation="4dp"
+                    android:padding="18dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_marginEnd="10dp"
+                        android:layout_toStartOf="@id/idGetRequestQuantity"
+                        android:alpha="0.64"
+                        android:fontFamily="@font/axiforma_medium"
+                        android:text="@string/required_quantity"
+                        android:textColor="@color/black"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/idGetRequestQuantity"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:fontFamily="@font/axiforma_semibold"
+                        android:textColor="@color/black"
+                        android:textSize="15sp" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/idHomeDetails"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/idImageLayout"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginBottom="20dp">
+
+                    <LinearLayout
+                        android:id="@+id/idRequireQuantityLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <RelativeLayout
+                            android:layout_width="0dp"
+                            android:layout_height="50dp"
+                            android:layout_weight="1"
+                            android:orientation="horizontal">
+
+                            <EditText
+                                android:id="@+id/idRequiredQuantity"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_toStartOf="@id/idQuantityUnit"
+                                android:alpha="0.64"
+                                android:background="@drawable/round_login"
+                                android:fontFamily="@font/axiforma_medium"
+                                android:hint="@string/quantity"
+                                android:imeOptions="actionDone"
+                                android:inputType="number"
+                                android:maxLength="10"
+                                android:paddingHorizontal="16dp"
+                                android:textColor="@color/black"
+                                android:textColorHint="@color/black"
+                                android:textSize="15sp" />
+
+                            <TextView
+                                android:id="@+id/idQuantityUnit"
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                android:layout_alignParentEnd="true"
+                                android:layout_marginStart="10dp"
+                                android:fontFamily="@font/axiforma_medium"
+                                android:gravity="center"
+                                android:text="Kg"
+                                android:textSize="15sp" />
+                        </RelativeLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="50dp"
+                            android:layout_marginStart="20dp"
+                            android:layout_weight="1">
+
+                            <EditText
+                                android:id="@+id/idPricePerUnit"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:alpha="0.64"
+                                android:background="@drawable/round_login"
+                                android:fontFamily="@font/axiforma_medium"
+                                android:gravity="center"
+                                android:hint="@string/your_price_unit"
+                                android:imeOptions="actionDone"
+                                android:inputType="number"
+                                android:maxLength="10"
+                                android:paddingHorizontal="16dp"
+                                android:textColor="@color/black"
+                                android:textColorHint="@color/black"
+                                android:textSize="15sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/idLocationView"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_below="@id/idRequireQuantityLayout"
+                        android:layout_marginTop="20dp"
+                        android:alpha="0.64"
+                        android:background="@drawable/round_login"
+                        android:drawablePadding="20sp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/axiforma_medium"
+                        android:gravity="center_vertical"
+                        android:hint="@string/location"
+                        android:maxLines="1"
+                        android:paddingHorizontal="16dp"
+                        android:singleLine="true"
+                        android:textColor="@color/black"
+                        android:textColorHint="@color/black"
+                        app:drawableEndCompat="@mipmap/location_pin" />
+
+                    <CheckBox
+                        android:id="@+id/idCreditCheck"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/idLocationView"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginTop="10dp"
+                        android:buttonTint="@color/colorPrimary"
+                        android:fontFamily="@font/axiforma_medium"
+                        android:paddingStart="10dp"
+                        android:text="@string/want_to_buy_credit"
+                        android:textColor="@color/buttonGrayColor"
+                        android:textSize="13sp"
+                        android:visibility="gone" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/imageLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/idHomeDetails"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginTop="15sp"
+                    android:layout_marginBottom="20dp"
+                    android:visibility="visible">
+
+                    <TextView
+                        android:id="@+id/uploadImageView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/axiforma_semibold"
+                        android:text="@string/upload_images_optional"
+                        android:textColor="@color/black"
+                        android:textSize="15sp" />
+
+                    <RelativeLayout
+                        android:id="@+id/addImageButton"
+                        android:layout_width="142dp"
+                        android:layout_height="75dp"
+                        android:layout_below="@id/uploadImageView"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/dotted_round"
+                        android:gravity="center">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerInParent="true"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/imageIcon"
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:src="@drawable/addimage" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/axiforma_regular"
+                                android:gravity="center"
+                                android:text="@string/add_photos"
+                                android:textSize="15sp" />
+                        </LinearLayout>
+
+                    </RelativeLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/imageRecycler"
+                        android:layout_width="match_parent"
+                        android:layout_height="75dp"
+                        android:layout_below="@id/uploadImageView"
+                        android:layout_marginStart="15sp"
+                        android:layout_marginTop="10dp"
+                        android:layout_toEndOf="@id/addImageButton"
+                        android:orientation="horizontal"
+                        tools:listitem="@layout/image_card" />
+                </RelativeLayout>
+
+            </RelativeLayout>
+        </ScrollView>
+
+        <Button
+            android:id="@+id/idRequestButton"
+            style="@style/ButtonStyle"
+            android:layout_alignParentBottom="true"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginBottom="10dp"
+            android:text="@string/request_now" />
+
+        <ImageButton
+            android:id="@+id/supportButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_alignParentBottom="true"
+            android:layout_marginBottom="40dp"
+            android:background="@android:color/transparent"
+            android:src="@mipmap/support"
+            android:visibility="gone" />
+    </RelativeLayout>
+</layout>

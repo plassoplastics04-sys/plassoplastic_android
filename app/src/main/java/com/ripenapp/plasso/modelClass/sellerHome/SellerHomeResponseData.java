@@ -2,8 +2,9 @@ package com.ripenapp.plasso.modelClass.sellerHome;
 
 import com.google.gson.annotations.SerializedName;
 import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseBanner;
-import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseRate;
 
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 public class SellerHomeResponseData {
@@ -15,6 +16,8 @@ public class SellerHomeResponseData {
     private List<SellerHomeRate> rating;
     @SerializedName("notification_count")
     private String notification_count;
+    @SerializedName("buyerRequestData")
+    private ArrayList<BuyerRequestData> buyerRequestDataList;
 
     public List<BuyerHomeResponseBanner> getBanner() {
         return banner;
@@ -46,5 +49,14 @@ public class SellerHomeResponseData {
 
     public void setNotification_count(String notification_count) {
         this.notification_count = notification_count;
+    }
+
+    public ArrayList<BuyerRequestData> getBuyerRequestDataList() {
+
+        return buyerRequestDataList;
+    }
+
+    public void setBuyerRequestDataList(ArrayList<BuyerRequestData> buyerRequestDataList) {
+        this.buyerRequestDataList = buyerRequestDataList;
     }
 }

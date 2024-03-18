@@ -4,23 +4,26 @@ import com.google.gson.annotations.SerializedName;
 
 public class OrderStatusDetailRequest {
     @SerializedName("order_status_type")
-    private int order_status_type;
-    @SerializedName("order_id")
-    private String order_id;
+    private String order_status_type;
 
-    public int getOrder_status_type() {
+    @SerializedName("request_id")
+    private String request_id;
+
+
+    public String getOrder_status_type() {
         return order_status_type;
     }
 
-    public void setOrder_status_type(int order_status_type) {
+    public void setOrder_status_type(String order_status_type) {
         this.order_status_type = order_status_type;
     }
 
-    public String getOrder_id() {
-        return order_id;
+
+    public String getRequest_id() {
+        return request_id;
     }
 
-    public void setOrder_id(String order_id) {
-        this.order_id = order_id;
+    public void setRequest_id(String request_id) {
+        this.request_id = request_id;
     }
 }

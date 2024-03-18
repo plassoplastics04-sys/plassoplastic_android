@@ -1,6 +1,9 @@
 package com.ripenapp.plasso.modelClass.orderStatusRequest.response;
 
 import com.google.gson.annotations.SerializedName;
+import com.ripenapp.plasso.modelClass.productDetails.response.ProductDetailResponseImage;
+
+import java.util.List;
 
 public class OrderStatusRequestProduct {
    @SerializedName("id")
@@ -51,6 +54,8 @@ public class OrderStatusRequestProduct {
    private OrderStatusRequestScrapType scrap_type;
    @SerializedName("scrap_color")
    private String scrap_type_color;
+   @SerializedName("product_images")
+   private List<ProductDetailResponseImage> product_images;
 
     public int getId() {
         return id;
@@ -242,5 +247,13 @@ public class OrderStatusRequestProduct {
 
     public void setScrap_type_color(String scrap_type_color) {
         this.scrap_type_color = scrap_type_color;
+    }
+
+    public List<ProductDetailResponseImage> getProduct_images() {
+        return product_images;
+    }
+
+    public void setProduct_images(List<ProductDetailResponseImage> product_images) {
+        this.product_images = product_images;
     }
 }

@@ -7,6 +7,8 @@ public class OrderRequest {
     private String product_id;
     @SerializedName("required_quantity")
     private int required_quantity;
+    @SerializedName("expected_price")
+    private String expected_price;
     @SerializedName("credit")
     private String credit;
     @SerializedName("latitude")
@@ -88,6 +90,14 @@ public class OrderRequest {
 
     public String getPincode() {
         return pincode;
+    }
+
+    public String getExpected_price() {
+        return expected_price;
+    }
+
+    public void setExpected_price(String expected_price) {
+        this.expected_price = expected_price;
     }
 
     public void setPincode(String pincode) {

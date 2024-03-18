@@ -1,24 +1,25 @@
 <layout>
+
     <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:background="@color/black">
+        android:background="@color/black"
+        android:orientation="vertical">
 
-        <com.ripenapp.plasso.adapter.NewViewPager
+        <com.ripenapp.plasso.adapter.commonAdapter.NewViewPager
+            android:id="@+id/viewPager"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:id="@+id/viewPager"/>
+            android:layout_height="match_parent" />
 
         <ImageView
             android:id="@+id/imageback"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:src="@mipmap/right_arrow"
             android:layout_alignParentTop="true"
             android:layout_marginTop="30dp"
-            android:padding="20dp"/>
+            android:padding="20dp"
+            android:src="@mipmap/right_arrow" />
     </RelativeLayout>
 
 </layout>

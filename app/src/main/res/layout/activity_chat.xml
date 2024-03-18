@@ -1,26 +1,27 @@
-<layout>
-    <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/userTypeColor"
-        tools:context=".activity.ChatActivity">
+        tools:context=".activity.commonActivity.ChatActivity">
 
         <RelativeLayout
+            android:id="@+id/topLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:id="@+id/topLayout">
+            android:layout_marginTop="20dp">
 
             <ImageButton
+                android:id="@+id/backButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@mipmap/right_arrow"
                 android:layout_marginStart="10dp"
                 android:background="@android:color/transparent"
-                android:id="@+id/backButton"
-                android:padding="10dp"/>
+                android:padding="10dp"
+                android:src="@mipmap/right_arrow" />
 
             <TextView
                 android:id="@+id/scrapType"
@@ -36,12 +37,11 @@
                 android:id="@+id/orderId"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_centerHorizontal="true"
-                android:layout_centerVertical="true"
+                android:layout_below="@id/scrapType"
+                android:layout_centerInParent="true"
                 android:fontFamily="@font/axiforma_regular"
                 android:text="Order Id : 2563263"
                 android:textColor="@color/white"
-                android:layout_below="@id/scrapType"
                 android:textSize="12sp" />
         </RelativeLayout>
 
@@ -57,26 +57,26 @@
                 android:id="@+id/chatRecycler"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                tools:listitem="@layout/chat_card"
                 android:layout_above="@id/view"
                 android:layout_marginTop="2dp"
                 android:layout_marginBottom="3dp"
+                android:overScrollMode="never"
                 android:paddingBottom="5dp"
-                android:overScrollMode="never" />
+                tools:listitem="@layout/chat_card" />
 
             <View
                 android:id="@+id/view"
                 android:layout_width="match_parent"
                 android:layout_height="0.5dp"
                 android:layout_above="@id/sendLayout"
-                android:background="@color/filterViewColor"/>
+                android:background="@color/filterViewColor" />
 
             <RelativeLayout
+                android:id="@+id/sendLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:id="@+id/sendLayout"
-                android:layout_margin="10dp"
-                android:layout_alignParentBottom="true">
+                android:layout_alignParentBottom="true"
+                android:layout_margin="10dp">
 
                 <EditText
                     android:id="@+id/message"
@@ -100,8 +100,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
-                    android:layout_marginTop="10dp"
                     android:layout_centerVertical="true"
+                    android:layout_marginTop="10dp"
                     android:background="@android:color/transparent"
                     android:src="@mipmap/send" />
             </RelativeLayout>

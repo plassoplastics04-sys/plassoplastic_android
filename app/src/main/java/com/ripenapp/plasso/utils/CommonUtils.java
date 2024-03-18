@@ -31,6 +31,7 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.StrictMode;
 import android.provider.MediaStore;
+import android.provider.Settings;
 import android.telephony.TelephonyManager;
 import android.text.TextUtils;
 import android.text.format.DateUtils;
@@ -44,7 +45,6 @@ import android.view.ViewGroup;
 import android.view.animation.AnimationUtils;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.DatePicker;
-import android.widget.EditText;
 import android.widget.GridView;
 import android.widget.ListAdapter;
 import android.widget.TextView;
@@ -55,6 +55,7 @@ import androidx.annotation.RequiresApi;
 import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
 
 import com.karumi.dexter.Dexter;
 import com.karumi.dexter.MultiplePermissionsReport;
@@ -64,15 +65,18 @@ import com.karumi.dexter.listener.PermissionRequest;
 import com.karumi.dexter.listener.PermissionRequestErrorListener;
 import com.karumi.dexter.listener.multi.MultiplePermissionsListener;
 import com.ripenapp.plasso.R;
-import com.ripenapp.plasso.activity.SelectUserActivity;
+import com.ripenapp.plasso.activity.buyerActivity.BuyerDashboardActivity;
+import com.ripenapp.plasso.activity.commonActivity.SelectUserActivity;
+import com.ripenapp.plasso.activity.sellerActivity.SellerDashboardActivity;
+import com.ripenapp.plasso.activity.sellerActivity.SellerItemDetailsActivity;
 import com.ripenapp.plasso.preferences.PrefEntity;
 import com.ripenapp.plasso.preferences.Preferences;
 
 import org.joda.time.DateTime;
 import org.joda.time.format.DateTimeFormat;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -84,7 +88,6 @@ import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 import java.sql.Timestamp;
 import java.text.DateFormat;
-import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
@@ -102,7 +105,7 @@ import java.util.regex.Pattern;
 
 public class CommonUtils {
 
-    public static int IMAGE_ADAPTER_REQUEST_CODE_CAMERA = 2;
+    public static int IMAGE_ADAPTER_REQUEST_CODE = 1, IMAGE_ADAPTER_REQUEST_CODE_CAMERA = 2;
     public static String cameraPhotoPath;
 
     /**
@@ -164,7 +167,7 @@ public class CommonUtils {
         return false;
     }
 
-    public static boolean verifyPAN(String panNumber){
+    public static boolean verifyPAN(String panNumber) {
         Pattern pattern = Pattern.compile("[A-Z]{5}[0-9]{4}[A-Z]{1}");
         boolean status = false;
         Matcher matcher = pattern.matcher(panNumber);
@@ -174,7 +177,7 @@ public class CommonUtils {
         return status;
     }
 
-    public static boolean verifyGSTN(String panNumber){
+    public static boolean verifyGSTN(String panNumber) {
         Pattern pattern = Pattern.compile("[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}");
         boolean status = false;
         Matcher matcher = pattern.matcher(panNumber);
@@ -183,6 +186,7 @@ public class CommonUtils {
         }
         return status;
     }
+
     public static void log(String tag, String msg) {
         if (Constant.isDebug) {
             Log.d(tag, msg);
@@ -209,21 +213,22 @@ public class CommonUtils {
         }
     }
 
-    public static String formatedNumber(String num){
-        String temp ="";
+    public static String formatedNumber(String num) {
+        String temp = "";
         //Removing extra '0's
-        while(num.substring(0,1).equals("0") && num.length()>1) {
+        while (num.substring(0, 1).equals("0") && num.length() > 1) {
             num = num.substring(1);
         }
         //Returning if it is 3 or less than 3 digits number.
-        if(num.length()<=3){
+        if (num.length() <= 3) {
             return num;
 
         }
         //If it is an odd number then ',' will start after first digit(Ex: 1,23,456.00)
-        else if(num.length()%2 !=0) {
+        else if (num.length() % 2 != 0) {
             temp = num.substring(0, 2);
-            num = num.substring(2);}
+            num = num.substring(2);
+        }
         //If it is an even number then ',' will start after first 2 digits(Ex: 12,34,567.00)
         else {
             temp = num.substring(0, 1);
@@ -234,52 +239,58 @@ public class CommonUtils {
             num = num.substring(2);
 
         }
-        return temp+","+num;
+        return temp + "," + num;
     }
 
 
-/*
-    public static String numberConversion(final Context context, String number) {
-        String result="",sign ="";
-        double value;
-        if(Double.parseDouble(number)>1000 && Double.parseDouble(number)<100000) {
-            result = String.valueOf(Double.parseDouble(number)/1000);
-            sign =context.getString(R.string.thousand);
-        } else if(Double.parseDouble(number)>=100000 && Double.parseDouble(number)<1000000){
-            result = String.valueOf(Double.parseDouble(number)/100000);
-            sign =context.getString(R.string.lakh);
-        }else if(Double.parseDouble(number)>=1000000 && Double.parseDouble(number)<1000000000) {
-            result = String.valueOf(Double.parseDouble(number)/1000000);
-            sign =context.getString(R.string.million);
-        }else if(Double.parseDouble(number)>=1000000000) {
-            result = String.valueOf(Double.parseDouble(number)/1000000000);
-            sign =context.getString(R.string.billion);
-        }else {
-            result = number;
-            sign ="";
+    /*
+        public static String numberConversion(final Context context, String number) {
+            String result="",sign ="";
+            double value;
+            if(Double.parseDouble(number)>1000 && Double.parseDouble(number)<100000) {
+                result = String.valueOf(Double.parseDouble(number)/1000);
+                sign =context.getString(R.string.thousand);
+            } else if(Double.parseDouble(number)>=100000 && Double.parseDouble(number)<1000000){
+                result = String.valueOf(Double.parseDouble(number)/100000);
+                sign =context.getString(R.string.lakh);
+            }else if(Double.parseDouble(number)>=1000000 && Double.parseDouble(number)<1000000000) {
+                result = String.valueOf(Double.parseDouble(number)/1000000);
+                sign =context.getString(R.string.million);
+            }else if(Double.parseDouble(number)>=1000000000) {
+                result = String.valueOf(Double.parseDouble(number)/1000000000);
+                sign =context.getString(R.string.billion);
+            }else {
+                result = number;
+                sign ="";
+            }
+            value = Double.parseDouble(result);
+            DecimalFormat dec = new DecimalFormat("#0.00");
+            return dec.format(value)+sign;
         }
-        value = Double.parseDouble(result);
-        DecimalFormat dec = new DecimalFormat("#0.00");
-        return dec.format(value)+sign;
-    }
-*/
-    public static void requestMultiplePermissions(final Context context, String[] permissions) {
-        Dexter.withContext((Activity) context)
+    */
+    public static boolean requestMultiplePermissions(final Context context, String[] permissions) {
+        final boolean[] isAlllowed = new boolean[1];
+        Dexter.withContext(context)
                 .withPermissions(permissions)
                 .withListener(new MultiplePermissionsListener() {
                     @Override
                     public void onPermissionsChecked(MultiplePermissionsReport report) {
-
+                        isAlllowed[0] = true;
                         // check if all permissions are granted
                         if (!report.areAllPermissionsGranted()) {
-                            Toast.makeText(context, "Please allow All Permissions", Toast.LENGTH_LONG).show();
-                            requestMultiplePermissions(context, permissions);
+                            // Toast.makeText(context, "Please allow All Permissions", Toast.LENGTH_LONG).show();
+                            //requestMultiplePermissions(context, permissions);
+                            /*isAlllowed[0] = false;*/
+                            Intent intent = new Intent();
+                            intent.setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                            Uri uri = Uri.fromParts("package", "com.ripenapp.plasso", null);
+                            intent.setData(uri);
+                            CommonUtils.showDialog(context, "Please allow permission", intent);
                         }
-
 
                         // check for permanent denial of any permission
                         if (report.isAnyPermissionPermanentlyDenied()) {
-                            // show alert dialog navigating to Settings
+
 
                         }
                     }
@@ -294,6 +305,8 @@ public class CommonUtils {
                 Toast.makeText(context.getApplicationContext(), "Some Error! ", Toast.LENGTH_SHORT).show();
             }
         }).onSameThread().check();
+
+        return isAlllowed[0];
     }
 
 
@@ -532,7 +545,7 @@ public class CommonUtils {
         return matcher.matches();
     }
 
-    public static boolean isMobileValid(String number){
+    public static boolean isMobileValid(String number) {
         Pattern p = Pattern.compile("[6-9][0-9]{9}");
         Matcher m = p.matcher(number);
         return (m.find() && m.group().equals(number));
@@ -548,6 +561,7 @@ public class CommonUtils {
         }
         return true;
     }
+
 
     public static String MillisecondsToDate(long millis) {
         String returnTime;
@@ -703,21 +717,21 @@ public class CommonUtils {
 
     }
 
-    public static double roundTwoDecimals(double d){
-     return d;
+    public static double roundTwoDecimals(double d) {
+        return d;
     }
+
     public static int timeDiff(String time) {
         int min = 0;
         try {
 
-        }
-        catch (Exception e){
+        } catch (Exception e) {
 
         }
-        return  10;
+        return 10;
     }
 
-     public static String getRelativeDate(String date) {
+    public static String getRelativeDate(String date) {
 
         Calendar future = Calendar.getInstance();
         String relativeDate = "";
@@ -1015,7 +1029,6 @@ public class CommonUtils {
     }
 
 
-
     public static void datePicker(Context context, final CalenderResponseListener<Object> finalListener) {
 
         int mYear, mMonth, mDay;
@@ -1108,17 +1121,19 @@ public class CommonUtils {
 
     }
 
-    public static String formatDateToTodayYesterday(Context context,String date) {
-        DateTime dateTime = DateTimeFormat.forPattern("dd MMM yyyy").parseDateTime(date);
-        DateTime today = new DateTime();
-        DateTime yesterday = today.minusDays(1);
-        DateTime twodaysago = today.minusDays(2);
-        DateTime tomorrow= today.minusDays(-1);
+    public static String formatDateToTodayYesterday(String date) {
+        org.joda.time.DateTime dateTime = DateTimeFormat.forPattern("dd MMM yyyy").parseDateTime(date);
+        org.joda.time.DateTime today = new org.joda.time.DateTime();
+        org.joda.time.DateTime yesterday = today.minusDays(1);
+        org.joda.time.DateTime twodaysago = today.minusDays(2);
+        DateTime tomorrow = today.minusDays(-1);
 
         if (dateTime.toLocalDate().equals(today.toLocalDate())) {
-            return context.getString(R.string.today);
+            return "Today";
+            //     return context.getString(R.string.today);
         } else if (dateTime.toLocalDate().equals(yesterday.toLocalDate())) {
-            return context.getString(R.string.yesterday);
+            return "Yesterday";
+            //    return context.getString(R.string.yesterday);
         } else {
             return date;
         }
@@ -1126,7 +1141,7 @@ public class CommonUtils {
 
     public static String formatToYesterdayOrToday(String date) throws ParseException, java.text.ParseException {
         // Date dateTime = new SimpleDateFormat("EEE hh:mma MMM d, yyyy").parse(date);
-        DateFormat utcFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SASS");
+        DateFormat utcFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSX");
         utcFormat.setTimeZone(TimeZone.getTimeZone("IST"));
         DateFormat indianFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         utcFormat.setTimeZone(TimeZone.getTimeZone("Asia/Delhi"));
@@ -1154,7 +1169,7 @@ public class CommonUtils {
 
     public static void alert(Context context, String msg) {
         Dialog dialog = new Dialog(context);
-        ((ViewGroup)dialog.getWindow().getDecorView()).getChildAt(0).startAnimation(AnimationUtils.loadAnimation(context,android.R.anim.fade_in));
+        ((ViewGroup) dialog.getWindow().getDecorView()).getChildAt(0).startAnimation(AnimationUtils.loadAnimation(context, android.R.anim.fade_in));
         dialog.setCancelable(true);
         dialog.setCanceledOnTouchOutside(true);
         dialog.setContentView(R.layout.alert_dialog);
@@ -1172,17 +1187,96 @@ public class CommonUtils {
         TextView dialogButton = dialog.findViewById(R.id.okCenter);
         dialogButton.setVisibility(View.VISIBLE);
         dialogButton.setGravity(Gravity.CENTER_HORIZONTAL);
-        dialogButton.setOnClickListener(v -> {
+        dialogButton.setOnClickListener((View v) -> {
+            if (msg.equals("Your Account is inactive")) {
+                Intent intent = new Intent(context, SelectUserActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                context.startActivity(intent);
+            } else if (msg.equals("Already respond on this order")) {
+                if (context instanceof SellerItemDetailsActivity) {
+                    Intent intent = new Intent(context, SellerDashboardActivity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    context.startActivity(intent);
+                } else {
+                    Intent intent = new Intent(context, BuyerDashboardActivity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    context.startActivity(intent);
+                }
+            }
+//            else if(msg.equals("Already respond on this order")){
+//                Intent intent = new Intent(context, BuyerDashboardActivity.class);
+//                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+//                context.startActivity(intent);
+//            }
+            else {
+                dialog.dismiss();
+            }
+        });
+        Activity activity = (Activity) context;
+        if (!(activity.isFinishing()))
+            dialog.show();
+    }
+
+    public static void alertForTitle(Context context, String msg, String title) {
+        Dialog dialog = new Dialog(context);
+        ((ViewGroup) dialog.getWindow().getDecorView()).getChildAt(0).startAnimation(AnimationUtils.loadAnimation(context, android.R.anim.fade_in));
+        dialog.setCancelable(true);
+        dialog.setCanceledOnTouchOutside(true);
+        dialog.setContentView(R.layout.alert_dialog);
+        dialog.getWindow().setBackgroundDrawableResource(R.drawable.round20);
+
+        TextView title1 = dialog.findViewById(R.id.title);
+        title1.setText(title);
+
+        TextView message = dialog.findViewById(R.id.message);
+        message.setText(msg);
+
+        View view = dialog.findViewById(R.id.viewCenter);
+        view.setVisibility(View.GONE);
+
+        TextView dialogButton = dialog.findViewById(R.id.okCenter);
+        dialogButton.setVisibility(View.VISIBLE);
+        dialogButton.setGravity(Gravity.CENTER_HORIZONTAL);
+        dialogButton.setOnClickListener((View v) -> {
+
             dialog.dismiss();
+
         });
         dialog.show();
     }
 
-    public static void showDialog(Context context, String msg,Intent intent) {
+    public static void onBackPressAlert(Context context, String msg) {
         Dialog dialog = new Dialog(context);
-        ((ViewGroup)dialog.getWindow().getDecorView()).getChildAt(0).startAnimation(AnimationUtils.loadAnimation(context,android.R.anim.fade_in));
+        ((ViewGroup) dialog.getWindow().getDecorView()).getChildAt(0).startAnimation(AnimationUtils.loadAnimation(context, android.R.anim.fade_in));
         dialog.setCancelable(true);
-        dialog.setCanceledOnTouchOutside(true);
+        dialog.setCanceledOnTouchOutside(false);
+        dialog.setContentView(R.layout.alert_dialog);
+        dialog.getWindow().setBackgroundDrawableResource(R.drawable.round20);
+
+        TextView title = dialog.findViewById(R.id.title);
+        title.setText(R.string.app_name);
+
+        TextView message = dialog.findViewById(R.id.message);
+        message.setText(msg);
+
+        View view = dialog.findViewById(R.id.viewCenter);
+        view.setVisibility(View.GONE);
+
+        TextView dialogButton = dialog.findViewById(R.id.okCenter);
+        dialogButton.setVisibility(View.VISIBLE);
+        dialogButton.setGravity(Gravity.CENTER_HORIZONTAL);
+        dialogButton.setOnClickListener((View v) -> {
+            dialog.onBackPressed();
+            ((Activity) context).onBackPressed();
+        });
+        dialog.show();
+    }
+
+    public static void showDialog(Context context, String msg, Intent intent) {
+        Dialog dialog = new Dialog(context);
+        ((ViewGroup) dialog.getWindow().getDecorView()).getChildAt(0).startAnimation(AnimationUtils.loadAnimation(context, android.R.anim.fade_in));
+        dialog.setCancelable(true);
+        dialog.setCanceledOnTouchOutside(false);
         dialog.setContentView(R.layout.alert_dialog);
         dialog.getWindow().setBackgroundDrawableResource(R.drawable.round20);
 
@@ -1216,7 +1310,7 @@ public class CommonUtils {
     }
 
     public static void logout(Context context) {
-        String authToken = Preferences.getStringPreference(context,PrefEntity.DEVICE_TOKEN);
+        String authToken = Preferences.getStringPreference(context, PrefEntity.DEVICE_TOKEN);
         Dialog dialog = new Dialog(context);
         dialog.setCancelable(true);
         dialog.setCanceledOnTouchOutside(true);
@@ -1236,18 +1330,16 @@ public class CommonUtils {
             Preferences.removePreference(context, PrefEntity.IS_LOGIN);
             Intent a = new Intent(context, SelectUserActivity.class);
             a.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            Preferences.setStringPreference(context,PrefEntity.DEVICE_TOKEN,authToken);
+            Preferences.setStringPreference(context, PrefEntity.DEVICE_TOKEN, authToken);
             context.startActivity(a);
             dialog.dismiss();
         });
-
-        TextView cancel =dialog.findViewById(R.id.cancelDialog);
+        TextView cancel = dialog.findViewById(R.id.cancelDialog);
         cancel.setVisibility(View.VISIBLE);
         cancel.setOnClickListener(v -> {
             dialog.dismiss();
         });
         dialog.show();
-
     }
 
     public static String generateRandomNumber(Integer digit) {
@@ -1281,7 +1373,7 @@ public class CommonUtils {
     }
 
     public static String convertTimeStampToDate(String date) {
-        SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SASS");
+        SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSX");
         SimpleDateFormat outputFormat = new SimpleDateFormat("dd MMM yyyy");
         Date dateTimeStamp = null;
         try {
@@ -1290,7 +1382,7 @@ public class CommonUtils {
             e.printStackTrace();
         }
         String formattedDate = outputFormat.format(dateTimeStamp);
-        System.out.println(formattedDate); // prints 10 Aug 2018
+        System.out.println(formattedDate); // prints 10-04-2018
 
         return formattedDate;
     }
@@ -1298,7 +1390,7 @@ public class CommonUtils {
     public static String convertTimeStampToTime(String date) {
 
 
-        SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SASS");
+        SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSX");
         SimpleDateFormat outputFormat = new SimpleDateFormat("hh:mm a");
         Date dateTimeStamp = null;
 
@@ -1396,7 +1488,7 @@ public class CommonUtils {
     public static Uri getImageUri(Context context, Bitmap inImage) {
         String path;
         try {
-            path = MediaStore.Images.Media.insertImage(context.getContentResolver(), inImage, "ListItt"+System.currentTimeMillis(), null);
+            path = MediaStore.Images.Media.insertImage(context.getContentResolver(), inImage, "ListItt" + System.currentTimeMillis(), null);
         } catch (Exception e) {
             return null;
         }
@@ -1451,11 +1543,86 @@ public class CommonUtils {
         }
     }
 
+    public static void startAnActivity(Context context, Class activity) {
+        Intent intent = new Intent(context, activity);
+        context.startActivity(intent);
+    }
+
+    public static File createFileSmall(String path, Context context) {
+        Bitmap bitmap = ImageUtils.getInstant().getCompressedBitmap(path);
+        String realPath = CommonUtils.getRealPathFromUri(context, CommonUtils.getImageUri(context, bitmap));
+        //return storeImage(context, bitmap);
+        return new File(realPath);
+    }
+
+
+    public static File storeImage(Context context, Bitmap image) {
+        File pictureFile = null;
+        pictureFile = getOutputMediaFile(context);
+        try {
+            FileOutputStream fos = new FileOutputStream(pictureFile);
+            image.compress(Bitmap.CompressFormat.JPEG, 90, fos);
+            fos.close();
+        } catch (Exception e) {
+//            Log.d(TAG, "File not found: " + e.getMessage());
+        } /*catch (IOException e) {
+//            Log.d(TAG, "Error accessing file: " + e.getMessage());
+        }*/
+        return pictureFile;
+    }
+
+    private static File getOutputMediaFile(Context context) {
+        // To be safe, you should check that the SDCard is mounted
+        // using Environment.getExternalStorageState() before doing this.
+        File mediaStorageDir = new File(Environment.getExternalStorageDirectory()
+                + "/Android/data/"
+                + context.getPackageName()
+                + "/Files");
+
+        // This location works best if you want the created images to be shared
+        // between applications and persist after your app has been uninstalled.
+
+        // Create the storage directory if it does not exist
+        if (!mediaStorageDir.exists()) {
+            if (!mediaStorageDir.mkdirs()) {
+                return null;
+            }
+        }
+        // Create a media file name
+        String timeStamp = new SimpleDateFormat("ddMMyyyy_HHmm").format(new Date());
+        File mediaFile;
+
+        Random rand = new Random();
+        int i = rand.nextInt(10000);
+        String mImageName = "Unfazed" + i + System.currentTimeMillis() + timeStamp + ".jpg";
+
+        mediaFile = new File(mediaStorageDir.getPath() + File.separator + mImageName);
+
+        return mediaFile;
+    }
+
+
+    public static void replaceFragment(FragmentManager childFragmentManager, Fragment fragment) {
+        childFragmentManager.beginTransaction().replace(R.id.fragment_container, fragment).commit();
+    }
+
+
     public interface CalenderResponseListener<T> {
         void onReceiveResponse(T response);
 
         void onTimeResponse(T response);
 
         void onDateTimeStamp(T response);
+    }
+
+    public static String getRealPathFromURI(Context context, Uri contentURI) {
+        Cursor cursor = context.getContentResolver().query(contentURI, null, null, null, null);
+        if (cursor == null) {
+            return contentURI.getPath();
+        } else {
+            cursor.moveToFirst();
+            int idx = cursor.getColumnIndex(MediaStore.Images.ImageColumns.DATA);
+            return cursor.getString(idx);
+        }
     }
 }

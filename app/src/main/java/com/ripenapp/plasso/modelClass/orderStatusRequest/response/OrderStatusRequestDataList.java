@@ -1,85 +1,162 @@
 package com.ripenapp.plasso.modelClass.orderStatusRequest.response;
 
+import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
+import com.ripenapp.plasso.modelClass.sellerHome.OrderImage;
+import com.ripenapp.plasso.modelClass.sellerItemDetails.QuantityUnit;
+import com.ripenapp.plasso.modelClass.sellerRequestList.response.Detail;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class OrderStatusRequestDataList {
+
     @SerializedName("id")
-    private int id;
+    @Expose
+    private Integer id;
     @SerializedName("user_id")
-    private int user_id;
-    @SerializedName("product_id")
-    private int product_id;
+    @Expose
+    private Integer userId;
+    @SerializedName("user_type")
+    @Expose
+    private Integer userType;
+    @SerializedName("request_type")
+    @Expose
+    private Integer requestType;
+    @SerializedName("requested_to")
+    @Expose
+    private Object requestedTo;
+    @SerializedName("request_id")
+    @Expose
+    private Object requestId;
     @SerializedName("quantity")
+    @Expose
     private String quantity;
     @SerializedName("quantity_unit_id")
-    private String quantity_unit_id;
+    @Expose
+    private Integer quantityUnitId;
     @SerializedName("credit_option")
-    private int credit_option;
+    @Expose
+    private Integer creditOption;
+    @SerializedName("product_type")
+    @Expose
+    private Integer product_type;
     @SerializedName("price")
+    @Expose
     private String price;
+    @SerializedName("expected_price")
+    @Expose
+    private Object expectedPrice;
+    @SerializedName("final_price_seller")
+    @Expose
+    private Object finalPriceSeller;
+    @SerializedName("final_price_buyer")
+    @Expose
+    private Object finalPriceBuyer;
+    @SerializedName("paid_amount")
+    @Expose
+    private Object paidAmount;
+    @SerializedName("remaining_amount")
+    @Expose
+    private Object remainingAmount;
     @SerializedName("status")
-    private int status;
-    @SerializedName("order_status")
-    private int order_status;
-    @SerializedName("order_type")
-    private int order_type;
-    @SerializedName("scrap_type_id")
-    private int scrap_type_id;
-    @SerializedName("scrap_type_color_id")
-    private int scrap_type_color_id;
-    @SerializedName("wash_type")
-    private int wash_type;
-    @SerializedName("additional_information")
-    private String additional_information;
+    @Expose
+    private Integer status;
+    @SerializedName("request_status")
+    @Expose
+    private Integer requestStatus;
     @SerializedName("accepted_at")
-    private String accepted_at;
-    @SerializedName("dispatched_on")
-    private String dispatched_on;
+    @Expose
+    private Object acceptedAt;
+    @SerializedName("in_process")
+    @Expose
+    private Object inProcess;
+    @SerializedName("under_plasso")
+    @Expose
+    private Object underPlasso;
+    @SerializedName("delivery_initiated")
+    @Expose
+    private Object deliveryInitiated;
     @SerializedName("completed_on")
-    private String completed_on;
+    @Expose
+    private Object completedOn;
+    @SerializedName("rejected_at")
+    @Expose
+    private Object rejectedAt;
     @SerializedName("rejection_reason")
-    private String rejection_reason;
+    @Expose
+    private Object rejectionReason;
     @SerializedName("payment_status")
-    private int payment_status;
+    @Expose
+    private Integer paymentStatus;
     @SerializedName("created_at")
-    private String created_at;
+    @Expose
+    private String createdAt;
     @SerializedName("updated_at")
-    private String updated_at;
+    @Expose
+    private String updatedAt;
+    @SerializedName("validity")
+    @Expose
+    private String validity;
     @SerializedName("requested_on")
-    private String requested_on;
-    @SerializedName("product")
-    private OrderStatusRequestProduct product;
-    @SerializedName("scrap_type")
-    private OrderStatusRequestScrapType scrap_type;
-    @SerializedName("scrap_color")
-    private String scrap_type_color;
+    @Expose
+    private String requestedOn;
+    @SerializedName("details")
+    @Expose
+    private Detail details;
+    @SerializedName("request_images")
+    @Expose
+    private List<OrderImage> requestImages = null;
     @SerializedName("quantity_unit")
-    private QuantityUnitResponse quantity_unit;
+    @Expose
+    private QuantityUnit quantityUnit;
 
-    public int getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
-    public int getUser_id() {
-        return user_id;
+    public Integer getUserId() {
+        return userId;
     }
 
-    public void setUser_id(int user_id) {
-        this.user_id = user_id;
+    public void setUserId(Integer userId) {
+        this.userId = userId;
     }
 
-    public int getProduct_id() {
-        return product_id;
+    public Integer getUserType() {
+        return userType;
     }
 
-    public void setProduct_id(int product_id) {
-        this.product_id = product_id;
+    public void setUserType(Integer userType) {
+        this.userType = userType;
+    }
+
+    public Integer getRequestType() {
+        return requestType;
+    }
+
+    public void setRequestType(Integer requestType) {
+        this.requestType = requestType;
+    }
+
+    public Object getRequestedTo() {
+        return requestedTo;
+    }
+
+    public void setRequestedTo(Object requestedTo) {
+        this.requestedTo = requestedTo;
+    }
+
+    public Object getRequestId() {
+        return requestId;
+    }
+
+    public void setRequestId(Object requestId) {
+        this.requestId = requestId;
     }
 
     public String getQuantity() {
@@ -90,12 +167,20 @@ public class OrderStatusRequestDataList {
         this.quantity = quantity;
     }
 
-    public int getCredit_option() {
-        return credit_option;
+    public Integer getQuantityUnitId() {
+        return quantityUnitId;
     }
 
-    public void setCredit_option(int credit_option) {
-        this.credit_option = credit_option;
+    public void setQuantityUnitId(Integer quantityUnitId) {
+        this.quantityUnitId = quantityUnitId;
+    }
+
+    public Integer getCreditOption() {
+        return creditOption;
+    }
+
+    public void setCreditOption(Integer creditOption) {
+        this.creditOption = creditOption;
     }
 
     public String getPrice() {
@@ -106,163 +191,195 @@ public class OrderStatusRequestDataList {
         this.price = price;
     }
 
-    public int getStatus() {
+    public Object getExpectedPrice() {
+        return expectedPrice;
+    }
+
+    public void setExpectedPrice(Object expectedPrice) {
+        this.expectedPrice = expectedPrice;
+    }
+
+    public Object getFinalPriceSeller() {
+        return finalPriceSeller;
+    }
+
+    public void setFinalPriceSeller(Object finalPriceSeller) {
+        this.finalPriceSeller = finalPriceSeller;
+    }
+
+    public Object getFinalPriceBuyer() {
+        return finalPriceBuyer;
+    }
+
+    public void setFinalPriceBuyer(Object finalPriceBuyer) {
+        this.finalPriceBuyer = finalPriceBuyer;
+    }
+
+    public Object getPaidAmount() {
+        return paidAmount;
+    }
+
+    public void setPaidAmount(Object paidAmount) {
+        this.paidAmount = paidAmount;
+    }
+
+    public Object getRemainingAmount() {
+        return remainingAmount;
+    }
+
+    public void setRemainingAmount(Object remainingAmount) {
+        this.remainingAmount = remainingAmount;
+    }
+
+    public Integer getStatus() {
         return status;
     }
 
-    public void setStatus(int status) {
+    public void setStatus(Integer status) {
         this.status = status;
     }
 
-    public int getOrder_status() {
-        return order_status;
+    public Integer getRequestStatus() {
+        return requestStatus;
     }
 
-    public void setOrder_status(int order_status) {
-        this.order_status = order_status;
+    public void setRequestStatus(Integer requestStatus) {
+        this.requestStatus = requestStatus;
     }
 
-    public int getOrder_type() {
-        return order_type;
+    public Object getAcceptedAt() {
+        return acceptedAt;
     }
 
-    public void setOrder_type(int order_type) {
-        this.order_type = order_type;
+    public void setAcceptedAt(Object acceptedAt) {
+        this.acceptedAt = acceptedAt;
     }
 
-    public int getScrap_type_id() {
-        return scrap_type_id;
+    public Object getInProcess() {
+        return inProcess;
     }
 
-    public void setScrap_type_id(int scrap_type_id) {
-        this.scrap_type_id = scrap_type_id;
+    public void setInProcess(Object inProcess) {
+        this.inProcess = inProcess;
     }
 
-    public int getScrap_type_color_id() {
-        return scrap_type_color_id;
+    public Object getUnderPlasso() {
+        return underPlasso;
     }
 
-    public void setScrap_type_color_id(int scrap_type_color_id) {
-        this.scrap_type_color_id = scrap_type_color_id;
+    public void setUnderPlasso(Object underPlasso) {
+        this.underPlasso = underPlasso;
     }
 
-    public int getWash_type() {
-        return wash_type;
+    public Object getDeliveryInitiated() {
+        return deliveryInitiated;
     }
 
-    public void setWash_type(int wash_type) {
-        this.wash_type = wash_type;
+    public void setDeliveryInitiated(Object deliveryInitiated) {
+        this.deliveryInitiated = deliveryInitiated;
     }
 
-    public String getAdditional_information() {
-        return additional_information;
+    public Object getCompletedOn() {
+        return completedOn;
     }
 
-    public void setAdditional_information(String additional_information) {
-        this.additional_information = additional_information;
+    public void setCompletedOn(Object completedOn) {
+        this.completedOn = completedOn;
     }
 
-    public String getAccepted_at() {
-        return accepted_at;
+    public Object getRejectedAt() {
+        return rejectedAt;
     }
 
-    public void setAccepted_at(String accepted_at) {
-        this.accepted_at = accepted_at;
+    public void setRejectedAt(Object rejectedAt) {
+        this.rejectedAt = rejectedAt;
     }
 
-    public String getDispatched_on() {
-        return dispatched_on;
+    public Object getRejectionReason() {
+        return rejectionReason;
     }
 
-    public void setDispatched_on(String dispatched_on) {
-        this.dispatched_on = dispatched_on;
+    public void setRejectionReason(Object rejectionReason) {
+        this.rejectionReason = rejectionReason;
     }
 
-    public String getCompleted_on() {
-        return completed_on;
+    public Integer getPaymentStatus() {
+        return paymentStatus;
     }
 
-    public void setCompleted_on(String completed_on) {
-        this.completed_on = completed_on;
+    public void setPaymentStatus(Integer paymentStatus) {
+        this.paymentStatus = paymentStatus;
     }
 
-    public String getRejection_reason() {
-        return rejection_reason;
+    public String getCreatedAt() {
+        return createdAt;
     }
 
-    public void setRejection_reason(String rejection_reason) {
-        this.rejection_reason = rejection_reason;
+    public void setCreatedAt(String createdAt) {
+        this.createdAt = createdAt;
     }
 
-    public int getPayment_status() {
-        return payment_status;
+    public String getUpdatedAt() {
+        return updatedAt;
     }
 
-    public void setPayment_status(int payment_status) {
-        this.payment_status = payment_status;
+    public void setUpdatedAt(String updatedAt) {
+        this.updatedAt = updatedAt;
     }
 
-    public String getCreated_at() {
-        return created_at;
+    public String getValidity() {
+
+        return validity;
     }
 
-    public void setCreated_at(String created_at) {
-        this.created_at = created_at;
+    public void setValidity(String validity) {
+        this.validity = validity;
     }
 
-    public String getUpdated_at() {
-        return updated_at;
+    public String getRequestedOn() {
+        return requestedOn;
     }
 
-    public void setUpdated_at(String updated_at) {
-        this.updated_at = updated_at;
+    public void setRequestedOn(String requestedOn) {
+        this.requestedOn = requestedOn;
     }
 
-    public String getRequested_on() {
-        return requested_on;
+    public Detail getDetails() {
+        return details;
     }
 
-    public void setRequested_on(String requested_on) {
-        this.requested_on = requested_on;
+    public void setDetails(Detail details) {
+        this.details = details;
     }
 
-    public OrderStatusRequestProduct getProduct() {
-        return product;
+    public List<OrderImage> getRequestImages() {
+        if(requestImages == null)
+            return new ArrayList<>();
+        else
+        return requestImages;
     }
 
-    public void setProduct(OrderStatusRequestProduct product) {
-        this.product = product;
+    public void setRequestImages(List<OrderImage> requestImages) {
+        this.requestImages = requestImages;
     }
 
-    public OrderStatusRequestScrapType getScrap_type() {
-        return scrap_type;
+    public Integer getProduct_type() {
+        return product_type;
     }
 
-    public void setScrap_type(OrderStatusRequestScrapType scrap_type) {
-        this.scrap_type = scrap_type;
+    public void setProduct_type(Integer product_type) {
+        this.product_type = product_type;
     }
 
-    public String getScrap_type_color() {
-        return scrap_type_color;
+    public QuantityUnit getQuantityUnit() {
+        return quantityUnit;
     }
 
-    public void setScrap_type_color(String scrap_type_color) {
-        this.scrap_type_color = scrap_type_color;
-    }
-
-    public String getQuantity_unit_id() {
-        return quantity_unit_id;
-    }
-
-    public void setQuantity_unit_id(String quantity_unit_id) {
-        this.quantity_unit_id = quantity_unit_id;
-    }
-
-    public QuantityUnitResponse getQuantity_unit() {
-        return quantity_unit;
-    }
-
-    public void setQuantity_unit(QuantityUnitResponse quantity_unit) {
-        this.quantity_unit = quantity_unit;
+    public void setQuantityUnit(QuantityUnit quantityUnit) {
+        this.quantityUnit = quantityUnit;
     }
 }
+
+
+
+

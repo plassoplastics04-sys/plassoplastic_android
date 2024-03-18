@@ -1,18 +1,26 @@
 package com.ripenapp.plasso.modelClass.sellerInboxList;
 
 import com.google.gson.annotations.SerializedName;
+import com.ripenapp.plasso.modelClass.buyerInbox.BuyerInboxImage;
+import com.ripenapp.plasso.utils.CommonUtils;
 
 public class InboxResponseData {
     @SerializedName("id")
     private String  id;
+    @SerializedName("user_id")
+    private String user_id;
     @SerializedName("seller_id")
     private String seller_id;
-    @SerializedName("seller_product_id")
+    @SerializedName("order_id")
+    private String order_id;
+    @SerializedName("request_id")
     private String seller_product_id;
     @SerializedName("scrap_type")
     private String scrap_type;
+    @SerializedName("request_image")
+    private InboxResponseImage requestImage;
     @SerializedName("product_image")
-    private InboxResponseImage product_image;
+    private InboxResponseImage productImage;
     @SerializedName("message")
     private String message;
     @SerializedName("message_date")
@@ -52,12 +60,37 @@ public class InboxResponseData {
         this.scrap_type = scrap_type;
     }
 
-    public InboxResponseImage getProduct_image() {
-        return product_image;
+
+    public String getUser_id() {
+        return user_id;
     }
 
-    public void setProduct_image(InboxResponseImage product_image) {
-        this.product_image = product_image;
+    public void setUser_id(String user_id) {
+        this.user_id = user_id;
+    }
+
+    public String getOrder_id() {
+        return order_id;
+    }
+
+    public void setOrder_id(String order_id) {
+        this.order_id = order_id;
+    }
+
+    public InboxResponseImage getRequestImage() {
+        return requestImage;
+    }
+
+    public void setRequestImage(InboxResponseImage requestImage) {
+        this.requestImage = requestImage;
+    }
+
+    public InboxResponseImage getProductImage() {
+        return productImage;
+    }
+
+    public void setProductImage(InboxResponseImage productImage) {
+        this.productImage = productImage;
     }
 
     public String getMessage() {
@@ -69,7 +102,9 @@ public class InboxResponseData {
     }
 
     public String getMessage_date() {
-        return message_date;
+        return CommonUtils.formatDateToTodayYesterday(message_date);
+
+//        return message_date;
     }
 
     public void setMessage_date(String message_date) {

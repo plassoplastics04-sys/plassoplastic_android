@@ -7,6 +7,8 @@ public class BuyerHomeResponseBanner {
     private int id;
     @SerializedName("title")
     private String title;
+    @SerializedName("banner_title")
+    private String banner_title;
     @SerializedName("description")
     private String description;
     @SerializedName("user_type")
@@ -122,5 +124,13 @@ public class BuyerHomeResponseBanner {
 
     public void setUpdated_at(String updated_at) {
         this.updated_at = updated_at;
+    }
+
+    public String getBanner_title() {
+        return banner_title;
+    }
+
+    public void setBanner_title(String banner_title) {
+        this.banner_title = banner_title;
     }
 }

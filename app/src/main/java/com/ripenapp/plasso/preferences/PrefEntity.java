@@ -21,4 +21,6 @@ public class PrefEntity {
     public static String USER_ID = "user_id";
     public static String COUNRYCODE = "countrycode";
     public static String DEVICE_TOKEN ="devicetoken";
+    public static String Business_Type ="business_type";
+    public static String IS_SIGNUP ="is_signup";
 }

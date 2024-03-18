@@ -1,6 +1,11 @@
 package com.ripenapp.plasso.modelClass.sellerHome;
 
+import android.widget.RatingBar;
+
+import androidx.databinding.BindingAdapter;
+
 import com.google.gson.annotations.SerializedName;
+import com.ripenapp.plasso.utils.FilterDate;
 
 public class SellerHomeRate {
     @SerializedName("id")
@@ -30,8 +35,8 @@ public class SellerHomeRate {
         this.seller_id = seller_id;
     }
 
-    public String getRating() {
-        return rating;
+    public Float getRating() {
+        return Float.valueOf(rating);
     }
 
     public void setRating(String rating) {
@@ -53,4 +58,6 @@ public class SellerHomeRate {
     public void setSeller(SellerHomeRateSeller seller) {
         this.seller = seller;
     }
+
+
 }

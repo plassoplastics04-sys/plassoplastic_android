@@ -1,16 +1,26 @@
-<layout>
-    <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+    </data>
+
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:context=".activity.BuyerDashboardActivity">
+        tools:context=".activity.buyerActivity.BuyerDashboardActivity">
 
         <FrameLayout
             android:id="@+id/fragment_container"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginBottom="55dp"/>
+            android:layout_marginBottom="55dp" />
+
+        <FrameLayout
+            android:id="@+id/rootContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
 
         <RelativeLayout
             android:id="@+id/layoutBottom"
@@ -47,7 +57,18 @@
             android:layout_alignParentBottom="true"
             android:layout_marginBottom="-12dp"
             android:layout_marginEnd="-17.5dp"
-            android:visibility="gone"
+            android:visibility="visible"
             android:background="@mipmap/add" />
+
+        <RelativeLayout
+            android:id="@+id/layoutBlank"
+            android:layout_width="match_parent"
+            android:layout_height="95dp"
+            android:layout_alignParentBottom="true"
+            android:clickable="true"
+            android:focusable="true"
+            android:translationZ="2dp"
+            android:visibility="visible" />
     </RelativeLayout>
 </layout>
+

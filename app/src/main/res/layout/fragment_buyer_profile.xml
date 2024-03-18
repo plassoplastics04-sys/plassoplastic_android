@@ -1,9 +1,19 @@
-<layout xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:tools="http://schemas.android.com/tools"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="data"
+            type="com.ripenapp.plasso.modelClass.login.response.LoginResponseData" />
+
+    </data>
+
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:context=".fragment.buyer.BuyerProfileFragment">
+        tools:context=".fragment.commonFragment.BuyerProfileFragment">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -21,15 +31,15 @@
                     android:id="@+id/profileHeading"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:fontFamily="@font/axiforma_bold"
                     android:text="@string/profile"
-                    android:textSize="24sp"
                     android:textColor="@color/black"
-                    android:fontFamily="@font/axiforma_bold"/>
+                    android:textSize="24sp" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@mipmap/path_6891"/>
+                    android:background="@mipmap/path_6891" />
 
                 <ImageButton
                     android:id="@+id/editButton"
@@ -49,8 +59,8 @@
                     android:layout_below="@id/editButton"
                     android:layout_centerHorizontal="true"
                     android:layout_marginTop="36dp"
-                    android:padding="4dp"
                     android:background="@drawable/circle"
+                    android:padding="4dp"
                     android:src="@mipmap/bitmap" />
 
                 <TextView
@@ -90,10 +100,10 @@
                         android:id="@+id/credit"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/userTypeColor"
-                        android:textSize="13sp"
+                        android:layout_gravity="center"
                         android:fontFamily="@font/axiforma_medium"
-                        android:layout_gravity="center"/>
+                        android:textColor="@color/userTypeColor"
+                        android:textSize="13sp" />
                 </LinearLayout>
             </RelativeLayout>
 
@@ -107,14 +117,14 @@
                 android:elevation="5dp">
 
                 <TextView
+                    android:id="@+id/companyDetails"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/company_details"
-                    android:textSize="15sp"
-                    android:textColor="@color/black"
                     android:fontFamily="@font/axiforma_semibold"
                     android:padding="15sp"
-                    android:id="@+id/companyDetails"/>
+                    android:text="@string/company_details"
+                    android:textColor="@color/black"
+                    android:textSize="15sp" />
 
                 <View
                     android:id="@+id/view1"
@@ -162,10 +172,50 @@
                 </RelativeLayout>
 
                 <RelativeLayout
-                    android:id="@+id/gstLayout"
+                    android:id="@+id/idGstLayout"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/cNameLayout"
+                    android:padding="15sp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/idGstIcon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:src="@mipmap/noun_document_2829281" />
+
+                    <TextView
+                        android:id="@+id/idPanNameView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_toEndOf="@id/idGstIcon"
+                        android:alpha="0.64"
+                        android:fontFamily="@font/axiforma_medium"
+                        android:text="@string/pan_number"
+                        android:textColor="@color/black"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/idPanNumber"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/idPanNameView"
+                        android:layout_marginStart="16dp"
+                        android:layout_toEndOf="@id/idGstIcon"
+                        android:fontFamily="@font/axiforma_bold"
+                        android:textColor="@color/black"
+                        android:textSize="13sp" />
+                </RelativeLayout>
+
+
+                <RelativeLayout
+                    android:id="@+id/gstLayout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/idGstLayout"
                     android:padding="15sp">
 
                     <ImageView
@@ -216,7 +266,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/axiforma_semibold"
                     android:padding="15sp"
-                    android:text="@string/account_settings"
+                    android:text="@string/account_details"
                     android:textColor="@color/black"
                     android:textSize="15sp" />
 
@@ -240,7 +290,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_centerVertical="true"
-                        android:src="@mipmap/noun_email_2741084"/>
+                        android:src="@mipmap/noun_email_2741084" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -248,16 +298,16 @@
                         android:layout_marginStart="17sp"
                         android:layout_toEndOf="@id/emailIcon"
                         android:fontFamily="@font/axiforma_medium"
-                        android:text="@string/inbox"
+                        android:text="@string/order_chats"
                         android:textColor="@color/black"
                         android:textSize="15sp" />
 
                     <ImageView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:src="@mipmap/arrow"
                         android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"/>
+                        android:layout_centerVertical="true"
+                        android:src="@mipmap/arrow" />
                 </RelativeLayout>
 
                 <RelativeLayout
@@ -273,7 +323,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_centerVertical="true"
-                        android:src="@mipmap/noun_contactus_829217"/>
+                        android:src="@mipmap/noun_contactus_829217" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -288,9 +338,9 @@
                     <ImageView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:src="@mipmap/arrow"
                         android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"/>
+                        android:layout_centerVertical="true"
+                        android:src="@mipmap/arrow" />
                 </RelativeLayout>
 
                 <RelativeLayout
@@ -306,7 +356,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_centerVertical="true"
-                        android:src="@mipmap/noun_question_3325489"/>
+                        android:src="@mipmap/noun_question_3325489" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -321,9 +371,9 @@
                     <ImageView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:src="@mipmap/arrow"
                         android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"/>
+                        android:layout_centerVertical="true"
+                        android:src="@mipmap/arrow" />
                 </RelativeLayout>
 
                 <RelativeLayout
@@ -339,7 +389,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_centerVertical="true"
-                        android:src="@mipmap/noun_info_2398083"/>
+                        android:src="@mipmap/noun_info_2398083" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -354,9 +404,9 @@
                     <ImageView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:src="@mipmap/arrow"
                         android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"/>
+                        android:layout_centerVertical="true"
+                        android:src="@mipmap/arrow" />
                 </RelativeLayout>
 
                 <RelativeLayout
@@ -372,7 +422,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_centerVertical="true"
-                        android:src="@mipmap/insurance"/>
+                        android:src="@mipmap/insurance" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -387,9 +437,9 @@
                     <ImageView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:src="@mipmap/arrow"
                         android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"/>
+                        android:layout_centerVertical="true"
+                        android:src="@mipmap/arrow" />
                 </RelativeLayout>
 
                 <RelativeLayout
@@ -405,7 +455,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_centerVertical="true"
-                        android:src="@mipmap/noun_file_2667439"/>
+                        android:src="@mipmap/noun_file_2667439" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -420,9 +470,40 @@
                     <ImageView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:src="@mipmap/arrow"
                         android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"/>
+                        android:layout_centerVertical="true"
+                        android:src="@mipmap/arrow" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/delLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/termLayout"
+                    android:paddingHorizontal="15sp"
+                    android:paddingVertical="18dp">
+
+                    <ImageView
+                        android:id="@+id/delIcon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@drawable/del_icon"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14sp"
+                        android:layout_toEndOf="@id/delIcon"
+                        android:fontFamily="@font/axiforma_medium"
+                        android:text="@string/delete_account"
+                        android:textColor="@color/black"
+                        android:textSize="15sp" />
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:src="@mipmap/arrow"
+                        android:layout_alignParentEnd="true"/>
                 </RelativeLayout>
             </RelativeLayout>
 
@@ -430,28 +511,27 @@
                 android:id="@+id/logout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/round_selected"
                 android:layout_below="@id/accountLayout"
-                android:paddingVertical="15sp"
-                android:gravity="center"
-                android:elevation="5dp"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="50dp"
-                android:orientation="horizontal">
+                android:background="@drawable/round_selected"
+                android:elevation="5dp"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingVertical="15sp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:drawablePadding="16dp"
+                    android:fontFamily="@font/axiforma_semibold"
                     android:text="@string/log_out"
                     android:textColor="@color/black"
                     android:textSize="15sp"
-                    android:fontFamily="@font/axiforma_semibold"
-                    android:layout_gravity="center"
-                    android:drawablePadding="16dp"
                     app:drawableStartCompat="@mipmap/noun_logout_2431947" />
             </LinearLayout>
         </RelativeLayout>
     </ScrollView>
-
 </layout>

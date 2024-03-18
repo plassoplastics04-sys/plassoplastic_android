@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="data"
+            type="com.ripenapp.plasso.modelClass.sellerHome.BuyerRequestData" />
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/idAvailableCard"
+        android:layout_width="167dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="visible"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginVertical="10dp"
+        android:background="@drawable/round_8"
+        android:backgroundTint="@color/white"
+        android:elevation="5dp"
+        android:padding="-10dp"
+        android:paddingBottom="10dp">
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/idImageCardView"
+            android:layout_width="137dp"
+            android:layout_height="95dp"
+            android:layout_marginHorizontal="10dp"
+            android:layout_marginTop="10dp"
+            app:cardCornerRadius="10dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="6dp"
+                android:backgroundTint="@color/transparent"
+                app:cardCornerRadius="5dp">
+
+                <TextView
+                    android:id="@+id/idTypeOfScrap"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@color/transparent_background"
+                    android:elevation="1dp"
+                    android:paddingHorizontal="5dp"
+                    android:paddingVertical="3dp"
+                    android:text="@{data.details.scrapType.scrapTypeName}"
+                    android:textColor="@color/white"
+                    android:textSize="11dp" />
+            </androidx.cardview.widget.CardView>
+
+            <ImageView
+                android:id="@+id/idOrderImage"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:setImage='@{data.requestImage.size()>0?data.requestImage.get(0).image:""}'
+                android:src="@mipmap/image" />
+        </androidx.cardview.widget.CardView>
+
+        <TextView
+            android:id="@+id/idColorView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="11dp"
+            android:alpha="0.64"
+            android:fontFamily="@font/axiforma_medium"
+            android:text="@string/scrap_color"
+            android:textColor="@color/black"
+            android:textSize="11sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/idImageCardView" />
+
+        <TextView
+            android:id="@+id/idColorName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="9dp"
+            android:fontFamily="@font/axiforma_semibold"
+            android:hint="black"
+            android:text="@{data.details.scrapColor}"
+            android:textColor="@color/black"
+            android:textSize="11dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/idColorView" />
+
+        <TextView
+            android:id="@+id/idQuantityText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:alpha="0.64"
+            android:fontFamily="@font/axiforma_medium"
+            android:text="@string/required_quantity"
+            android:textColor="@color/black"
+            android:textSize="11sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/idColorName" />
+
+        <TextView
+            android:id="@+id/idOrderQuantity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="9dp"
+            android:fontFamily="@font/axiforma_semibold"
+            android:hint="20kg"
+            android:text='@{!data.remaining_quantity.isEmpty?data.remaining_quantity+" "+data.quantityUnit.unitName:data.quantity+" "+data.quantityUnit.unitName}'
+            android:textColor="@color/black"
+            android:textSize="11dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/idQuantityText" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:elevation="1dp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/idOrderQuantity">
+
+            <TextView
+                android:id="@+id/idValidity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/axiforma_semibold"
+                android:gravity="center"
+                android:hint="valid till"
+                android:paddingVertical="10dp"
+                android:textColor="@color/black"
+                android:textSize="11dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

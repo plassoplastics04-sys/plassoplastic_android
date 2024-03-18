@@ -1,18 +1,19 @@
 package com.ripenapp.plasso.modelClass.buyerInbox;
 
 import com.google.gson.annotations.SerializedName;
+import com.ripenapp.plasso.utils.CommonUtils;
 
 public class BuyerInboxData {
     @SerializedName("id")
     private String id;
     @SerializedName("user_id")
     private String user_id;
-    @SerializedName("order_id")
-    private String order_id;
+    @SerializedName("request_id")
+    private String request_id;
     @SerializedName("scrap_type")
     private String scrap_type;
-    @SerializedName("product_image")
-    private BuyerInboxImage product_image;
+    @SerializedName("request_image")
+    private BuyerInboxImage request_image;
     @SerializedName("order_image")
     private BuyerInboxImage order_image;
     @SerializedName("message")
@@ -21,7 +22,6 @@ public class BuyerInboxData {
     private String message_date;
     @SerializedName("isCompleted")
     private String isCompleted;
-
     public String getId() {
         return id;
     }
@@ -38,13 +38,6 @@ public class BuyerInboxData {
         this.user_id = user_id;
     }
 
-    public String getOrder_id() {
-        return order_id;
-    }
-
-    public void setOrder_id(String order_id) {
-        this.order_id = order_id;
-    }
 
     public String getScrap_type() {
         return scrap_type;
@@ -52,14 +45,6 @@ public class BuyerInboxData {
 
     public void setScrap_type(String scrap_type) {
         this.scrap_type = scrap_type;
-    }
-
-    public BuyerInboxImage getProduct_image() {
-        return product_image;
-    }
-
-    public void setProduct_image(BuyerInboxImage product_image) {
-        this.product_image = product_image;
     }
 
     public BuyerInboxImage getOrder_image() {
@@ -79,7 +64,7 @@ public class BuyerInboxData {
     }
 
     public String getMessage_date() {
-        return message_date;
+        return CommonUtils.formatDateToTodayYesterday(message_date);
     }
 
     public void setMessage_date(String message_date) {
@@ -92,5 +77,21 @@ public class BuyerInboxData {
 
     public void setIsCompleted(String isCompleted) {
         this.isCompleted = isCompleted;
+    }
+
+    public String getRequest_id() {
+        return request_id;
+    }
+
+    public void setRequest_id(String request_id) {
+        this.request_id = request_id;
+    }
+
+    public BuyerInboxImage getRequest_image() {
+        return request_image;
+    }
+
+    public void setRequest_image(BuyerInboxImage request_image) {
+        this.request_image = request_image;
     }
 }

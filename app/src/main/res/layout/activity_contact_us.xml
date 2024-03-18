@@ -1,10 +1,11 @@
-<layout>
-    <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
+<layout xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:context=".activity.ContactUsActivity">
+        android:background="@color/white"
+        tools:context=".activity.commonActivity.ContactUsActivity">
 
 
         <ScrollView
@@ -53,13 +54,16 @@
 
 
                 <RelativeLayout
+                    android:id="@+id/callLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:id="@+id/callLayout"
                     android:layout_below="@id/image"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginBottom="20dp"
                     android:background="@drawable/round_credit"
-                    android:padding="14sp"
-                    android:layout_margin="20dp">
+                    android:padding="14sp">
 
                     <LinearLayout
                         android:layout_width="wrap_content"
@@ -70,23 +74,68 @@
                         <ImageView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:src="@mipmap/noun_call_1223216"/>
+                            android:src="@mipmap/noun_call_1223216" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="15sp"
                             android:text="@string/want_to_call_us"
-                            android:textColor="@color/userTypeColor"
-                            android:layout_marginStart="15sp"/>
+                            android:textColor="@color/userTypeColor" />
                     </LinearLayout>
                 </RelativeLayout>
+                <LinearLayout
+                    android:id="@+id/idEditFieldLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/callLayout"
+                    android:layout_marginHorizontal="20dp"
+                    android:orientation="vertical">
+                    <TextView
+                        android:id="@+id/idName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/enter_name"
+                        android:textSize="15dp"
+                        android:textColor="@color/black"
+                        android:textColorHint="@color/black"
+                        android:paddingVertical="14dp"
+                        android:paddingStart="12dp"
+                        android:layout_marginTop="15dp"
+                        android:background="@drawable/round_login"/>
+                    <TextView
+                        android:id="@+id/idContactNumber"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/enter_contact_number"
+                        android:textSize="15dp"
+                        android:textColor="@color/black"
+                        android:textColorHint="@color/black"
+                        android:paddingVertical="14dp"
+                        android:paddingStart="12dp"
+                        android:layout_marginTop="15dp"
+                        android:background="@drawable/round_login"/>
+                    <TextView
+                        android:id="@+id/idEmailAddress"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/enter_email"
+                        android:textSize="15dp"
+                        android:textColor="@color/black"
+                        android:layout_marginTop="15dp"
+                        android:textColorHint="@color/black"
+                        android:paddingVertical="14dp"
+                        android:paddingStart="12dp"
+                        android:background="@drawable/round_login"/>
+                </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/informationLayout"
                     android:layout_width="match_parent"
-                    android:layout_height="123dp"
-                    android:layout_below="@id/callLayout"
-                    android:layout_margin="20dp"
+                    android:layout_height="86dp"
+                    android:layout_below="@id/idEditFieldLayout"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginHorizontal="20dp"
                     android:background="@drawable/round_edittext"
                     android:orientation="vertical">
 
@@ -99,11 +148,20 @@
                         android:hint="@string/write_your_query_here"
                         android:padding="14sp"
                         android:gravity="left"
+
                         android:inputType="textMultiLine|textCapSentences"
                         android:textColorHint="@color/buttonGrayColor"
                         android:textColor="@color/black"
                         android:textSize="15sp" />
                 </LinearLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/informationLayout"
+                    android:text="(Max 300 Characters)"
+                    android:maxLength="300"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginEnd="20dp"/>
 
                 <Button
                     android:id="@+id/submit"

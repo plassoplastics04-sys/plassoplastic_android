@@ -11,6 +11,16 @@ public class ViewAllRequest {
     private int scrap_type;
     @SerializedName("scrap_type_color")
     private int scrap_type_color;
+    @SerializedName("page")
+    private int page;
+
+    public int getPage() {
+        return page;
+    }
+
+    public void setPage(int page) {
+        this.page = page;
+    }
 
     public String getLatitude() {
         return latitude;

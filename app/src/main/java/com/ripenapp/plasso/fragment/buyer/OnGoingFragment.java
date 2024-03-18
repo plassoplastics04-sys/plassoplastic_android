@@ -6,23 +6,20 @@ import android.os.Bundle;
 import androidx.core.content.ContextCompat;
 import androidx.databinding.DataBindingUtil;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentActivity;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.os.Handler;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
-import com.google.gson.Gson;
 import com.ripenapp.plasso.R;
-import com.ripenapp.plasso.adapter.AvailableScrapAdapter;
-import com.ripenapp.plasso.adapter.OngoingOrderAdapter;
-import com.ripenapp.plasso.adapter.OrderRequestAdapter;
+import com.ripenapp.plasso.adapter.buyerAdapter.OngoingOrderAdapter;
 import com.ripenapp.plasso.databinding.FragmentOnGoingBinding;
-import com.ripenapp.plasso.modelClass.buyerHome.response.BuyerHomeResponseProduct;
 import com.ripenapp.plasso.modelClass.orderStatusRequest.request.OrderStatusRequest;
 import com.ripenapp.plasso.modelClass.orderStatusRequest.response.OrderStatusRequestDataList;
 import com.ripenapp.plasso.modelClass.orderStatusRequest.response.OrderStatusRequestResponseWrapper;
@@ -39,7 +36,10 @@ public class OnGoingFragment extends Fragment {
     private Context context;
     private int currentPage = 1,lastPage=1;
     private boolean loading;
+    private String fromDateValue="",toDateValue="",order_status_type="2";
+    private ArrayList<String>filterList = new ArrayList<>();
     private OngoingOrderAdapter adapter;
+    private MutableLiveData<Boolean>liveData = new MutableLiveData<>(false);
     private List<OrderStatusRequestDataList> list = new ArrayList<>();
 
     @Override
@@ -68,6 +68,9 @@ public class OnGoingFragment extends Fragment {
         }, 400);
 
     }
+    public LiveData<Boolean> isHasData() {
+        return liveData;
+    }
     private void setPagination() {
         binding.ongoingRecycler.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
@@ -83,14 +86,18 @@ public class OnGoingFragment extends Fragment {
             }
         });
 
-        adapter = new OngoingOrderAdapter(getActivity(),list);
+        adapter = new OngoingOrderAdapter(getActivity(),list,order_status_type);
         binding.ongoingRecycler.setLayoutManager(new LinearLayoutManager(getActivity()));
         binding.ongoingRecycler.setAdapter(adapter);
     }
 
     private void getRequestData() {
         OrderStatusRequest request = new OrderStatusRequest();
-        request.setOrder_status_type(1);
+        request.setOrder_status_type(2);
+        request.setScrapTypes(filterList);
+        request.setTo_date(toDateValue);
+        request.setFrom_date(fromDateValue);
+        request.setPage(currentPage);
 
         new APIUtility().orderStatusRequest(context, false, Preferences.getStringPreference(context, PrefEntity.TOKEN), request, currentPage, new APIUtility.APIResponseListener<OrderStatusRequestResponseWrapper>() {
             @Override
@@ -106,6 +113,7 @@ public class OnGoingFragment extends Fragment {
                     }
                     if (response.getData().getData().size()>0) {
                         if (currentPage<=lastPage) {
+                            liveData.postValue(true);
                             loading = true;
                             binding.noDataLayout.setVisibility(View.GONE);
                             binding.ongoingRecycler.setVisibility(View.VISIBLE);
@@ -113,7 +121,7 @@ public class OnGoingFragment extends Fragment {
                             adapter.update(list);
                         }
                     }else {
-                        if (currentPage<=1) {
+                        if (list.size()<1) {
                             binding.ongoingRecycler.setVisibility(View.GONE);
                             binding.noDataLayout.setVisibility(View.VISIBLE);
                         }
@@ -133,4 +141,14 @@ public class OnGoingFragment extends Fragment {
         });
     }
 
+    public void getFilter(ArrayList<String> array, String fromDate, String toDate) {
+        filterList = array;
+        fromDateValue = fromDate;
+        toDateValue = toDate;
+        currentPage = 1;
+        getRequestData();
+    }
+    public int getListSize() {
+        return list.size();
+    }
 }

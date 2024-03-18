@@ -71,20 +71,21 @@ public class OrderStatusDetailResponseData {
     private String scrap_type_color;
     @SerializedName("quantity_unit")
     private QuantityUnitResponse quantity_unit;
+    @SerializedName("condition_of_scrap")
+    private String condition_of_scrap;
+    @SerializedName("supply_type")
+    private String supply_type;
+    @SerializedName("application")
+    private String application;
+    @SerializedName("expected_price")
+    private String expected_price;
+
     public int getId() {
         return id;
     }
 
     public void setId(int id) {
         this.id = id;
-    }
-
-    public String getRequested_at() {
-        return requested_at;
-    }
-
-    public void setRequested_at(String requested_at) {
-        this.requested_at = requested_at;
     }
 
     public int getUser_id() {
@@ -109,6 +110,14 @@ public class OrderStatusDetailResponseData {
 
     public void setQuantity(String quantity) {
         this.quantity = quantity;
+    }
+
+    public int getQuantity_unit_id() {
+        return quantity_unit_id;
+    }
+
+    public void setQuantity_unit_id(int quantity_unit_id) {
+        this.quantity_unit_id = quantity_unit_id;
     }
 
     public int getCredit_option() {
@@ -175,6 +184,22 @@ public class OrderStatusDetailResponseData {
         this.wash_type = wash_type;
     }
 
+    public String getMoisture() {
+        return moisture;
+    }
+
+    public void setMoisture(String moisture) {
+        this.moisture = moisture;
+    }
+
+    public String getShortage() {
+        return shortage;
+    }
+
+    public void setShortage(String shortage) {
+        this.shortage = shortage;
+    }
+
     public String getAdditional_information() {
         return additional_information;
     }
@@ -207,6 +232,14 @@ public class OrderStatusDetailResponseData {
         this.completed_on = completed_on;
     }
 
+    public String getRejected_at() {
+        return rejected_at;
+    }
+
+    public void setRejected_at(String rejected_at) {
+        this.rejected_at = rejected_at;
+    }
+
     public String getRejection_reason() {
         return rejection_reason;
     }
@@ -229,6 +262,14 @@ public class OrderStatusDetailResponseData {
 
     public void setCreated_at(String created_at) {
         this.created_at = created_at;
+    }
+
+    public String getRequested_at() {
+        return requested_at;
+    }
+
+    public void setRequested_at(String requested_at) {
+        this.requested_at = requested_at;
     }
 
     public String getUpdated_at() {
@@ -263,6 +304,14 @@ public class OrderStatusDetailResponseData {
         this.product = product;
     }
 
+    public List<ProductDetailResponseImage> getOrder_image() {
+        return order_image;
+    }
+
+    public void setOrder_image(List<ProductDetailResponseImage> order_image) {
+        this.order_image = order_image;
+    }
+
     public OrderStatusDetailResponseScrapType getScrap_type() {
         return scrap_type;
     }
@@ -279,38 +328,6 @@ public class OrderStatusDetailResponseData {
         this.scrap_type_color = scrap_type_color;
     }
 
-    public String getMoisture() {
-        return moisture;
-    }
-
-    public void setMoisture(String moisture) {
-        this.moisture = moisture;
-    }
-
-    public String getShortage() {
-        return shortage;
-    }
-
-    public void setShortage(String shortage) {
-        this.shortage = shortage;
-    }
-
-    public String getRejected_at() {
-        return rejected_at;
-    }
-
-    public void setRejected_at(String rejected_at) {
-        this.rejected_at = rejected_at;
-    }
-
-    public int getQuantity_unit_id() {
-        return quantity_unit_id;
-    }
-
-    public void setQuantity_unit_id(int quantity_unit_id) {
-        this.quantity_unit_id = quantity_unit_id;
-    }
-
     public QuantityUnitResponse getQuantity_unit() {
         return quantity_unit;
     }
@@ -319,11 +336,35 @@ public class OrderStatusDetailResponseData {
         this.quantity_unit = quantity_unit;
     }
 
-    public List<ProductDetailResponseImage> getOrder_image() {
-        return order_image;
+    public String getCondition_of_scrap() {
+        return condition_of_scrap;
     }
 
-    public void setOrder_image(List<ProductDetailResponseImage> order_image) {
-        this.order_image = order_image;
+    public void setCondition_of_scrap(String condition_of_scrap) {
+        this.condition_of_scrap = condition_of_scrap;
+    }
+
+    public String getSupply_type() {
+        return supply_type;
+    }
+
+    public void setSupply_type(String supply_type) {
+        this.supply_type = supply_type;
+    }
+
+    public String getApplication() {
+        return application;
+    }
+
+    public void setApplication(String application) {
+        this.application = application;
+    }
+
+    public String getExpected_price() {
+        return expected_price;
+    }
+
+    public void setExpected_price(String expected_price) {
+        this.expected_price = expected_price;
     }
 }

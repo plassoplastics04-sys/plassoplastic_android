@@ -19,7 +19,7 @@ import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 import com.google.gson.Gson;
 import com.ripenapp.plasso.R;
-import com.ripenapp.plasso.activity.SplashActivity;
+import com.ripenapp.plasso.activity.commonActivity.SplashActivity;
 import com.ripenapp.plasso.preferences.PrefEntity;
 import com.ripenapp.plasso.preferences.Preferences;
 import java.util.Random;
@@ -35,7 +35,6 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
         super.onNewToken(s);
         String refreshedToken = s;
         Log.d("DEVTOKEN", refreshedToken);
-        //  Toast.makeText(this, s, Toast.LENGTH_SHORT).show();
         Preferences.setStringPreference(MyFirebaseMessagingService.this, PrefEntity.DEVICE_TOKEN, s);
     }
 
@@ -64,7 +63,7 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
             message = remoteMessage.getNotification().getBody();
         }*/
 
-
+        Log.e(TAG, "onMessageReceived: "+new Gson().toJson(remoteMessage) );
         if (remoteMessage.getData() != null) {
             Log.w("data", new Gson().toJson(remoteMessage.getNotification()
             ));
@@ -109,7 +108,7 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         intent.putExtra("not","true");
         PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, intent,
-                PendingIntent.FLAG_ONE_SHOT);
+                PendingIntent.FLAG_IMMUTABLE);
         int notifyID = 1;
         String channelId = "channel-0888888888";
         String channelName = "Janamarines";

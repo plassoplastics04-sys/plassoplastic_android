@@ -1,72 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    app:cardCornerRadius="16dp"
-    android:layout_marginHorizontal="20dp"
-    android:layout_marginVertical="10dp"
-    android:background="@android:color/transparent"
-    app:cardElevation="5dp">
 
-    <RelativeLayout
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+    </data>
+
+    <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="15sp">
-
-        <de.hdodenhof.circleimageview.CircleImageView
-            android:id="@+id/satisfiedImage"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:src="@drawable/bitmap" />
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginVertical="10dp"
+        android:background="@android:color/transparent"
+        app:cardCornerRadius="16dp"
+        android:visibility="gone"
+        app:cardElevation="5dp">
 
         <RelativeLayout
-            android:id="@+id/topLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="-5dp"
-            android:layout_toEndOf="@id/satisfiedImage">
+            android:padding="15sp">
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/satisfiedImage"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/bitmap" />
+
+            <RelativeLayout
+                android:id="@+id/topLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="-5dp"
+                android:layout_toEndOf="@id/satisfiedImage">
+
+                <TextView
+                    android:id="@+id/satisfiedName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:layout_toStartOf="@id/ratingbar"
+                    android:fontFamily="@font/axiforma_semibold"
+                    android:maxLines="1"
+                    android:text="Rohan Bhardwaj"
+                    android:textColor="@color/black"
+                    android:textSize="15sp" />
+
+                <RatingBar
+                    android:id="@+id/ratingbar"
+                    style="@style/Widget.AppCompat.RatingBar.Indicator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="-30dp"
+                    android:numStars="5"
+                    android:rating="1"
+                    android:scaleX="0.7"
+                    android:scaleY="0.7"
+                    android:secondaryProgressTint="@color/colorAccent"
+                    android:theme="@style/AppTheme" />
+            </RelativeLayout>
 
             <TextView
-                android:id="@+id/satisfiedName"
+                android:id="@+id/feedback"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_centerVertical="true"
-                android:layout_toStartOf="@id/ratingbar"
-                android:fontFamily="@font/axiforma_semibold"
-                android:text="Rohan Bhardwaj"
-                android:maxLines="1"
-                android:textColor="@color/black"
-                android:textSize="15sp" />
-
-            <RatingBar
-                android:id="@+id/ratingbar"
-                style="@style/Widget.AppCompat.RatingBar.Indicator"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                android:layout_marginEnd="-30dp"
-                android:numStars="5"
-                android:rating="1"
-                android:scaleX="0.7"
-                android:scaleY="0.7"
-                android:theme="@style/AppTheme"
-                android:secondaryProgressTint="@color/colorAccent" />
+                android:layout_below="@id/satisfiedImage"
+                android:layout_marginStart="10dp"
+                android:layout_toEndOf="@id/satisfiedImage"
+                android:fontFamily="@font/axiforma_regular"
+                android:lineSpacingExtra="5dp"
+                android:text="chvdgcvhcvshvchdvchjvcchjvchjcvhvcsahjcvdhjvcshjcvdhjcvshjvchjvchjvchjvhjvcdhjvhj"
+                android:textSize="11sp" />
         </RelativeLayout>
-
-        <TextView
-            android:id="@+id/feedback"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/satisfiedImage"
-            android:layout_toEndOf="@id/satisfiedImage"
-            android:textSize="11sp"
-            android:text="chvdgcvhcvshvchdvchjvcchjvchjcvhvcsahjcvdhjvcshjcvdhjcvshjvchjvchjvchjvhjvcdhjvhj"
-            android:layout_marginStart="10dp"
-            android:lineSpacingExtra="5dp"
-            android:fontFamily="@font/axiforma_regular"/>
-    </RelativeLayout>
-</androidx.cardview.widget.CardView>
+    </androidx.cardview.widget.CardView>
+</layout>

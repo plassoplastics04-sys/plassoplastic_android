@@ -17,14 +17,14 @@ public class InternetConnected extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
         boolean status = isNetworkAvailable(context);
-        showLog("" + status);
-        if (callback != null) {
-            try {
-                callback.onNetworkChanged(status);
-            }catch (Exception ignored){
+            showLog("" + status);
+            if (callback != null) {
+                try {
+                    callback.onNetworkChanged(status);
+                }catch (Exception ignored){
 
+                }
             }
-        }
     }
 
     public InternetConnected(NetworkChangeCallback callback) {
@@ -37,16 +37,15 @@ public class InternetConnected extends BroadcastReceiver {
 
     private boolean isNetworkAvailable(Context context) {
         try {
-            ConnectivityManager cm =
-                    (ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE);
-            NetworkInfo networkInfo = cm.getActiveNetworkInfo();
-            return (networkInfo != null && networkInfo.isConnectedOrConnecting());
+                ConnectivityManager cm =
+                        (ConnectivityManager)context.getSystemService(Context.CONNECTIVITY_SERVICE);
+                NetworkInfo networkInfo = cm.getActiveNetworkInfo();
+                return (networkInfo != null && networkInfo.isConnectedOrConnecting());
         } catch (NullPointerException e) {
             showLog(e.getLocalizedMessage());
             return false;
         }
     }
-
     private void showLog(String message) {
         Log.e("NetworkChangeReceiver", "" + message);
     }

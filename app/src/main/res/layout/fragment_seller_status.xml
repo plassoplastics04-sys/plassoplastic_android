@@ -1,77 +1,80 @@
-<layout xmlns:android="http://schemas.android.com/apk/res/android">
-    <RelativeLayout xmlns:tools="http://schemas.android.com/tools"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="dataList"
+            type="Boolean" />
+
+    </data>
+
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        tools:context=".fragment.seller.SellerStatusFragment">
+        android:background="@color/white"
+        tools:context=".fragment.buyer.BuyerStatusFragment">
 
-        <TextView
-            android:id="@+id/heading"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/axiforma_semibold"
-            android:text="@string/order_status"
-            android:textColor="@color/black"
-            android:textSize="24sp"
-            android:layout_margin="20dp"/>
-
-        <LinearLayout
+        <RelativeLayout
+            android:id="@+id/topLayout"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_below="@id/heading"
-            android:orientation="vertical">
-
-            <com.facebook.shimmer.ShimmerFrameLayout
-                android:id="@+id/shimmer_view_container"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:orientation="vertical"
-                android:visibility="visible">
-
-                <include layout="@layout/shimmer_recylerview" />
-
-            </com.facebook.shimmer.ShimmerFrameLayout>
-
-            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:id="@+id/swipeRefresh"
-                android:overScrollMode="never"
-                android:layout_gravity="center">
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/orderRecycler"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:visibility="gone"
-                    android:layoutAnimation="@anim/layout_animation_from_bottom"
-                    tools:listitem="@layout/available_card" />
-            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:id="@+id/noDataLayout"
-            android:visibility="gone"
-            android:orientation="vertical"
-            android:layout_centerInParent="true">
-
-            <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="@mipmap/nodata"/>
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginVertical="10dp">
 
             <TextView
+                android:id="@+id/idRequestStatusText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="31dp"
                 android:fontFamily="@font/axiforma_semibold"
-                android:text="@string/no_data_found"
+                android:text="@string/request_status"
                 android:textColor="@color/black"
-                android:textSize="21dp" />
-        </LinearLayout>
+                android:textSize="24dp" />
+
+            <ImageButton
+                android:id="@+id/filterButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:background="@android:color/transparent"
+                android:src="@mipmap/filter"
+                android:visibility="@{dataList?View.VISIBLE:View.GONE}" />
+        </RelativeLayout>
+
+
+        <RelativeLayout
+            android:id="@+id/tabLayout"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_below="@id/topLayout"
+            android:layout_marginHorizontal="20dp"
+            android:background="@drawable/tab_round"
+            android:padding="3dp">
+
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/tabs"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent"
+                app:tabBackground="@drawable/tab_background"
+                app:tabGravity="fill"
+                app:tabIndicatorHeight="0dp"
+                app:tabRippleColor="@null"
+                app:tabSelectedTextColor="@color/black"
+                app:tabTextAppearance="@style/MineCustomTabText"
+                app:tabTextColor="@color/textColor" />
+        </RelativeLayout>
+
+        <FrameLayout
+            android:id="@+id/fragment_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@id/tabLayout"
+            android:layout_marginTop="10dp" />
+
     </RelativeLayout>
 </layout>
+

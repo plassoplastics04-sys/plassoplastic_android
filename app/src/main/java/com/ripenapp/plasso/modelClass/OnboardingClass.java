@@ -1,4 +1,7 @@
 package com.ripenapp.plasso.modelClass;
+
+import android.widget.ImageView;
+
 public class OnboardingClass {
     private String heading;
     private String message;

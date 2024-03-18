@@ -1,19 +1,45 @@
-<layout xmlns:android="http://schemas.android.com/apk/res/android">
-    <RelativeLayout xmlns:tools="http://schemas.android.com/tools"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <variable
+            name="data"
+            type="Boolean" />
+
+    </data>
+
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:background="@color/white"
         tools:context=".fragment.buyer.BuyerStatusFragment">
 
         <TextView
             android:id="@+id/heading"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="20dp"
             android:fontFamily="@font/axiforma_semibold"
-            android:text="@string/order_status"
+            android:text="@string/request_status"
             android:textColor="@color/black"
-            android:textSize="24sp"
-            android:layout_margin="20dp"/>
+            android:textSize="24sp" />
+
+        <ImageView
+            android:id="@+id/idFilter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_marginVertical="20dp"
+            android:layout_marginEnd="20dp"
+            android:src="@mipmap/filter"
+            android:visibility="@{data?View.VISIBLE:View.GONE}" />
 
         <RelativeLayout
             android:id="@+id/tabLayout"
@@ -44,7 +70,8 @@
             android:layout_height="match_parent"
             android:layout_below="@id/tabLayout"
             android:layout_marginTop="20dp"
-            android:layout_marginBottom="30dp"/>
+            android:layout_marginBottom="30dp" />
 
     </RelativeLayout>
 </layout>
+

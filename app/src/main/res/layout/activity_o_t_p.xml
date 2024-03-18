@@ -1,15 +1,19 @@
-<layout>
-    <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-        xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@color/white"
         tools:context=".activity.OTPActivity">
 
         <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="0dp"
             android:fillViewport="true"
+            android:layout_alignParentTop="true"
+            android:layout_above="@id/verifyButton"
             android:isScrollContainer="false">
 
             <RelativeLayout
@@ -33,8 +37,8 @@
                     android:layout_below="@id/backButton"
                     android:layout_marginHorizontal="20sp"
                     android:layout_marginTop="30dp"
-                    android:text="@string/otp_verification"
                     android:fontFamily="@font/tiempostext_bold"
+                    android:text="@string/otp_verification"
                     android:textColor="@color/black"
                     android:textSize="30dp"
                     android:textStyle="bold" />
@@ -46,29 +50,29 @@
                     android:layout_below="@id/otpVerification"
                     android:layout_marginHorizontal="20sp"
                     android:layout_marginTop="20dp"
-                    android:textColor="@color/black"
                     android:alpha="0.64"
                     android:fontFamily="@font/axiforma_medium"
                     android:text="@string/enter_the_otp_you_received_to"
+                    android:textColor="@color/black"
                     android:textSize="17sp" />
 
                 <RelativeLayout
                     android:id="@+id/changeLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_below="@id/recieveTo"
                     android:layout_marginStart="20sp"
-                    android:layout_marginTop="15sp"
-                    android:layout_below="@id/recieveTo">
+                    android:layout_marginTop="15sp">
 
                     <TextView
                         android:id="@+id/mobNumber"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
                         android:fontFamily="@font/axiforma_bold"
                         android:text="+919891456789 "
                         android:textColor="@color/black"
-                        android:layout_alignParentStart="true"
-                        android:layout_centerVertical="true"
                         android:textSize="21dp" />
 
                     <TextView
@@ -77,9 +81,9 @@
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
                         android:layout_marginEnd="10dp"
+                        android:fontFamily="@font/axiforma_bold"
                         android:padding="10dp"
                         android:text="Change"
-                        android:fontFamily="@font/axiforma_bold"
                         android:textColor="@color/colorPrimary"
                         android:textSize="17sp" />
                 </RelativeLayout>
@@ -90,23 +94,24 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/changeLayout"
+                    android:layout_centerHorizontal="true"
                     android:layout_marginTop="30dp"
                     android:cursorVisible="true"
-                    android:layout_centerHorizontal="true"
                     android:fontFamily="@font/axiforma_semibold"
                     android:inputType="number"
                     android:textColor="@color/black"
-                    app:itemCount="4"
-                    app:itemRadius="12dp"
                     android:textSize="25sp"
-                    app:itemSpacing="0dp"
-                    app:itemHeight="65dp"
                     android:textStyle="bold"
+                    app:itemCount="4"
+                    app:itemHeight="65dp"
+                    app:itemRadius="12dp"
+                    app:itemSpacing="0dp"
                     app:itemWidth="65dp"
                     app:lineColor="#C6C0C0"
                     app:lineWidth="1dp"
                     app:viewType="rectangle">
-                    <requestFocus/>
+
+                    <requestFocus />
                 </com.chaos.view.PinView>
 
                 <TextView
@@ -116,11 +121,11 @@
                     android:layout_below="@id/pinview"
                     android:layout_centerHorizontal="true"
                     android:layout_marginTop="20sp"
-                    android:textSize="15sp"
-                    android:fontFamily="@font/axiforma_medium"
-                    android:textColor="@color/buttonGrayColor"
                     android:layout_marginBottom="100dp"
-                    android:text="@string/resend_code" />
+                    android:fontFamily="@font/axiforma_medium"
+                    android:text="@string/resend_code"
+                    android:textColor="@color/buttonGrayColor"
+                    android:textSize="15sp" />
 
             </RelativeLayout>
         </ScrollView>

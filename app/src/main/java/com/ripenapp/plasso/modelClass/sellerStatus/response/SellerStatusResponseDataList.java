@@ -2,9 +2,10 @@ package com.ripenapp.plasso.modelClass.sellerStatus.response;
 
 import com.google.gson.annotations.SerializedName;
 import com.ripenapp.plasso.modelClass.orderStatusRequest.response.QuantityUnitResponse;
-import com.ripenapp.plasso.modelClass.scrapColor.response.ScrapColorResponseData;
-import com.ripenapp.plasso.modelClass.scrapType.ScrapTypeData;
+import com.ripenapp.plasso.modelClass.sellerHome.OrderImage;
 import com.ripenapp.plasso.modelClass.sellerOrderDetails.response.SellerDetailsResponseScrapType;
+
+import java.util.ArrayList;
 
 public class SellerStatusResponseDataList {
     @SerializedName("id")
@@ -29,6 +30,20 @@ public class SellerStatusResponseDataList {
     private String scrap_type_color;
     @SerializedName("quantity_unit")
     private QuantityUnitResponse quantity_unit;
+    @SerializedName("price")
+    private String price;
+    @SerializedName("seller_product_images")
+    private ArrayList<OrderImage> sellerProductImage;
+
+    public ArrayList<OrderImage> getSellerProductImage() {
+        if(sellerProductImage == null) return new ArrayList<>();
+        else return sellerProductImage;
+    }
+
+    public void setSellerProductImage(ArrayList<OrderImage> sellerProductImage) {
+        this.sellerProductImage = sellerProductImage;
+    }
+
     public int getId() {
         return id;
     }
@@ -115,5 +130,13 @@ public class SellerStatusResponseDataList {
 
     public void setQuantity_unit(QuantityUnitResponse quantity_unit) {
         this.quantity_unit = quantity_unit;
+    }
+
+    public String getPrice() {
+        return price;
+    }
+
+    public void setPrice(String price) {
+        this.price = price;
     }
 }

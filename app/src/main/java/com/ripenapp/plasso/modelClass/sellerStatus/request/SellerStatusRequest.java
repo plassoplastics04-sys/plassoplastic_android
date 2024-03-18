@@ -5,7 +5,7 @@ import com.google.gson.annotations.SerializedName;
 import java.util.List;
 
 public class SellerStatusRequest {
-    @SerializedName("product_status_type")
+    @SerializedName("order_status_type")
     private int product_status_type;
     @SerializedName("scrap_type")
     private List<String> scrap_type;

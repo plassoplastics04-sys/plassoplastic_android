@@ -5,6 +5,9 @@ import com.ripenapp.plasso.modelClass.orderStatusRequest.response.OrderStatusReq
 import com.ripenapp.plasso.modelClass.orderStatusRequest.response.OrderStatusRequestProduct;
 import com.ripenapp.plasso.modelClass.orderStatusRequest.response.OrderStatusRequestScrapType;
 import com.ripenapp.plasso.modelClass.orderStatusRequest.response.QuantityUnitResponse;
+import com.ripenapp.plasso.modelClass.productDetails.response.ProductDetailResponseImage;
+
+import java.util.List;
 
 public class HistoryResponseDataList {
     @SerializedName("id")
@@ -57,6 +60,8 @@ public class HistoryResponseDataList {
     private String updated_at;
     @SerializedName("requested_on")
     private String requested_on;
+    @SerializedName("validity")
+    private String validity;
     @SerializedName("product")
     private OrderStatusRequestProduct product;
     @SerializedName("scrap_type")
@@ -65,6 +70,8 @@ public class HistoryResponseDataList {
     private String scrap_type_color;
     @SerializedName("quantity_unit")
     private QuantityUnitResponse quantity_unit;
+    @SerializedName("product_images")
+    private List<ProductDetailResponseImage> product_images;
     public int getId() {
         return id;
     }
@@ -295,5 +302,21 @@ public class HistoryResponseDataList {
 
     public void setQuantity_unit(QuantityUnitResponse quantity_unit) {
         this.quantity_unit = quantity_unit;
+    }
+
+    public String getValidity() {
+        return validity;
+    }
+
+    public void setValidity(String validity) {
+        this.validity = validity;
+    }
+
+    public List<ProductDetailResponseImage> getProduct_images() {
+        return product_images;
+    }
+
+    public void setProduct_images(List<ProductDetailResponseImage> product_images) {
+        this.product_images = product_images;
     }
 }

@@ -4,6 +4,7 @@
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@color/white"
         tools:context=".activity.ViewAllActivity">
 
         <RelativeLayout
@@ -39,8 +40,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            tools:listitem="@layout/available_card"
+            tools:listitem="@layout/avaliable_card1"
             android:elevation="20dp"
+            tools:itemCount="2"
             android:layout_below="@id/toolbar"
             android:nestedScrollingEnabled="false" />
     </RelativeLayout>

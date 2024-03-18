@@ -56,6 +56,13 @@ public class OrderStatusDetailResponseProduct {
     private String scrap_type_color;
     @SerializedName("product_images")
     private List<ProductDetailResponseImage> product_images;
+    @SerializedName("condition_of_scrap")
+    private String condition_of_scrap;
+    @SerializedName("supply_type")
+    private String supply_type;
+    @SerializedName("expected_price")
+    private String expected_price;
+
     public int getId() {
         return id;
     }
@@ -254,5 +261,29 @@ public class OrderStatusDetailResponseProduct {
 
     public void setProduct_images(List<ProductDetailResponseImage> product_images) {
         this.product_images = product_images;
+    }
+
+    public String getCondition_of_scrap() {
+        return condition_of_scrap;
+    }
+
+    public void setCondition_of_scrap(String condition_of_scrap) {
+        this.condition_of_scrap = condition_of_scrap;
+    }
+
+    public String getSupply_type() {
+        return supply_type;
+    }
+
+    public void setSupply_type(String supply_type) {
+        this.supply_type = supply_type;
+    }
+
+    public String getExpected_price() {
+        return expected_price;
+    }
+
+    public void setExpected_price(String expected_price) {
+        this.expected_price = expected_price;
     }
 }

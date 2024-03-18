@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+        <variable
+            name="position"
+            type="Integer" />
+
+
+        <variable
+            name="image"
+            type="String" />
+
+        <variable
+            name="click"
+            type="com.ripenapp.plasso.adapter.sellerAdapter.SellerItemImageAdapter.ClickEvents" />
+    </data>
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="142dp"
+        android:layout_height="75dp"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginBottom="15sp"
+        app:cardCornerRadius="12dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/imageView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:onClick="@{()->click.imageCLick(position)}"
+                android:scaleType="centerCrop"
+                android:setImage="@{image}"
+                android:src="@mipmap/image" />
+
+            <ImageView
+                android:id="@+id/idRemove"
+                android:layout_width="24dp"
+                android:layout_height="17dp"
+                android:layout_alignParentTop="true"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="5dp"
+                android:padding="5dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/remove_icon" />
+
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+</layout>

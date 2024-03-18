@@ -1,7 +1,23 @@
 package com.ripenapp.plasso.retrofit;
 
+import com.ripenapp.plasso.modelClass.appVersion.VersionRequest;
 import com.ripenapp.plasso.modelClass.appVersion.VersionResponseWrapper;
 import com.ripenapp.plasso.modelClass.application.ApplicationResponseWrapper;
+import com.ripenapp.plasso.modelClass.buyerRequestNow.Request;
+import com.ripenapp.plasso.modelClass.deleteAccount.response.DeleteAccountResponseModel;
+import com.ripenapp.plasso.modelClass.deleteAccount.response.SellerDeleteAccountResponseModel;
+import com.ripenapp.plasso.modelClass.mobileNumberVerification.NumberRequest;
+import com.ripenapp.plasso.modelClass.otp.request.SendOtpRequestModel;
+import com.ripenapp.plasso.modelClass.otp.response.SendOtpResponseModel;
+import com.ripenapp.plasso.modelClass.otp.response.VerifyOtpResponseModel;
+import com.ripenapp.plasso.modelClass.scrapForm.ScrapForm;
+import com.ripenapp.plasso.modelClass.sellerItemDetails.SellerItemDetailResponse;
+import com.ripenapp.plasso.modelClass.sellerProductRequest.RequestNowResponse;
+import com.ripenapp.plasso.modelClass.sellerProductStatus.Request.SellerProductRequest;
+import com.ripenapp.plasso.modelClass.sellerProductStatus.response.SellerProductResponse;
+import com.ripenapp.plasso.modelClass.sellerRequestList.request.SellerRequestType;
+import com.ripenapp.plasso.modelClass.sellerRequestList.response.SellerRequestListWrapper;
+import com.ripenapp.plasso.modelClass.sellerViewAllItems.ViewAllItemsResponse;
 import com.ripenapp.plasso.modelClass.updateToken.request.UpdateTokenRequest;
 import com.ripenapp.plasso.modelClass.updateToken.response.UpdateTokenResponseWrapper;
 import com.ripenapp.plasso.modelClass.accountStatus.StatusResponseWrapper;
@@ -39,10 +55,8 @@ import com.ripenapp.plasso.modelClass.orderStatusRequest.request.OrderStatusRequ
 import com.ripenapp.plasso.modelClass.orderStatusRequest.response.OrderStatusRequestResponseWrapper;
 import com.ripenapp.plasso.modelClass.productDetails.request.ProductDetailRequest;
 import com.ripenapp.plasso.modelClass.productDetails.response.ProductDetailResponseWrapper;
-import com.ripenapp.plasso.modelClass.purchaseRequest.request.PurchaseRequest;
 import com.ripenapp.plasso.modelClass.purchaseRequest.response.PurchaseRequestResponseWrapper;
 import com.ripenapp.plasso.modelClass.saleProduct.SaleProductResponseWrapper;
-import com.ripenapp.plasso.modelClass.scrapColor.request.ScrapColorRequest;
 import com.ripenapp.plasso.modelClass.scrapColor.response.ScrapColorResponseWrapper;
 import com.ripenapp.plasso.modelClass.scrapType.ScrapTypeWrapper;
 import com.ripenapp.plasso.modelClass.sellerHome.SellerHomeResponseWrapper;
@@ -59,6 +73,7 @@ import com.ripenapp.plasso.modelClass.viewAll.request.ViewAllRequest;
 import com.ripenapp.plasso.modelClass.viewAll.response.ViewAllResponseWrapper;
 
 import okhttp3.MultipartBody;
+import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.GET;
@@ -69,6 +84,18 @@ import retrofit2.http.Query;
 public interface APIservice {
     @POST("api/login")
     Call<LoginResponseWrapper> login(@Body LoginRequest request);
+
+    @POST("api/send-otp")
+    Call<SendOtpResponseModel> sendOtp(@Body SendOtpRequestModel request);
+
+    @GET("api/verify-otp")
+    Call<VerifyOtpResponseModel> verifyOtp(@Query("mobile_no") String mobile_no, @Query("otp") String otp);
+
+    @GET("api/v2/user/delete-account")
+    Call<DeleteAccountResponseModel> deleteAccount(@Header("Authorization") String token);
+
+    @GET("api/v2/seller/delete-account")
+    Call<SellerDeleteAccountResponseModel> sellerDeleteAccount(@Header("Authorization") String token);
 
     @POST("api/signup")
     Call<SignUpResponseWrapper> signUp(@Body MultipartBody requestBody);
@@ -89,7 +116,7 @@ public interface APIservice {
     Call<ScrapColorResponseWrapper> scrapColor();
 
     @POST("api/user/view-all-product")
-    Call<ViewAllResponseWrapper> viewAllScrap(@Header("Authorization") String token, @Body ViewAllRequest request,@Query("page") int page);
+    Call<ViewAllResponseWrapper> viewAllScrap(@Header("Authorization") String token, @Body ViewAllRequest request, @Query("page") int page);
 
     @POST("api/user/order-request")
     Call<OrderRequestResponseWrapper> orderRequest(@Header("Authorization") String token, @Body OrderRequest request);
@@ -97,26 +124,23 @@ public interface APIservice {
     @POST("api/user/order-status")
     Call<OrderStatusRequestResponseWrapper> orderStatusRequest(@Header("Authorization") String token, @Body OrderStatusRequest request, @Query("page") int page);
 
-    @POST("api/user/order-details")
-    Call<OrderStatusDetailResponseWrapper> orderStatusDetail(@Header("Authorization") String token, @Body OrderStatusDetailRequest request);
-
-    @POST("api/user/custom-order-request")
+    @POST("api/user/custom-add-request")
     Call<PurchaseRequestResponseWrapper> purchaseRequest(@Header("Authorization") String token, @Body MultipartBody requestBody);
 
     @POST("api/user/rating-review")
     Call<OrderRatingResponseWrapper> orderRating(@Header("Authorization") String token, @Body OrderRatingRequest request);
 
-    @POST("api/user/order-history")
-    Call<HistoryResponseWrapper> orderHistory(@Header("Authorization") String token, @Body HistoryRequest request, @Query("page") int page);
+//    @POST("api/user/order-history")
+//    Call<HistoryResponseWrapper> orderHistory(@Header("Authorization") String token, @Body HistoryRequest request, @Query("page") int page);
 
     @GET("api/seller/check-status")
     Call<StatusResponseWrapper> sellerAccountStatus(@Header("Authorization") String token);
 
-    @GET("api/seller/home")
-    Call<SellerHomeResponseWrapper> sellerHome(@Header("Authorization") String token);
+    @POST("api/seller/home")
+    Call<SellerHomeResponseWrapper> sellerHome(@Header("Authorization") String token, @Body BuyerHomeRequest sellerHomeRequest);
 
-    @POST("api/seller/add-product")
-    Call<SaleProductResponseWrapper> saleProduct(@Header("Authorization") String token,@Body MultipartBody requestBody);
+    @POST("api/seller/custom-product")
+    Call<SaleProductResponseWrapper> saleProduct(@Header("Authorization") String token, @Body MultipartBody requestBody);
 
     @POST("api/seller/product/status")
     Call<SellerStatusResponseWrapper> sellerOrderStatus(@Header("Authorization") String token, @Body SellerStatusRequest request, @Query("page") int page);
@@ -194,8 +218,35 @@ public interface APIservice {
     Call<UnitResponseWrapper> quantityUnit();
 
     @GET("api/app-version")
-    Call<VersionResponseWrapper> appVersion();
+    Call<VersionResponseWrapper> appVersion(@Query("app_type")String app_type);
 
     @GET("api/application")
     Call<ApplicationResponseWrapper> applicationType();
+
+    @GET("api/scrap-form")
+    Call<ScrapForm> scrapForm();
+
+    @POST("api/user/order-details")
+    Call<SellerProductResponse> orderStatusDetail(@Header("Authorization") String token, @Body OrderStatusDetailRequest request);
+
+    @POST("api/seller/item-details")
+    Call<SellerItemDetailResponse> sellerItemDetails(@Header("Authorization") String token, @Body OrderStatusDetailRequest request);
+
+    @POST("api/seller/view-all-item")
+    Call<ViewAllItemsResponse> sellerViewAllItem(@Header("Authorization") String token, @Body ViewAllRequest request);
+
+    @POST("api/seller/request-now")
+    Call<RequestNowResponse> sellerRequestNow(@Header("Authorization") String token, @Body RequestBody request);
+
+    @POST("api/mobile-no")
+    Call<RequestNowResponse> mobileNumberVerification(@Header("Authorization") String token, @Body NumberRequest request);
+
+    @POST("api/seller/product/status")
+    Call<SellerRequestListWrapper> sellerRequestList(@Header("Authorization") String token, @Body SellerRequestType requestType);
+
+    @POST("api/seller/product/status-details")
+    Call<SellerProductResponse> sellerProductStatus(@Header("Authorization") String token, @Body SellerProductRequest productRequest);
+
+    @POST("api/user/request-now")
+    Call<RequestNowResponse> buyerRequestNow(@Header("Authorization") String token, @Body Request buyerRequestNow);
 }

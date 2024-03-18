@@ -6,6 +6,7 @@ import android.text.TextUtils;
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.toolbox.ImageLoader;
+import com.msg91.sendotpandroid.library.internal.SendOTP;
 
 import java.io.File;
 
@@ -16,6 +17,7 @@ public class AppController extends Application {
             .getSimpleName();
     private static AppController mInstance;
     private RequestQueue mRequestQueue;
+    private ImageLoader mImageLoader;
 
     public static synchronized AppController getInstance() {
         return mInstance;

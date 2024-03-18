@@ -3,7 +3,7 @@ package com.ripenapp.plasso.modelClass.sellerRatingReview;
 import com.google.gson.annotations.SerializedName;
 
 public class SellerRatingRequest {
-    @SerializedName("seller_product_id")
+    @SerializedName("request_id")
     private int seller_product_id;
     @SerializedName("transaction")
     private String transaction;

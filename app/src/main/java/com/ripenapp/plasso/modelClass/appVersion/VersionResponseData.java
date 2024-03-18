@@ -8,7 +8,7 @@ public class VersionResponseData {
     @SerializedName("app_version")
     private String app_version;
     @SerializedName("force_update")
-    private int force_update;
+    private String force_update;
 
     public int getId() {
         return id;
@@ -26,11 +26,11 @@ public class VersionResponseData {
         this.app_version = app_version;
     }
 
-    public int getForce_update() {
+    public String getForce_update() {
         return force_update;
     }
 
-    public void setForce_update(int force_update) {
+    public void setForce_update(String force_update) {
         this.force_update = force_update;
     }
 }

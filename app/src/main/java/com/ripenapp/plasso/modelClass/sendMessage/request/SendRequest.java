@@ -3,7 +3,7 @@ package com.ripenapp.plasso.modelClass.sendMessage.request;
 import com.google.gson.annotations.SerializedName;
 
 public class SendRequest {
-    @SerializedName("seller_product_id")
+    @SerializedName("request_id")
     private String seller_product_id;
     @SerializedName("message")
     private String message;

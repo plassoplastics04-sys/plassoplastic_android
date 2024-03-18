@@ -7,6 +7,8 @@ public class ProductDetailResponseImage {
     private int id;
     @SerializedName("product_id")
     private int product_id;
+    @SerializedName("request_id")
+    private int request_id;
     @SerializedName("image")
     private String image;
     @SerializedName("created_at")
@@ -52,5 +54,13 @@ public class ProductDetailResponseImage {
 
     public void setUpdated_at(String updated_at) {
         this.updated_at = updated_at;
+    }
+
+    public int getRequest_id() {
+        return request_id;
+    }
+
+    public void setRequest_id(int request_id) {
+        this.request_id = request_id;
     }
 }

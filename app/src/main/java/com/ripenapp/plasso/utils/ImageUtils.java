@@ -6,6 +6,7 @@ import android.graphics.Canvas;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.media.ExifInterface;
+import android.util.Log;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -30,6 +31,8 @@ public class ImageUtils {
 
         int actualHeight = options.outHeight;
         int actualWidth = options.outWidth;
+        Log.e("TAG", "getCompressedBitmap1: "+actualHeight);
+        Log.e("TAG", "getCompressedBitmapp: "+actualWidth);
         float imgRatio = (float) actualWidth / (float) actualHeight;
         float maxRatio = maxWidth / maxHeight;
 

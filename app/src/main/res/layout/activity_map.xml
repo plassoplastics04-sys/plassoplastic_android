@@ -9,9 +9,9 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="48dp"
+        android:layout_below="@id/backButton"
         android:layout_marginHorizontal="20dp"
         android:layout_marginTop="8dp"
-        android:layout_below="@id/backButton"
         android:background="@drawable/round_login"
         android:backgroundTint="@color/white"
         android:elevation="10dp">
@@ -30,15 +30,16 @@
         android:layout_height="match_parent" />
 
     <ImageButton
+        android:id="@+id/backButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:src="@mipmap/back"
         android:layout_alignParentTop="true"
-        android:paddingHorizontal="20dp"
-        android:paddingVertical="10dp"
         android:layout_marginTop="10dp"
         android:background="@android:color/transparent"
-        android:id="@+id/backButton"/>
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="10dp"
+        android:src="@mipmap/back" />
+
     <LinearLayout
         android:id="@+id/bottomLayout"
         android:layout_width="match_parent"
@@ -47,10 +48,11 @@
         android:background="@drawable/bottom_round"
         android:orientation="vertical">
 
-        <TextView
+        <EditText
             android:id="@+id/address"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@null"
             android:gravity="center"
             android:padding="20sp"
             android:textColor="@color/black"

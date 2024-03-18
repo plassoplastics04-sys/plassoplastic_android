@@ -4,13 +4,13 @@
     android:id="@+id/notificationDateCard"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="20dp"
-    android:layout_marginVertical="6dp">
+    android:outlineAmbientShadowColor="@color/black">
 
     <TextView
         android:id="@+id/recent"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
         android:fontFamily="@font/axiforma_semibold"
         android:text="Recent"
         android:textAllCaps="true"
@@ -24,9 +24,10 @@
         android:layout_below="@id/recent"
         android:layout_marginHorizontal="2dp"
         android:layout_marginTop="13sp"
-        android:layout_marginBottom="4dp"
+        android:layout_margin="20dp"
         android:background="@drawable/round_white16"
-        android:elevation="2dp"
+        tools:itemCount="2"
+        android:elevation="10dp"
         android:overScrollMode="never"
         tools:listitem="@layout/notification_card" />
 </RelativeLayout>

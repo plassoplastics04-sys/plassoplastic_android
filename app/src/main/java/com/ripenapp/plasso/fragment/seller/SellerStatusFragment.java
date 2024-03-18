@@ -3,128 +3,131 @@ package com.ripenapp.plasso.fragment.seller;
 import android.content.Context;
 import android.os.Bundle;
 
-import androidx.core.content.ContextCompat;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.databinding.DataBindingUtil;
 import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.Observer;
 
-import android.os.Handler;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Toast;
 
-import com.ripenapp.plasso.R;
-import com.ripenapp.plasso.adapter.SellerScrapAdapter;
-import com.ripenapp.plasso.databinding.FragmentSellerStatusBinding;
-import com.ripenapp.plasso.modelClass.sellerStatus.request.SellerStatusRequest;
-import com.ripenapp.plasso.modelClass.sellerStatus.response.SellerStatusResponseDataList;
-import com.ripenapp.plasso.modelClass.sellerStatus.response.SellerStatusResponseWrapper;
-import com.ripenapp.plasso.preferences.PrefEntity;
-import com.ripenapp.plasso.preferences.Preferences;
-import com.ripenapp.plasso.retrofit.APIUtility;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.google.android.material.tabs.TabLayout;
+import com.ripenapp.plasso.fragment.commonFragment.BottomFragment;
 import com.ripenapp.plasso.utils.CommonUtils;
+import com.ripenapp.plasso.utils.FilterDate;
+import com.ripenapp.plasso.R;
+import com.ripenapp.plasso.databinding.FilterBottomBinding;
+import com.ripenapp.plasso.databinding.FragmentSellerStatusBinding;
+import com.ripenapp.plasso.modelClass.scrapType.ScrapTypeData;
+import com.ripenapp.plasso.modelClass.scrapType.ScrapTypeWrapper;
+import com.ripenapp.plasso.modelClass.sellerStatus.response.SellerStatusResponseDataList;
+import com.ripenapp.plasso.retrofit.APIUtility;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class SellerStatusFragment extends Fragment {
+public class SellerStatusFragment extends Fragment implements View.OnClickListener, BottomFragment.ClickInterface {
     FragmentSellerStatusBinding binding;
-    private SellerScrapAdapter adapter;
-    private boolean loading;
-    private int currentPage =1,lastPage =1;
     private Context context;
-    private List<SellerStatusResponseDataList> list = new ArrayList<>();
+    private FilterBottomBinding bindingFilter;
+    private SellerRequestStatusFragment statusFragment = new SellerRequestStatusFragment();
+    private SellerOngoingRequestFragment ongoingRequestFragment = new SellerOngoingRequestFragment();
+
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = DataBindingUtil.bind(inflater.inflate(R.layout.fragment_seller_status, container, false));
+        CommonUtils.replaceFragment(getChildFragmentManager(), statusFragment);
         context = getActivity();
-        binding.shimmerViewContainer.startShimmer();
+        tabSelect();
+        setObserver();
+        clickListeners();
         return binding.getRoot();
     }
 
+    private void setObserver() {
+        ongoingRequestFragment.isHasData().observe(getViewLifecycleOwner(), aBoolean -> {
+            binding.setDataList(aBoolean);
+        });
+        statusFragment.isHasData().observe(getViewLifecycleOwner(), aBoolean -> {
+            binding.setDataList(aBoolean);
+        });
+    }
+
     @Override
-    public void onStart() {
-        super.onStart();
-        getRequestData();
-        setPagination();
-        binding.swipeRefresh.setOnRefreshListener(() -> {
-            binding.swipeRefresh.setColorSchemeColors(ContextCompat.getColor(context,R.color.colorPrimary));
-            refreshContent();
-        });
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
     }
 
-    public void refreshContent() {
-        new Handler().postDelayed(() -> {
-            currentPage=1;
-            getRequestData();
-        }, 400);
-
+    private void clickListeners() {
+        binding.filterButton.setOnClickListener(this);
     }
 
-    private void setPagination() {
-        binding.orderRecycler.addOnScrollListener(new RecyclerView.OnScrollListener() {
+
+    private void tabSelect() {
+        binding.tabs.addTab(binding.tabs.newTab().setText(R.string.requests));
+        binding.tabs.addTab(binding.tabs.newTab().setText(R.string.ongoing_requests));
+        binding.tabs.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
             @Override
-            public void onScrolled(RecyclerView recyclerView, int dx, int dy) {
-                LinearLayoutManager layoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
-                if (layoutManager.findLastVisibleItemPosition() == (adapter.getItemCount() - 3)) {
-                    if (loading) {
-                        currentPage++;
-                        getRequestData();
-                    }
-                    loading = false;
-                }
-            }
-        });
+            public void onTabSelected(TabLayout.Tab tab) {
+                if (tab.getPosition() == 0) {
+                    statusFragment.isHasData().observe(getViewLifecycleOwner(), aBoolean -> {
+                        binding.setDataList(aBoolean);
+                    });
+                    binding.idRequestStatusText.setText(R.string.request_status);
+                    CommonUtils.replaceFragment(getChildFragmentManager(), statusFragment);
 
-        adapter = new SellerScrapAdapter(getActivity(),"status", list);
-        binding.orderRecycler.setLayoutManager(new LinearLayoutManager(getActivity()));
-        binding.orderRecycler.setAdapter(adapter);
-    }
-
-    private void getRequestData() {
-        SellerStatusRequest request = new SellerStatusRequest();
-        request.setProduct_status_type(1);
-
-        new APIUtility().sellerOrderStatus(context, false, Preferences.getStringPreference(context, PrefEntity.TOKEN), request, currentPage, new APIUtility.APIResponseListener<SellerStatusResponseWrapper>() {
-            @Override
-            public void onReceiveResponse(SellerStatusResponseWrapper response) {
-                if (response!=null && response.getStatus()==200)
-                {
-                    binding.shimmerViewContainer.stopShimmer();
-                    binding.shimmerViewContainer.setVisibility(View.GONE);
-                    binding.swipeRefresh.setRefreshing(false);
-                    lastPage = response.getData().getLast_page();
-                    if (currentPage==1){
-                        list = new ArrayList<>();
-                    }
-                    if (response.getData().getData().size()>0) {
-                        if (currentPage<=lastPage) {
-                            loading = true;
-                            binding.noDataLayout.setVisibility(View.GONE);
-                            binding.orderRecycler.setVisibility(View.VISIBLE);
-                            list.addAll(response.getData().getData());
-                            adapter.update(list);
-                        }
-                    }else {
-                        if (currentPage<=1) {
-                            binding.orderRecycler.setVisibility(View.GONE);
-                            binding.noDataLayout.setVisibility(View.VISIBLE);
-                        }
-                    }
+                } else if (tab.getPosition() == 1) {
+                    statusFragment.isHasData().observe(getViewLifecycleOwner(), aBoolean -> {
+                        binding.setDataList(aBoolean);
+                    });
+                    binding.idRequestStatusText.setText(R.string.ongoing_requests);
+                    CommonUtils.replaceFragment(getChildFragmentManager(), ongoingRequestFragment);
                 }
             }
 
             @Override
-            public void onStatusFailed(SellerStatusResponseWrapper response) {
-                CommonUtils.alert(context,response.getMessage());
+            public void onTabUnselected(TabLayout.Tab tab) {
             }
 
             @Override
-            public void onFailure() {
-                CommonUtils.alert(context,getString(R.string.somethingwentwrong));
+            public void onTabReselected(TabLayout.Tab tab) {
             }
         });
+    }
+
+    private void replaceFragment(Fragment fragment) {
+        FragmentManager fragmentManager = getChildFragmentManager();
+        FragmentTransaction transaction = fragmentManager.beginTransaction();
+        transaction.replace(R.id.fragment_container, fragment);
+        transaction.commit();
+    }
+
+    @Override
+    public void onClick(View view) {
+        switch (view.getId()) {
+            case R.id.filterButton:
+                BottomFragment bottomFragment = new BottomFragment(this);
+                bottomFragment.show(getActivity().getSupportFragmentManager(), "s");
+                break;
+        }
+    }
+
+    @Override
+    public void onClick(@NonNull ArrayList<String> array, @NonNull String fromDate, @NonNull String toDate) {
+        if (binding.tabs.getSelectedTabPosition() == 0)
+            statusFragment.getFilter(array, fromDate, toDate);
+        else ongoingRequestFragment.getFilter(array, fromDate, toDate);
     }
 }
