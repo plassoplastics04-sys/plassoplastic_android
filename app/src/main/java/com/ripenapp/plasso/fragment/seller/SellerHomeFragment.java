@@ -246,14 +246,15 @@ public class SellerHomeFragment extends Fragment implements View.OnClickListener
                             binding.indicatorBanner.setVisibility(View.GONE);
                         }
 
-//                        if (response.getData().getAdvertisement().size() > 0) {
-//                            binding.addViewPager.setVisibility(View.VISIBLE);
-//                            binding.indicatorAdd.setVisibility(View.VISIBLE);
-//                            setBanner(response.getData().getAdvertisement(), "add");
-//                        } else {
-//                            binding.addViewPager.setVisibility(View.GONE);
-//                            binding.indicatorAdd.setVisibility(View.GONE);
-//                        }
+                        /*changes by aman*/
+                       if (response.getData().getAdvertisement().size() > 0) {
+                            binding.addViewPager.setVisibility(View.VISIBLE);
+                            binding.indicatorAdd.setVisibility(View.VISIBLE);
+                            setBanner(response.getData().getAdvertisement(), "add");
+                        } else {
+                            binding.addViewPager.setVisibility(View.GONE);
+                            binding.indicatorAdd.setVisibility(View.GONE);
+                        }
                         if (response.getData().getBuyerRequestDataList().size() > 0) {
                             binding.availableLayout.setVisibility(View.VISIBLE);
                             sellerProductList.clear();
