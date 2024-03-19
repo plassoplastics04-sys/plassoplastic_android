@@ -144,7 +144,7 @@
                             app:piv_unselectedColor="@color/textColor"
                             app:piv_viewPager="@id/bannerViewpager" />
 
-                        <!--<androidx.viewpager.widget.ViewPager
+                        <androidx.viewpager.widget.ViewPager
                             android:id="@+id/addViewPager"
                             android:layout_width="match_parent"
                             android:layout_height="155dp"
@@ -170,7 +170,6 @@
                             app:piv_selectedColor="@color/colorPrimary"
                             app:piv_unselectedColor="@color/textColor"
                             app:piv_viewPager="@id/addViewPager" />
--->
                         <RelativeLayout
                             android:id="@+id/availableLayout"
                             android:layout_width="match_parent"
@@ -220,7 +219,7 @@
                             android:id="@+id/ratingLayout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:visibility="gone"
+                            android:visibility="visible"
                             android:layout_below="@id/availableLayout"
                             android:layout_marginTop="4dp">
 

@@ -64,6 +64,7 @@ public class SellerHomeFragment extends Fragment implements View.OnClickListener
     private static final String TAG = "BuyerHomeFragment";
     private Handler handler;
     private int count;
+    private int count1;
     private String lat = "", lon = "", address = "", tryAgain = "";
     private AvailableScrapAdapterSeller availableScrapAdapterSeller;
     private LoginResponseData loginResponseData = new LoginResponseData();
@@ -73,19 +74,20 @@ public class SellerHomeFragment extends Fragment implements View.OnClickListener
     private InternetConnected internetConnected;
     private ArrayList<BuyerRequestData> sellerProductList = new ArrayList<>();
     private List<BuyerHomeResponseBanner> bannerList = new ArrayList<>();
+    private List<BuyerHomeResponseBanner> addList = new ArrayList<>();
     private Runnable runnable;
 
-//    private Runnable runnable1 = new Runnable() {
-//        @Override
-//        public void run() {
-//            if (count1 == addList.size() - 1)
-//                count1 = 0;
-//            else
-//                count1++;
-//            binding.addViewPager.setCurrentItem(count1, true);
-//            handler.postDelayed(this, 5000);
-//        }
-//    };
+    private Runnable runnable1 = new Runnable() {
+        @Override
+        public void run() {
+            if (count1 == addList.size() - 1)
+                count1 = 0;
+            else
+                count1++;
+            binding.addViewPager.setCurrentItem(count1, true);
+            handler.postDelayed(this, 5000);
+        }
+    };
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -230,7 +232,7 @@ public class SellerHomeFragment extends Fragment implements View.OnClickListener
         new APIUtility().sellerHome(context, false, Preferences.getStringPreference(context, PrefEntity.TOKEN), sellerHomeRequest, new APIUtility.APIResponseListener<SellerHomeResponseWrapper>() {
             @Override
             public void onReceiveResponse(SellerHomeResponseWrapper response) {
-                Log.d(TAG, "onReceiveResponse: " + new Gson().toJson(response));
+                Log.d(TAG, "onReceiveResponsdsddsasasse: " + new Gson().toJson(response));
 
                 if (response != null && response.getStatus() == 200) {
                     if (isAdded()) {
@@ -264,13 +266,15 @@ public class SellerHomeFragment extends Fragment implements View.OnClickListener
                             binding.availableLayout.setVisibility(View.GONE);
                         }
                         if (response.getData().getRating().size() > 0) {
-                            binding.ratingLayout.setVisibility(View.VISIBLE);
+                            /*commeted by aman*/
+                          //  binding.ratingLayout.setVisibility(View.VISIBLE);
                             ratingAdapter = new RatingSellerAdapter(context, response.getData().getRating());
                             binding.ratingRecycler.setLayoutManager(new LinearLayoutManager(context));
                             binding.ratingRecycler.setAdapter(ratingAdapter);
 
                         } else
                             binding.ratingLayout.setVisibility(View.GONE);
+                        Log.e(TAG, "onReceiveResponadsdsdse: "+response.getData().getBuyerRequestDataList().size() );
                         if (response.getData().getBuyerRequestDataList().size() > 0) {
                             Log.d(TAG, "onReceiveRespone: "+new Gson().toJson(response.getData().getBuyerRequestDataList()));
                             sellerProductList.clear();
@@ -336,17 +340,17 @@ public class SellerHomeFragment extends Fragment implements View.OnClickListener
             handler = new Handler();
             count = 0;
             handler.post(runnable);
+
+        } else if (type.equals("add")) {
+            addList.clear();
+            addList = list;
+            viewPagerAdapter = new ViewPagerAdapter(context, list, type);
+            binding.addViewPager.setAdapter(viewPagerAdapter);
+            binding.addViewPager.setPageMargin(40);
+            handler = new Handler();
+            count1 = 0;
+            handler.post(runnable1);
         }
-//        } else if (type.equals("add")) {
-//            addList.clear();
-//            addList = list;
-//            viewPagerAdapter = new ViewPagerAdapter(context, list, type);
-//            binding.addViewPager.setAdapter(viewPagerAdapter);
-//            binding.addViewPager.setPageMargin(40);
-//            handler = new Handler();
-//            count1 = 0;
-//            handler.post(runnable1);
-//        }
     }
 
     @Override

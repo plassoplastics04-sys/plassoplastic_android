@@ -236,11 +236,17 @@ public class BuyerHomeFragment extends Fragment implements View.OnClickListener,
                     } else
                         binding.bannerViewpager.setVisibility(View.GONE);
 
-//                    if (response.getData().getAdvertisement().size()>0) {
-//                        binding.addViewPager.setVisibility(View.VISIBLE);
-//                        setBanner(response.getData().getAdvertisement(), "add");
-//                    }else
-//                        binding.addViewPager.setVisibility(View.GONE);
+                    if (response.getData().getAdvertisement().size()>0) {
+
+                        // commented by aman
+                      //  binding.addViewPager.setVisibility(View.VISIBLE);
+
+
+                        binding.addViewPager.setVisibility(View.GONE);
+
+                        setBanner(response.getData().getAdvertisement(), "add");
+                    }else
+                        binding.addViewPager.setVisibility(View.GONE);
 
                     if (response.getData().getProducts().size() > 0) {
                         binding.availableLayout.setVisibility(View.VISIBLE);
@@ -252,7 +258,11 @@ public class BuyerHomeFragment extends Fragment implements View.OnClickListener,
                     }
 
                     if (response.getData().getRating().size() > 0) {
+
+                        /*commented by aman*/
                        // binding.ratingLayout.setVisibility(View.VISIBLE);
+                        binding.ratingLayout.setVisibility(View.GONE);
+
                         ratingAdapter = new RatingAdapter(context, response.getData().getRating());
                         binding.ratingRecycler.setLayoutManager(new LinearLayoutManager(context));
                         binding.ratingRecycler.setAdapter(ratingAdapter);

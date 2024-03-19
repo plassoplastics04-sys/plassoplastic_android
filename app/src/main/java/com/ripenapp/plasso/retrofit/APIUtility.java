@@ -95,9 +95,9 @@ public class APIUtility {
 
     //    public static final String BASE_URL = "http://15.207.35.97/plasso-plastic/"; //Development
     // public static final String BASE_URL = "https://plassobe.com/";
-    public static final String BASE_URL = "https://plassobe.com/"; //LIVE
+      public static final String BASE_URL = "https://plassobe.com/"; //LIVE
 
-//    public static final String BASE_URL = "http://15.207.35.97/plasso-plastic/"; //LIVE
+ //   public static final String BASE_URL = "http://15.207.35.97/plasso-plastic/"; //Development
     private APIservice apIservice = null;
 
     private static final String TAG = "APIUtility";

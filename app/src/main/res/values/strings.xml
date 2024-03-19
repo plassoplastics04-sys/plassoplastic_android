@@ -231,6 +231,8 @@
     <string name="supply">Supply</string>
     <string name="quantity_required">Quantity required</string>
     <string name="quantity_availabe">Quantity Available</string>
+
+
     <string name="our_price">Our Price</string>
     <string name="your_price_unit">Your Price/Unit</string>
     <string name="rupees">₹</string>

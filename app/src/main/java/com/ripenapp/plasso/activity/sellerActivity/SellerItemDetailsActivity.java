@@ -4,19 +4,30 @@ import static android.Manifest.permission.ACCESS_FINE_LOCATION;
 import static androidx.databinding.DataBindingUtil.bind;
 import static androidx.databinding.DataBindingUtil.setContentView;
 
+import static com.ripenapp.plasso.utils.CommonUtils.getRealPathFromURI;
+
 import android.Manifest;
 import android.app.Activity;
+import android.app.Dialog;
+import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
 import android.location.Address;
 import android.location.Geocoder;
 import android.location.Location;
 import android.location.LocationListener;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.provider.Settings;
 import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResult;
@@ -26,6 +37,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.databinding.DataBindingUtil;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -43,6 +55,7 @@ import com.karumi.dexter.listener.multi.MultiplePermissionsListener;
 import com.ripenapp.plasso.activity.commonActivity.MapActivity;
 import com.ripenapp.plasso.adapter.commonAdapter.ImageAdapter;
 import com.ripenapp.plasso.databinding.ActivitySellerItemDetailsBinding;
+import com.ripenapp.plasso.databinding.ImagePickerLayoutBinding;
 import com.ripenapp.plasso.utils.CurrentLocationMapClass;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.adapter.sellerAdapter.SellerItemImageAdapter;
@@ -65,6 +78,12 @@ import java.util.List;
 public class SellerItemDetailsActivity extends AppCompatActivity implements View.OnClickListener, LocationListener {
     private ActivitySellerItemDetailsBinding binding;
     private Context context;
+    private Dialog dialog;
+
+    private String imgPath="";
+
+
+    private Uri imageUri;
     private ArrayList<OrderImage> orderImageList = new ArrayList<>();
     private String productId = "";
     private String creditStatus = "", address = "", city = "", state = "", pinCode = "";
@@ -88,7 +107,7 @@ public class SellerItemDetailsActivity extends AppCompatActivity implements View
         // CurrentLocationMapClass.requestPermission(context);
         getAddress();
         requestPermission();
-        checkCameraPermission();
+       // checkCameraPermission();
     }
 
 
@@ -223,8 +242,11 @@ public class SellerItemDetailsActivity extends AppCompatActivity implements View
             binding.idSupply.setText(data.getDetails().getSupply_type());
             if (data.getRemaining_quantity() != null && !data.getRemaining_quantity().equals("0.0")) {
                 binding.idQuantity.setText(data.getRemaining_quantity() + " " + data.getQuantityUnit().getUnitName());
+                Log.e("TAG", "setRequestedData: "+data.getRemaining_quantity() );
             } else {
                 binding.idQuantity.setText(data.getQuantity() + " " + data.getQuantityUnit().getUnitName());
+                Log.e("TAG", "setRequestedData23: "+data.getQuantity());
+
             }
             if (data.getIs_price_visible().equals("1")) {
                 binding.idExpectedPriceLayout.setVisibility(View.VISIBLE);
@@ -283,33 +305,154 @@ public class SellerItemDetailsActivity extends AppCompatActivity implements View
                 break;
             case R.id.addImageButton:
                 if (!isTrue) {
-                    checkCameraPermission();
+                  // checkCameraPermission();
+                    selectImages();
+
                 }
-                selectImages();
+               // selectImages();
                 break;
         }
     }
 
     private void selectImages() {
-        Intent intent = new Intent(this, FilePickerActivity.class);
-        intent.putExtra(FilePickerActivity.CONFIGS, new Configurations.Builder()
-                .setCheckPermission(isTrue)
-                .setSuffixes("jpg,png")
-                .setSingleChoiceMode(false)
-                .setSelectedMediaFiles(docList)
-                .setShowFiles(false)
-                .setShowImages(true)
-                .setShowAudios(false)
-                .setShowVideos(false)
-                .setIgnoreNoMedia(false)
-                .enableVideoCapture(false)
-                .enableImageCapture(true)
-                .setIgnoreHiddenFile(true)
-                .setMaxSelection(5)
-                .build());
-        someActivityResultLauncher.launch(intent);
+//        Intent intent = new Intent(this, FilePickerActivity.class);
+//        intent.putExtra(FilePickerActivity.CONFIGS, new Configurations.Builder()
+//                .setCheckPermission(isTrue)
+//                .setSuffixes("jpg,png")
+//                .setSingleChoiceMode(false)
+//                .setSelectedMediaFiles(docList)
+//                .setShowFiles(false)
+//                .setShowImages(true)
+//                .setShowAudios(false)
+//                .setShowVideos(false)
+//                .setIgnoreNoMedia(false)
+//                .enableVideoCapture(false)
+//                .enableImageCapture(true)
+//                .setIgnoreHiddenFile(true)
+//                .setMaxSelection(5)
+//                .build());
+//        someActivityResultLauncher.launch(intent);
+
+
+        String[] permission = new String[]{};
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            permission = new String[]{Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.CAMERA};
+        } else
+            permission = new String[]{Manifest.permission.CAMERA, Manifest.permission.READ_EXTERNAL_STORAGE};
+
+
+        if (ContextCompat.checkSelfPermission(context,Manifest.permission.CAMERA)== PackageManager.PERMISSION_GRANTED
+                && (ContextCompat.checkSelfPermission(context,Manifest.permission.READ_EXTERNAL_STORAGE)== PackageManager.PERMISSION_GRANTED) || ContextCompat.checkSelfPermission(context,Manifest.permission.READ_MEDIA_IMAGES)== PackageManager.PERMISSION_GRANTED) {
+            openImagePicker();
+        } else {
+            requestPermissions(permission,100);
+            Toast.makeText(context,getString(R.string.allow_permission), Toast.LENGTH_SHORT).show();
+        }
 
     }
+
+    private void openImagePicker() {
+
+        dialog = new Dialog(context, R.style.Theme_Design_BottomSheetDialog);
+        LayoutInflater layoutInflater = LayoutInflater.from(context);
+        ImagePickerLayoutBinding binding1 = DataBindingUtil.inflate(layoutInflater, R.layout.image_picker_layout, null, false);
+        dialog.setContentView(binding1.getRoot());
+
+        Window window = dialog.getWindow();
+        window.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
+        //File imageFile = null;
+
+        binding1.camera.setOnClickListener(view -> {
+            ContentValues values = new ContentValues();
+            values.put(MediaStore.Images.Media.TITLE, "New Picture");
+            values.put(MediaStore.Images.Media.DESCRIPTION, "From your Camera");
+            imageUri = context.getContentResolver().insert(
+                    MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+            Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+            intent.putExtra(MediaStore.EXTRA_OUTPUT, imageUri);
+            Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+            startForCamera.launch(takePictureIntent);
+            dialog.dismiss();
+        });
+        binding1.gallery.setOnClickListener(view -> {
+
+
+            Intent intent = new Intent();
+            intent.setType("image/*");
+            intent.setAction(Intent.ACTION_GET_CONTENT);
+            startForImageGallery.launch(intent);
+            dialog.dismiss();
+
+        });
+        dialog.show();
+    }
+
+
+    private ActivityResultLauncher<Intent> startForImageGallery = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result ->{
+
+
+
+        if (result.getResultCode() == Activity.RESULT_OK) {
+            Intent data = result.getData();
+            if (data.getClipData() != null) {
+                for (int i = 0; i < data.getClipData().getItemCount(); i++) {
+                    Uri imageUri = data.getClipData().getItemAt(i).getUri();
+                    imgPath = String.valueOf(CommonUtils.createFileSmall(getRealPathFromURI(context, imageUri), context));
+                    // Preferences.setPreference(TrackOrderActivity2.this,PrefEntity.IMAGEPATH,imgPath);
+                    imageList.add(imgPath);
+                    setImageAdapter();                    // Glide.with(TrackOrderActivity2.this).load(imgPath).into(binding.imgUploaded);
+                }
+            } else {
+                Uri fileUri = data.getData();
+                if (!fileUri.getPath().isEmpty()) {
+                    imgPath = String.valueOf(CommonUtils.createFileSmall(getRealPathFromURI(context, fileUri), context));
+                    // Preferences.setPreference(TrackOrderActivity2.this,PrefEntity.IMAGEPATH,imgPath);
+                }
+                imageList.add(imgPath);
+                setImageAdapter();
+            }
+
+//            Log.e("TAG", "imagePath: " + imgPath);
+
+            //  Toast.makeText(TrackOrderActivity2.this,"sdfghgfsda"+SingletonClass.getInstance().sourceLocation,Toast.LENGTH_LONG).show();
+
+
+        }
+    });
+
+
+    private ActivityResultLauncher<Intent> startForCamera=registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result ->{
+
+
+        if (result.getResultCode() == Activity.RESULT_OK) {
+            Intent data = result.getData();
+            Bitmap bitmap = (Bitmap) data.getExtras().get("data");
+            imgPath = getRealPathFromURI(context,getImageUri1(context, bitmap));
+//                        binding.secondImage.setImageBitmap(bitmap);
+            imageList.add(imgPath);
+            setImageAdapter();
+        }
+
+    });
+
+    public Uri getImageUri1(Context inContext, Bitmap inImage) {
+       /*ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+
+        inImage.compress(Bitmap.CompressFormat.JPEG, 100, bytes);
+
+        String path = MediaStore.Images.Media.insertImage(inContext.getContentResolver(), inImage, "Title" + System.currentTimeMillis(), null);
+        return Uri.parse(path);
+   */
+        String path = "";
+        try {
+            path = MediaStore.Images.Media.insertImage(context.getContentResolver(), inImage, "Cargome" + System.currentTimeMillis(), null);
+        } catch (Exception e) {
+
+        }
+
+        return Uri.parse(path);
+    }
+
 
 
     ActivityResultLauncher<Intent> someActivityResultLauncher = registerForActivityResult(
