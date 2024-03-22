@@ -1,4 +1,5 @@
 <layout xmlns:app="http://schemas.android.com/apk/res-auto">
+
     <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
@@ -16,8 +17,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:visibility="gone"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:visibility="gone">
+
                 <include layout="@layout/shimmer" />
 
             </com.facebook.shimmer.ShimmerFrameLayout>
@@ -98,11 +100,11 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@id/userName"
                     android:layout_marginHorizontal="16dp"
-                    android:layout_marginTop="20dp"
                     android:layout_marginStart="10dp"
+                    android:layout_marginTop="20dp"
                     android:layout_marginEnd="70dp"
-                    android:lineSpacingExtra="15dp"
                     android:fontFamily="@font/axiforma_semibold"
+                    android:lineSpacingExtra="15dp"
                     android:text="@string/the_best_place_to_buy_plastic_scrap"
                     android:textColor="@color/black"
                     android:textSize="24dp" />
@@ -111,8 +113,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_below="@id/rightPlace"
-                    android:fillViewport="true"
                     android:layout_marginVertical="20dp"
+                    android:fillViewport="true"
                     android:overScrollMode="never">
 
                     <RelativeLayout
@@ -133,12 +135,12 @@
                             android:layout_alignBottom="@id/bannerViewpager"
                             android:layout_centerHorizontal="true"
                             android:layout_marginBottom="10dp"
+                            android:visibility="visible"
                             app:piv_animationType="worm"
                             app:piv_autoVisibility="true"
                             app:piv_dynamicCount="false"
                             app:piv_interactiveAnimation="true"
                             app:piv_radius="4dp"
-                            android:visibility="gone"
                             app:piv_select="1"
                             app:piv_selectedColor="@color/colorPrimary"
                             app:piv_unselectedColor="@color/textColor"
@@ -148,10 +150,10 @@
                             android:id="@+id/addViewPager"
                             android:layout_width="match_parent"
                             android:layout_height="155dp"
-                            android:visibility="gone"
                             android:layout_below="@id/bannerViewpager"
                             android:layout_marginHorizontal="20dp"
-                            android:layout_marginTop="20dp" />
+                            android:layout_marginTop="20dp"
+                            android:visibility="visible" />
 
                         <com.rd.PageIndicatorView
                             android:id="@+id/indicatorAdd"
@@ -160,25 +162,26 @@
                             android:layout_alignBottom="@id/addViewPager"
                             android:layout_centerHorizontal="true"
                             android:layout_marginBottom="10dp"
+                            android:visibility="visible"
                             app:piv_animationType="worm"
                             app:piv_autoVisibility="true"
                             app:piv_dynamicCount="false"
                             app:piv_interactiveAnimation="true"
                             app:piv_radius="4dp"
                             app:piv_select="1"
-                            android:visibility="gone"
                             app:piv_selectedColor="@color/colorPrimary"
                             app:piv_unselectedColor="@color/textColor"
                             app:piv_viewPager="@id/addViewPager" />
+
                         <RelativeLayout
                             android:id="@+id/availableLayout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_below="@id/bannerViewpager"
-                            android:layout_alignParentEnd="true"
+                            android:layout_below="@id/addViewPager"
                             android:layout_alignParentStart="true"
-                            android:layout_marginBottom="10dp"
-                            android:layout_marginTop="16dp">
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginTop="16dp"
+                            android:layout_marginBottom="10dp">
 
                             <TextView
                                 android:layout_width="wrap_content"
@@ -219,9 +222,9 @@
                             android:id="@+id/ratingLayout"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:visibility="visible"
                             android:layout_below="@id/availableLayout"
-                            android:layout_marginTop="4dp">
+                            android:layout_marginTop="4dp"
+                            android:visibility="visible">
 
                             <TextView
                                 android:id="@+id/satisfied"
@@ -249,9 +252,9 @@
             </RelativeLayout>
 
             <RelativeLayout
+                android:id="@+id/homeUnverified"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:id="@+id/homeUnverified"
                 android:visibility="gone">
 
                 <ImageView
@@ -265,44 +268,44 @@
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:layout_centerInParent="true">
+                    android:layout_centerInParent="true"
+                    android:orientation="vertical">
 
                     <ImageView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center_horizontal"
-                        android:src="@mipmap/icon"/>
+                        android:src="@mipmap/icon" />
 
                     <TextView
                         android:id="@+id/unverifyHeading"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/your_profile_is_under_review"
                         android:layout_marginTop="88dp"
-                        android:textSize="19sp"
+                        android:fontFamily="@font/axiforma_bold"
+                        android:text="@string/your_profile_is_under_review"
                         android:textColor="@color/black"
-                        android:fontFamily="@font/axiforma_bold"/>
+                        android:textSize="19sp" />
 
                     <TextView
                         android:id="@+id/message"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/we_will_get_back_to_you_soon"
                         android:layout_gravity="center_horizontal"
-                        android:textSize="15sp"
                         android:fontFamily="@font/axiforma_regular"
-                        android:textColor="@color/black"/>
+                        android:text="@string/we_will_get_back_to_you_soon"
+                        android:textColor="@color/black"
+                        android:textSize="15sp" />
 
                 </LinearLayout>
 
                 <Button
+                    android:id="@+id/logOutButton"
                     style="@style/ButtonStyle"
                     android:layout_alignParentBottom="true"
                     android:layout_marginHorizontal="20dp"
                     android:layout_marginBottom="40dp"
-                    android:id="@+id/logOutButton"
-                    android:text="@string/log_out"/>
+                    android:text="@string/log_out" />
             </RelativeLayout>
         </LinearLayout>
     </RelativeLayout>

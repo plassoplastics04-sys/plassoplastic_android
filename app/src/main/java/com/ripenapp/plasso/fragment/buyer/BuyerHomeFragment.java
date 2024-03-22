@@ -86,17 +86,17 @@ public class BuyerHomeFragment extends Fragment implements View.OnClickListener,
         }
     };
 
-//        private Runnable runnable1=new Runnable() {
-//       @Override
-//        public void run() {
-//            if (count1 == addList.size() - 1)
-//                count1 = 0;
-//            else
-//                count1++;
-//            binding.addViewPager.setCurrentItem(count1, true);
-//            handler.postDelayed(this, 5000);
-//        }
-//    };
+        private Runnable runnable1=new Runnable() {
+       @Override
+        public void run() {
+            if (count1 == addList.size() - 1)
+                count1 = 0;
+            else
+                count1++;
+            binding.addViewPager.setCurrentItem(count1, true);
+            handler.postDelayed(this, 5000);
+        }
+    };
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         internetConnected = new InternetConnected(this);
@@ -238,11 +238,11 @@ public class BuyerHomeFragment extends Fragment implements View.OnClickListener,
 
                     if (response.getData().getAdvertisement().size()>0) {
 
+
+                        binding.addViewPager.setVisibility(View.VISIBLE);
+
                         // commented by aman
-                      //  binding.addViewPager.setVisibility(View.VISIBLE);
-
-
-                        binding.addViewPager.setVisibility(View.GONE);
+                     //   binding.addViewPager.setVisibility(View.GONE);
 
                         setBanner(response.getData().getAdvertisement(), "add");
                     }else
@@ -314,16 +314,16 @@ public class BuyerHomeFragment extends Fragment implements View.OnClickListener,
             count = 0;
             handler.post(runnable);
         }
-//        else if (type.equals("add")){
-//            addList.clear();
-//            addList = list;
-//            viewPagerAdapter = new ViewPagerAdapter(context, list, type);
-//            binding.addViewPager.setAdapter(viewPagerAdapter);
-//            binding.addViewPager.setPageMargin(40);
-//            handler = new Handler();
-//            count1 = 0;
-//            handler.post(runnable1);
-//        }
+        else if (type.equals("add")){
+            addList.clear();
+            addList = list;
+            viewPagerAdapter = new ViewPagerAdapter(context, list, type);
+            binding.addViewPager.setAdapter(viewPagerAdapter);
+            binding.addViewPager.setPageMargin(40);
+            handler = new Handler();
+            count1 = 0;
+            handler.post(runnable1);
+        }
     }
 
 
