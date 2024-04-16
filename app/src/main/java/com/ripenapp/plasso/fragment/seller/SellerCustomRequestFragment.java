@@ -83,6 +83,7 @@ import okhttp3.RequestBody;
 import static android.Manifest.permission.ACCESS_FINE_LOCATION;
 import static android.app.Activity.RESULT_OK;
 import static com.ripenapp.plasso.utils.CommonUtils.getRealPathFromURI;
+import static com.ripenapp.plasso.utils.GetImagePathKt.getRealPathFromURI11;
 
 public class SellerCustomRequestFragment extends Fragment implements View.OnClickListener {
     FragmentSellerRequestBinding binding;
@@ -561,7 +562,9 @@ public class SellerCustomRequestFragment extends Fragment implements View.OnClic
             } else {
                 Uri fileUri = data.getData();
                 if (!fileUri.getPath().isEmpty()) {
-                    imgPath = String.valueOf(CommonUtils.createFileSmall(getRealPathFromURI(context, fileUri), context));
+                   // imgPath = String.valueOf(CommonUtils.createFileSmall(getRealPathFromURI(context, fileUri), context));
+                    imgPath = String.valueOf(CommonUtils.createFileSmall(getRealPathFromURI11(requireActivity(), fileUri), context));
+                  //  imgPath = getRealPathFromURI11(requireActivity(), fileUri).toString();
                     // Preferences.setPreference(TrackOrderActivity2.this,PrefEntity.IMAGEPATH,imgPath);
                 }
                 imageList.add(imgPath);

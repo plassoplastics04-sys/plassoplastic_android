@@ -3,11 +3,15 @@ package com.ripenapp.plasso.activity.commonActivity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
+import android.util.Log;
 
+import com.google.firebase.crashlytics.FirebaseCrashlytics;
 import com.ripenapp.plasso.R;
 import com.ripenapp.plasso.activity.buyerActivity.BuyerDashboardActivity;
 import com.ripenapp.plasso.activity.commonActivity.BaseActivity;
@@ -27,17 +31,47 @@ public class SplashActivity extends BaseActivity implements InternetConnected.Ne
     private InternetConnected internetConnected;
     private String packageName="com.ripenapp.plasso";
     private Context context;
+    PackageManager packageManager ;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         internetConnected=new InternetConnected(this);
         setContentView(R.layout.activity_splash);
+        packageManager = getPackageManager();
+
+        FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(true);
         context = SplashActivity.this;
     }
 
+    private String getAppVersion1() {
+        try {
+            // Get package info
+            PackageInfo packageInfo = packageManager.getPackageInfo(getPackageName(), 0);
+
+            // Get version name and version code
+            String versionName = packageInfo.versionName;
+            int versionCode = packageInfo.versionCode;
+
+            return versionName;
+            // Display version name and version code
+
+        } catch (PackageManager.NameNotFoundException e) {
+            e.printStackTrace();
+            return "";
+        }
+
+    }
+
+
     private void startTimer() {
+
+//        int a = 100/0;
+//        Log.e("TAG", "startTimer: "+a );
+
         loginAs = Preferences.getStringPreference(this,PrefEntity.LOGIN_AS);
+
 
         new Handler().postDelayed(() -> {
             if (Preferences.getStringPreference(SplashActivity.this, PrefEntity.IS_LOGIN).equals("true")) {
@@ -67,7 +101,11 @@ public class SplashActivity extends BaseActivity implements InternetConnected.Ne
             @Override
             public void onReceiveResponse(VersionResponseWrapper response) {
                 if (response!=null && response.getStatus()==200) {
-                    if (response.getData().getForce_update().equals("0"))
+
+                    // For Dev
+                    //startTimer();
+
+                    if (response.getData().getApp_version().equals(getAppVersion1()))
                         startTimer();
                     else
                     {

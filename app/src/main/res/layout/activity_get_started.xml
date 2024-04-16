@@ -7,100 +7,100 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
-        android:scrollbars="none"
-        android:overScrollMode="never">
-
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:paddingBottom="20dp"
-        tools:context=".activity.commonActivity.GetStartedActivity">
-
-        <ImageView
-            android:id="@+id/logo"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
-            android:layout_marginTop="28dp"
-            android:src="@mipmap/logo_new" />
-
-        <com.ripenapp.plasso.adapter.commonAdapter.NewViewPager
-            android:id="@+id/viewPager"
-            android:layout_width="match_parent"
-            android:layout_height="554dp"
-            android:layout_above="@id/buttonLayout"
-            android:layout_below="@id/logo"
-            android:layout_alignParentStart="true"
-            android:layout_alignParentEnd="true"
-            android:layout_marginHorizontal="25dp"
-            android:layout_marginTop="25dp"
-            android:layout_marginBottom="25dp"
-            android:background="@drawable/round_white16"
-            android:overScrollMode="never" />
+        android:overScrollMode="never"
+        android:scrollbars="none">
 
         <RelativeLayout
-            android:id="@+id/buttonLayout"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="visible"
-            android:layout_alignParentBottom="true"
-            android:layout_marginHorizontal="25sp"
-            android:layout_marginBottom="20sp">
+            android:layout_height="match_parent"
+            android:paddingBottom="20dp"
+            tools:context=".activity.commonActivity.GetStartedActivity">
 
-            <TextView
-                android:id="@+id/skip"
+            <ImageView
+                android:id="@+id/logo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="28dp"
+                android:src="@mipmap/logo_new" />
+
+            <com.ripenapp.plasso.adapter.commonAdapter.NewViewPager
+                android:id="@+id/viewPager"
+                android:layout_width="match_parent"
+                android:layout_height="554dp"
+                android:layout_above="@id/buttonLayout"
+                android:layout_below="@id/logo"
                 android:layout_alignParentStart="true"
-                android:layout_centerVertical="true"
-                android:fontFamily="@font/axiforma_semibold"
-                android:padding="10dp"
-                android:text="@string/skip"
-                android:textColor="@color/gray1"
-                android:textSize="17sp" />
+                android:layout_alignParentEnd="true"
+                android:layout_marginHorizontal="25dp"
+                android:layout_marginTop="25dp"
+                android:layout_marginBottom="25dp"
+                android:background="@drawable/round_white16"
+                android:overScrollMode="never" />
+
+            <RelativeLayout
+                android:id="@+id/buttonLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+                android:layout_marginHorizontal="25sp"
+                android:layout_marginBottom="20sp"
+                android:visibility="visible">
+
+                <TextView
+                    android:id="@+id/skip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:fontFamily="@font/axiforma_semibold"
+                    android:padding="10dp"
+                    android:text="@string/skip"
+                    android:textColor="@color/gray1"
+                    android:textSize="17sp" />
+
+                <TextView
+                    android:id="@+id/next"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:fontFamily="@font/axiforma_semibold"
+                    android:padding="10dp"
+                    android:text="@string/next"
+                    android:textColor="@color/colorPrimary"
+                    android:textSize="17sp" />
+
+                <com.rd.PageIndicatorView
+                    android:id="@+id/pageIndicator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    app:piv_animationType="swap"
+                    app:piv_autoVisibility="true"
+                    app:piv_dynamicCount="false"
+                    app:piv_interactiveAnimation="true"
+                    app:piv_radius="7dp"
+                    app:piv_select="1"
+                    app:piv_selectedColor="@color/colorPrimary"
+                    app:piv_unselectedColor="@color/indicator_color"
+                    app:piv_viewPager="@id/bannerViewpager" />
+            </RelativeLayout>
 
             <TextView
-                android:id="@+id/next"
+                android:id="@+id/idGetStartedText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
+                android:layout_below="@id/viewPager"
+                android:layout_alignParentBottom="true"
+                android:layout_centerHorizontal="true"
+                android:layout_marginHorizontal="25sp"
                 android:fontFamily="@font/axiforma_semibold"
-                android:padding="10dp"
-                android:text="@string/next"
-                android:textColor="@color/colorPrimary"
-                android:textSize="17sp" />
-
-            <com.rd.PageIndicatorView
-                android:id="@+id/pageIndicator"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerInParent="true"
-                app:piv_animationType="swap"
-                app:piv_autoVisibility="true"
-                app:piv_dynamicCount="false"
-                app:piv_interactiveAnimation="true"
-                app:piv_radius="7dp"
-                app:piv_select="1"
-                app:piv_selectedColor="@color/colorPrimary"
-                app:piv_unselectedColor="@color/indicator_color"
-                app:piv_viewPager="@id/bannerViewpager" />
+                android:text="@string/get_started"
+                android:textAlignment="center"
+                android:textColor="@color/dary_grey"
+                android:textSize="21dp"
+                android:visibility="gone" />
         </RelativeLayout>
-
-        <TextView
-            android:id="@+id/idGetStartedText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="@color/dary_grey"
-            android:textSize="21dp"
-            android:layout_alignParentBottom="true"
-            android:textAlignment="center"
-            android:layout_below="@id/viewPager"
-            android:visibility="gone"
-            android:layout_marginHorizontal="25sp"
-            android:layout_centerHorizontal="true"
-            android:fontFamily="@font/axiforma_semibold"
-            android:text="@string/get_started"/>
-    </RelativeLayout>
     </ScrollView>
 </layout>

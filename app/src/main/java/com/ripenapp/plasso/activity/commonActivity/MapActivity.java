@@ -112,7 +112,7 @@ public class MapActivity extends BaseActivity implements OnMapReadyCallback, Vie
             getCurrentLocation();
         }
         geocoder = new Geocoder(this);
-        Log.i(TAG, "onMapReady: " + new Gson().toJson(geocoder));
+      //  Log.i(TAG, "onMapReady: " + new Gson().toJson(geocoder));
 
 
         List<Address> addressList = new ArrayList<>();
